@@ -19,9 +19,14 @@
             @if (_isAuthenticated)
             {
                 <MudButton OnClick="NavigateToRooms" Color="Color.Primary">Rooms</MudButton>
+                <AuthorizeView Roles="Admin">
+                    <Authorized>
+                        <MudButton OnClick="NavigateToAdminDashboard" Color="Color.Primary">Admin Dashboard</MudButton>
+                    </Authorized>
+                </AuthorizeView>
                 <AuthorizeView Roles="Admin,GameMaster">
                     <Authorized>
-                        <MudButton OnClick="NavigateToDashboard" Color="Color.Primary">Dashboard</MudButton>
+                        <MudButton OnClick="NavigateToGmDashboard" Color="Color.Primary">GM Dashboard</MudButton>
                     </Authorized>
                 </AuthorizeView>
                 <AuthorizeView Roles="Admin">
@@ -43,7 +48,17 @@
         }
     </MudAppBar>
 
-    @if (_isDashboard)
+    @if (_isAdminDashboard)
+    {
+        <AuthorizeView Roles="Admin">
+            <Authorized>
+                <MudDrawer @bind-Open="_drawerOpen" Elevation="2" ClipMode="DrawerClipMode.Always">
+                    <NavMenu />
+                </MudDrawer>
+            </Authorized>
+        </AuthorizeView>
+    }
+    else if (_isGmDashboard)
     {
         <AuthorizeView Roles="Admin,GameMaster">
             <Authorized>
@@ -96,7 +111,8 @@
     private bool _isAuthenticated;
     private bool _isReady;
     private bool _drawerOpen = true;
-    private bool _isDashboard;
+    private bool _isAdminDashboard;
+    private bool _isGmDashboard;
 
     protected override void OnInitialized()
     {
@@ -107,10 +123,10 @@
             await RefreshAuthenticationStateAsync();
         };
 
-        _isDashboard = NavigationManager.Uri.Contains("/dashboard", StringComparison.OrdinalIgnoreCase);
+        UpdateDashboardRouteState();
         NavigationManager.LocationChanged += (s, e) =>
         {
-            _isDashboard = NavigationManager.Uri.Contains("/dashboard", StringComparison.OrdinalIgnoreCase);
+            UpdateDashboardRouteState();
             StateHasChanged();
         };
     }
@@ -164,9 +180,16 @@
         }
     }
 
+    private void UpdateDashboardRouteState()
+    {
+        _isAdminDashboard = NavigationManager.Uri.Contains("/admin-dashboard", StringComparison.OrdinalIgnoreCase);
+        _isGmDashboard = NavigationManager.Uri.Contains("/gm-dashboard", StringComparison.OrdinalIgnoreCase);
+    }
+
     private void NavigateToAccount() => NavigationManager.NavigateTo("/account");
     private void NavigateToRooms() => NavigationManager.NavigateTo("/rooms");
-    private void NavigateToDashboard() => NavigationManager.NavigateTo("/dashboard");
+    private void NavigateToAdminDashboard() => NavigationManager.NavigateTo("/admin-dashboard");
+    private void NavigateToGmDashboard() => NavigationManager.NavigateTo("/gm-dashboard");
     private void NavigateToUsersManagement() => NavigationManager.NavigateTo("/users-management");
     private void NavigateToLogin() => NavigationManager.NavigateTo("/login");
     private void NavigateToLogout() => NavigationManager.NavigateTo("/logout");

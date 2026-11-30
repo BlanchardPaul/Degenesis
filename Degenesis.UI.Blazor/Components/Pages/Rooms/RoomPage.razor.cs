@@ -88,7 +88,7 @@ public partial class RoomPage
 
     private async Task ReloadCharacter()
     {
-        var response = await Client!.GetFromJsonAsync<Result<CharacterDisplayDto>>($"/characters/{IdRoom}")
+        var response = await Client!.GetFromJsonAsync<Result<CharacterDisplayDto>>($"/characters/{IdRoom}?roomId={IdRoom}")
             ?? new Result<CharacterDisplayDto> { IsError = true, Error = "Unknown error" };
         if (response.IsError)
             Snackbar.Add("Error loading character: " + response.Error);
@@ -98,7 +98,7 @@ public partial class RoomPage
 
     private async Task LoadGmCharacters()
     {
-        var response = await Client!.GetFromJsonAsync<Result<List<CharacterDisplayForGMListDto>>>($"/characters/gm/{IdRoom}")
+        var response = await Client!.GetFromJsonAsync<Result<List<CharacterDisplayForGMListDto>>>($"/characters/gm/{IdRoom}?roomId={IdRoom}")
             ?? new Result<List<CharacterDisplayForGMListDto>> { IsError = true, Error = "Unknown error" };
         if (response.IsError)
         {
@@ -111,7 +111,7 @@ public partial class RoomPage
 
     private async Task LoadGmNpcs()
     {
-        var response = await Client!.GetFromJsonAsync<Result<List<NPCDto>>>($"/npcs/room/{IdRoom}")
+        var response = await Client!.GetFromJsonAsync<Result<List<NPCDto>>>($"/npcs/room/{IdRoom}?roomId={IdRoom}")
             ?? new Result<List<NPCDto>> { IsError = true, Error = "Unknown error" };
         if (response.IsError)
         {

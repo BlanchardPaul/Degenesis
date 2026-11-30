@@ -10,9 +10,9 @@ public static class CharacterAttributeEndpoints
     {
         var group = app.MapGroup("/character-attributes").WithTags("Character Attributes");
 
-        group.MapPut("/", async (CharacterAttributeDto characterAttribute, ICharacterAttributeService service) =>
+        group.MapPut("/", async (CharacterAttributeDto characterAttribute, Guid roomId, ICharacterAttributeService service) =>
         {
-            var result = await service.UpdateCharacterAttributeAsync(characterAttribute);
+            var result = await service.UpdateCharacterAttributeAsync(characterAttribute, roomId);
             return result.IsError ? Results.BadRequest(result) : Results.Ok();
         });
     }

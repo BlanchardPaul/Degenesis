@@ -7,7 +7,19 @@ public abstract class AuthenticatedComponentBase : ComponentBase
     [Inject]
     protected AuthenticatedHttpClientService HttpClientService { get; set; } = null!;
 
+    [Inject]
+    protected NavigationManager NavigationManager { get; set; } = null!;
+
     protected HttpClient? Client { get; private set; }
+
+    protected string GetDashboardTableUrl(string endpoint)
+    {
+        var path = new Uri(NavigationManager.Uri).AbsolutePath;
+        return path.Equals("/gm-dashboard", StringComparison.OrdinalIgnoreCase)
+            || path.StartsWith("/gm-dashboard/", StringComparison.OrdinalIgnoreCase)
+                ? $"{endpoint}?ownedByCurrentGm=true"
+                : endpoint;
+    }
     private bool _isInitialized = false;
 
     protected override async Task OnAfterRenderAsync(bool firstRender)

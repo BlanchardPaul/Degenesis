@@ -16,7 +16,7 @@ public partial class CharacterAddProtection
 
     protected override async Task OnAuthenticatedInitializedAsync()
     {
-        var result = await Client!.GetFromJsonAsync<Result<List<ProtectionDto>>>("/protections") ?? new Result<List<ProtectionDto>> {IsError = true, Error = "Unknown error" };
+        var result = await Client!.GetFromJsonAsync<Result<List<ProtectionDto>>>($"/protections?roomId={Character.IdRoom}") ?? new Result<List<ProtectionDto>> {IsError = true, Error = "Unknown error" };
         if (result.IsError)
         {
             Snackbar.Add("Error loading protections: " + result.Error);
@@ -36,8 +36,8 @@ public partial class CharacterAddProtection
             return;
         }
 
-        var response = await Client!.PostAsJsonAsync($"/character-protections/", new CharacterProtectionCreateDto { Id = Guid.NewGuid(), CharacterId = Character.Id, ProtectionId = protectionId });
-        if (response.IsSuccessStatusCode)
+        var response = await Client!.PostAsJsonAsync($"/character-protections/?roomId={Character.IdRoom}", new CharacterProtectionCreateDto { Id = Guid.NewGuid(), CharacterId = Character.Id, ProtectionId = protectionId });
+        if (!response.IsSuccessStatusCode)
         {
             var result = await response.Content.ReadFromJsonAsync<Result<object>>();
             Snackbar.Add(result?.Error ?? "Unknown error", Severity.Error);

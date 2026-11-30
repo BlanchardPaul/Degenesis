@@ -13,8 +13,8 @@ public interface ICharacterArtifactService
     Task<Result<CharacterArtifactDto>> GetByIdAsync(Guid id);
     Task<Result<List<CharacterArtifactDto>>> GetByCharacterIdAsync(Guid characterId);
     Task<Result<object>> CreateAsync(CharacterArtifactCreateDto characterArtifact);
-    Task<Result<object>> UpdateAsync(CharacterArtifactDto characterArtifact);
-    Task<Result<object>> DeleteAsync(Guid id);
+    Task<Result<object>> UpdateAsync(CharacterArtifactDto characterArtifact, Guid roomId);
+    Task<Result<object>> DeleteAsync(Guid id, Guid roomId);
 }
 
 public class CharacterArtifactService(ApplicationDbContext context, IMapper mapper, IRoomBroadcastService broadcast) : ICharacterArtifactService
@@ -64,11 +64,13 @@ public class CharacterArtifactService(ApplicationDbContext context, IMapper mapp
         {
             var characterArtifact = _mapper.Map<CharacterArtifact>(characterArtifactCreate);
 
-            var existingCharacter = await _context.Characters.FindAsync(characterArtifactCreate.CharacterId);
+            var existingCharacter = await _context.Characters.FirstOrDefaultAsync(character => character.Id == characterArtifactCreate.CharacterId);
             if (existingCharacter is null)
                 return new Result<object> { IsError = true, Error = "Character not found" };
+            if (_context.RequestedRoomId != existingCharacter.IdRoom || !await _context.IsCurrentUserMemberOfRoomAsync(existingCharacter.IdRoom))
+                return new Result<object> { IsError = true, Error = "You are not a member of this room" };
 
-            var existingArtifact = await _context.Artifacts.FindAsync(characterArtifactCreate.ArtifactId);
+            var existingArtifact = await _context.Artifacts.FirstOrDefaultAsync(rule => rule.Id == characterArtifactCreate.ArtifactId);
             if (existingArtifact is null)
                 return new Result<object> { IsError = true, Error = "Artifact not found" };
 
@@ -86,12 +88,17 @@ public class CharacterArtifactService(ApplicationDbContext context, IMapper mapp
         }
     }
 
-    public async Task<Result<object>> UpdateAsync(CharacterArtifactDto characterArtifact)
+    public async Task<Result<object>> UpdateAsync(CharacterArtifactDto characterArtifact, Guid roomId)
     {
         try
         {
-            var existing = await _context.CharacterArtifacts.FirstOrDefaultAsync(ca => ca.Id == characterArtifact.Id);
-            if (existing is null)
+            if (_context.RequestedRoomId != roomId || !await _context.IsCurrentUserMemberOfRoomAsync(roomId))
+                return new Result<object> { IsError = true, Error = "You are not a member of this room" };
+
+            var existing = await _context.CharacterArtifacts
+                .Include(ca => ca.Character)
+                .FirstOrDefaultAsync(ca => ca.Id == characterArtifact.Id);
+            if (existing is null || existing.Character.IdRoom != roomId)
                 return new Result<object> { IsError = true, Error = "CharacterArtifact not found" };
 
             _mapper.Map(characterArtifact, existing);
@@ -105,12 +112,17 @@ public class CharacterArtifactService(ApplicationDbContext context, IMapper mapp
         }
     }
 
-    public async Task<Result<object>> DeleteAsync(Guid id)
+    public async Task<Result<object>> DeleteAsync(Guid id, Guid roomId)
     {
         try
         {
-            var characterArtifact = await _context.CharacterArtifacts.FirstOrDefaultAsync(ca => ca.Id == id);
-            if (characterArtifact is null)
+            if (_context.RequestedRoomId != roomId || !await _context.IsCurrentUserMemberOfRoomAsync(roomId))
+                return new Result<object> { IsError = true, Error = "You are not a member of this room" };
+
+            var characterArtifact = await _context.CharacterArtifacts
+                .Include(ca => ca.Character)
+                .FirstOrDefaultAsync(ca => ca.Id == id);
+            if (characterArtifact is null || characterArtifact.Character.IdRoom != roomId)
                 return new Result<object> { IsError = true, Error = "CharacterArtifact not found" };
 
             _context.CharacterArtifacts.Remove(characterArtifact);

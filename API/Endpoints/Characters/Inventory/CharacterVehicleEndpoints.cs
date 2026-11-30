@@ -19,14 +19,14 @@ public static class CharacterVehicleEndpoints
             var result = await service.CreateAsync(characterVehicleCreate);
             return result.IsError ? Results.BadRequest(result) : Results.Created();
         });
-        group.MapPut("/", async (CharacterVehicleDto characterVehicleDto, ICharacterVehicleService service) =>
+        group.MapPut("/", async (CharacterVehicleDto characterVehicleDto, Guid roomId, ICharacterVehicleService service) =>
         {
-            var result = await service.UpdateAsync(characterVehicleDto);
+            var result = await service.UpdateAsync(characterVehicleDto, roomId);
             return result.IsError ? Results.BadRequest(result) : Results.Ok();
         });
-        group.MapDelete("/{id:guid}", async (Guid id, ICharacterVehicleService service) =>
+        group.MapDelete("/{id:guid}", async (Guid id, Guid roomId, ICharacterVehicleService service) =>
         {
-            var result = await service.DeleteAsync(id);
+            var result = await service.DeleteAsync(id, roomId);
             return result.IsError ? Results.BadRequest(result) : Results.NoContent();
         });
     }

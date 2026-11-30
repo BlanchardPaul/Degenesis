@@ -15,7 +15,7 @@ public partial class CharacterEditRankModal
 
     protected override async Task OnAuthenticatedInitializedAsync()
     {
-        var rankResult = await Client!.GetFromJsonAsync<Result<List<RankDto>>>("/ranks") ?? new Result<List<RankDto>> { IsError = true, Error = "Unknown error" };
+        var rankResult = await Client!.GetFromJsonAsync<Result<List<RankDto>>>($"/ranks?roomId={Character.IdRoom}") ?? new Result<List<RankDto>> { IsError = true, Error = "Unknown error" };
         if (rankResult is null)
         {
             Snackbar.Add($"Error loading ranks", Severity.Error);
@@ -41,7 +41,7 @@ public partial class CharacterEditRankModal
             return;
         }
 
-        var response = await Client!.PutAsJsonAsync($"/characters/rank/", new IdGuidEditDto { Id = Character.Id, Value = SelectedRankId });
+        var response = await Client!.PutAsJsonAsync($"/characters/rank/?roomId={Character.IdRoom}", new IdGuidEditDto { Id = Character.Id, Value = SelectedRankId });
 
         if (!response.IsSuccessStatusCode)
         {

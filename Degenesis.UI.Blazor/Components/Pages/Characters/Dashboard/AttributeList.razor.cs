@@ -17,7 +17,7 @@ public partial class AttributeList
 
     private async Task LoadAttributes()
     {
-        var result = await Client!.GetFromJsonAsync<Result<List<AttributeDto>>>("/attributes") ?? new Result<List<AttributeDto>> { IsError = true, Error = "Unknown error" };
+        var result = await Client!.GetFromJsonAsync<Result<List<AttributeDto>>>(GetDashboardTableUrl("/attributes")) ?? new Result<List<AttributeDto>> { IsError = true, Error = "Unknown error" };
         if (result.IsError)
         {
             Snackbar.Add("Error loading attributes: " + result.Error);

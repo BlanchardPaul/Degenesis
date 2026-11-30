@@ -20,6 +20,22 @@
     margin-left: auto;
 }
 
+.chat-column-bg {
+    background-image: url('/imgs/SteelVerticalBackground.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: repeat-y;
+}
+
+/*.chat-column-bg::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    pointer-events: none;
+    border-radius: inherit;
+}
+*/
 .cult-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr); /* three per line */

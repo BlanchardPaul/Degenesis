@@ -1,9 +1,10 @@
 ﻿using Domain.Characters;
 
 namespace Domain.Weapons;
-public class Weapon
+public class Weapon : Domain.Users.IGmOwnedRule
 {
     public Guid Id { get; set; }
+    public Guid? IdGm { get; set; }
     public string Name { get; set; } = string.Empty;
     public string Description { get; set; } = string.Empty;
     public string Caliber { get; set; } = string.Empty;

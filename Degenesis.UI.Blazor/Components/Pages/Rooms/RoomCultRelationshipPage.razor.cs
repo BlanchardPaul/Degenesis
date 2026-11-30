@@ -35,7 +35,7 @@ public partial class RoomCultRelationshipPage
     private async Task ReloadCultRelationships()
     {
         var result = await Client!.GetFromJsonAsync<Result<List<CultRelationshipDto>>>(
-            $"/rooms/{IdRoom}/cult-relationships")
+            $"/rooms/{IdRoom}/cult-relationships?roomId={IdRoom}")
             ?? new Result<List<CultRelationshipDto>> { IsError = true, Error = "Unknown error" };
 
         if (result.IsError)
@@ -52,7 +52,7 @@ public partial class RoomCultRelationshipPage
     private async Task DiscoverCult(CultRelationshipDto cult)
     {
         var response = await Client!.PostAsync(
-            $"/rooms/{IdRoom}/cult-relationships/{cult.Id}/discover", null);
+            $"/rooms/{IdRoom}/cult-relationships/{cult.Id}/discover?roomId={IdRoom}", null);
 
         if (!response.IsSuccessStatusCode)
         {
@@ -66,7 +66,7 @@ public partial class RoomCultRelationshipPage
 
     private async Task UpdateRelationshipAsync(CultRelationshipDto cult)
     {
-        var response = await Client!.PutAsJsonAsync($"/rooms/cult-relationships/relationship", new IdIntEditDto { Id = cult.Id, Value = cult.Relationship });
+        var response = await Client!.PutAsJsonAsync($"/rooms/cult-relationships/relationship?roomId={IdRoom}", new IdIntEditDto { Id = cult.Id, Value = cult.Relationship });
 
         if (!response.IsSuccessStatusCode)
         {

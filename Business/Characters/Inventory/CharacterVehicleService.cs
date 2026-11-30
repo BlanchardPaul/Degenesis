@@ -12,8 +12,8 @@ public interface ICharacterVehicleService
 {
     Task<Result<List<CharacterVehicleDto>>> GetByCharacterIdAsync(Guid characterId);
     Task<Result<object>> CreateAsync(CharacterVehicleCreateDto characterVehicle);
-    Task<Result<object>> UpdateAsync(CharacterVehicleDto characterVehicle);
-    Task<Result<object>> DeleteAsync(Guid id);
+    Task<Result<object>> UpdateAsync(CharacterVehicleDto characterVehicle, Guid roomId);
+    Task<Result<object>> DeleteAsync(Guid id, Guid roomId);
 }
 
 public class CharacterVehicleService(ApplicationDbContext context, IMapper mapper, IRoomBroadcastService broadcast) : ICharacterVehicleService
@@ -50,11 +50,13 @@ public class CharacterVehicleService(ApplicationDbContext context, IMapper mappe
         {
             var characterVehicle = _mapper.Map<CharacterVehicle>(characterVehicleCreate);
 
-            var existingCharacter = await _context.Characters.FindAsync(characterVehicle.CharacterId);
+            var existingCharacter = await _context.Characters.FirstOrDefaultAsync(character => character.Id == characterVehicle.CharacterId);
             if (existingCharacter is null)
                 return new Result<object> { IsError = true, Error = "Character not found" };
+            if (_context.RequestedRoomId != existingCharacter.IdRoom || !await _context.IsCurrentUserMemberOfRoomAsync(existingCharacter.IdRoom))
+                return new Result<object> { IsError = true, Error = "You are not a member of this room" };
 
-            var existingVehicle = await _context.Vehicles.FindAsync(characterVehicle.VehicleId);
+            var existingVehicle = await _context.Vehicles.FirstOrDefaultAsync(rule => rule.Id == characterVehicle.VehicleId);
             if (existingVehicle is null)
                 return new Result<object> { IsError = true, Error = "Vehicle not found" };
 
@@ -77,12 +79,17 @@ public class CharacterVehicleService(ApplicationDbContext context, IMapper mappe
         }
     }
 
-    public async Task<Result<object>> UpdateAsync(CharacterVehicleDto characterVehicleDto)
+    public async Task<Result<object>> UpdateAsync(CharacterVehicleDto characterVehicleDto, Guid roomId)
     {
         try
         {
-            var characterVehicle = await _context.CharacterVehicles.FindAsync(characterVehicleDto.Id);
-            if (characterVehicle is null) 
+            if (_context.RequestedRoomId != roomId || !await _context.IsCurrentUserMemberOfRoomAsync(roomId))
+                return new Result<object> { IsError = true, Error = "You are not a member of this room" };
+
+            var characterVehicle = await _context.CharacterVehicles
+                .Include(vehicle => vehicle.Character)
+                .FirstOrDefaultAsync(vehicle => vehicle.Id == characterVehicleDto.Id);
+            if (characterVehicle is null || characterVehicle.Character.IdRoom != roomId)
                 return new Result<object> { IsError = true, Error = "CharacterVehicle not found" };
             _mapper.Map(characterVehicleDto, characterVehicle);
             await _context.SaveChangesAsync();
@@ -95,12 +102,17 @@ public class CharacterVehicleService(ApplicationDbContext context, IMapper mappe
         }
     }
 
-    public async Task<Result<object>> DeleteAsync(Guid id)
+    public async Task<Result<object>> DeleteAsync(Guid id, Guid roomId)
     {
         try
         {
-            var characterVehicle = await _context.CharacterVehicles.FindAsync(id);
-            if (characterVehicle is null)
+            if (_context.RequestedRoomId != roomId || !await _context.IsCurrentUserMemberOfRoomAsync(roomId))
+                return new Result<object> { IsError = true, Error = "You are not a member of this room" };
+
+            var characterVehicle = await _context.CharacterVehicles
+                .Include(vehicle => vehicle.Character)
+                .FirstOrDefaultAsync(vehicle => vehicle.Id == id);
+            if (characterVehicle is null || characterVehicle.Character.IdRoom != roomId)
                 return new Result<object> { IsError = true, Error = "CharacterVehicle not found" };
 
             _context.CharacterVehicles.Remove(characterVehicle);

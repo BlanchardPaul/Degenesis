@@ -7,7 +7,7 @@ using Microsoft.EntityFrameworkCore;
 namespace Business.Characters;
 public interface ICharacterSkillService
 {
-    Task<Result<object>> UpdateCharacterSkillAsync(CharacterSkillDto characterSkill);
+    Task<Result<object>> UpdateCharacterSkillAsync(CharacterSkillDto characterSkill, Guid roomId);
 }
 
 public class CharacterSkillService(ApplicationDbContext context, IRoomBroadcastService broadcast) : ICharacterSkillService
@@ -15,13 +15,17 @@ public class CharacterSkillService(ApplicationDbContext context, IRoomBroadcastS
     private readonly ApplicationDbContext _context = context;
     private readonly IRoomBroadcastService _broadcast = broadcast;
 
-    public async Task<Result<object>> UpdateCharacterSkillAsync(CharacterSkillDto characterSkill)
+    public async Task<Result<object>> UpdateCharacterSkillAsync(CharacterSkillDto characterSkill, Guid roomId)
     {
         try
         {
+            if (_context.RequestedRoomId != roomId || !await _context.IsCurrentUserMemberOfRoomAsync(roomId))
+                return new Result<object> { IsError = true, Error = "You are not a member of this room" };
+
             var existingCharacterSkill = await _context.CharacterSkills
+                .Include(link => link.Character)
                 .FirstOrDefaultAsync(cs => cs.CharacterId == characterSkill.CharacterId && cs.SkillId == characterSkill.SkillId);
-            if (existingCharacterSkill is null)
+            if (existingCharacterSkill is null || existingCharacterSkill.Character.IdRoom != roomId)
                 return new Result<object> { IsError = true, Error = "CharacterSkill not found" };
             var skill = await _context.Skills
                 .Include(s => s.CAttribute)

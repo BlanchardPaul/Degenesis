@@ -16,7 +16,7 @@ public partial class CharacterAddWeapon
 
     protected override async Task OnAuthenticatedInitializedAsync()
     {
-        var result = await Client!.GetFromJsonAsync<Result<List<WeaponDto>>>("/weapons") ?? new Result<List<WeaponDto>> {IsError = true, Error = "Unknown error" };
+        var result = await Client!.GetFromJsonAsync<Result<List<WeaponDto>>>($"/weapons?roomId={Character.IdRoom}") ?? new Result<List<WeaponDto>> {IsError = true, Error = "Unknown error" };
         if(result.IsError)
         {
             Snackbar.Add("Error loading weapons: " + result.Error);
@@ -36,7 +36,7 @@ public partial class CharacterAddWeapon
             return;
         }
 
-        var response = await Client!.PostAsJsonAsync($"/character-weapons/", new { CharacterId = Character.Id, WeaponId = weaponId });
+        var response = await Client!.PostAsJsonAsync($"/character-weapons/?roomId={Character.IdRoom}", new { CharacterId = Character.Id, WeaponId = weaponId });
         if(!response.IsSuccessStatusCode)
         {
             var result = await response.Content.ReadFromJsonAsync<Result<object>>();

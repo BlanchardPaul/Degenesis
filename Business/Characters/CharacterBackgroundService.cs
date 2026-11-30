@@ -8,7 +8,7 @@ using Microsoft.EntityFrameworkCore;
 namespace Business.Characters;
 public interface ICharacterBackgroundService
 {
-    Task<Result<object>> UpdateCharacterBackgroundAsync(CharacterBackgroundDto characterBackground);
+    Task<Result<object>> UpdateCharacterBackgroundAsync(CharacterBackgroundDto characterBackground, Guid roomId);
 }
 
 public class CharacterBackgroundService(ApplicationDbContext context, IRoomBroadcastService broadcast) : ICharacterBackgroundService
@@ -16,13 +16,17 @@ public class CharacterBackgroundService(ApplicationDbContext context, IRoomBroad
     private readonly ApplicationDbContext _context = context;
     private readonly IRoomBroadcastService _broadcast = broadcast;
 
-    public async Task<Result<object>> UpdateCharacterBackgroundAsync(CharacterBackgroundDto characterBackground)
+    public async Task<Result<object>> UpdateCharacterBackgroundAsync(CharacterBackgroundDto characterBackground, Guid roomId)
     {
         try
         {
+            if (_context.RequestedRoomId != roomId || !await _context.IsCurrentUserMemberOfRoomAsync(roomId))
+                return new Result<object> { IsError = true, Error = "You are not a member of this room" };
+
             var existingCharacterBackground = await _context.CharacterBackgrounds
+                .Include(link => link.Character)
                 .FirstOrDefaultAsync(cb => cb.CharacterId == characterBackground.CharacterId && cb.BackgroundId == characterBackground.BackgroundId);
-            if (existingCharacterBackground is null)
+            if (existingCharacterBackground is null || existingCharacterBackground.Character.IdRoom != roomId)
                 return new Result<object> { IsError = true, Error = "CharacterBackgrounds not found" };
 
             existingCharacterBackground.Level = characterBackground.Level;

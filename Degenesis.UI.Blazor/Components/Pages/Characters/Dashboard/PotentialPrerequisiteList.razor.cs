@@ -20,7 +20,7 @@ public partial class PotentialPrerequisiteList
 
     private async Task LoadPotentialPrerequisites()
     {
-        var potentialPrerequisiteResult = await Client!.GetFromJsonAsync<Result<List<PotentialPrerequisiteDto>>>("/potential-prerequisites") ?? new Result<List<PotentialPrerequisiteDto>> { IsError = true, Error = "Unknown error" };
+        var potentialPrerequisiteResult = await Client!.GetFromJsonAsync<Result<List<PotentialPrerequisiteDto>>>(GetDashboardTableUrl("/potential-prerequisites")) ?? new Result<List<PotentialPrerequisiteDto>> { IsError = true, Error = "Unknown error" };
         if (potentialPrerequisiteResult.IsError)
         {
             Snackbar.Add($"Error loading potential prerequisites: {potentialPrerequisiteResult.Error}", Severity.Error);

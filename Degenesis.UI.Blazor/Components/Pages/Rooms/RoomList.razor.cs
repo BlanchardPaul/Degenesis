@@ -181,7 +181,7 @@ public partial class RoomList
 
     private async Task DeleteCharacter(Guid roomId)
     {
-        var response = await Client!.DeleteAsync($"/characters/{roomId}");
+        var response = await Client!.DeleteAsync($"/characters/{roomId}?roomId={roomId}");
 
         if (!response.IsSuccessStatusCode)
         {

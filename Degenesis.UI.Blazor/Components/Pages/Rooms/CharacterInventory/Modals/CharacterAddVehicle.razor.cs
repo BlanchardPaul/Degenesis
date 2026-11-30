@@ -15,7 +15,7 @@ public partial class CharacterAddVehicle
 
     protected override async Task OnAuthenticatedInitializedAsync()
     {
-        var result = await Client!.GetFromJsonAsync<Result<List<VehicleDto>>>("/vehicles") ?? new Result<List<VehicleDto>> {IsError = true, Error = "Unknown error" };
+        var result = await Client!.GetFromJsonAsync<Result<List<VehicleDto>>>($"/vehicles?roomId={Character.IdRoom}") ?? new Result<List<VehicleDto>> {IsError = true, Error = "Unknown error" };
         if (result.IsError)
         {
             Snackbar.Add("Error loading vehicles: " + result.Error);
@@ -35,7 +35,7 @@ public partial class CharacterAddVehicle
             return;
         }
 
-        var response = await Client!.PostAsJsonAsync($"/character-vehicles/", new { CharacterId = Character.Id, VehicleId = vehicleId });
+        var response = await Client!.PostAsJsonAsync($"/character-vehicles/?roomId={Character.IdRoom}", new { CharacterId = Character.Id, VehicleId = vehicleId });
         if(!response.IsSuccessStatusCode)
         {
             var result = await response.Content.ReadFromJsonAsync<Result<object>>();

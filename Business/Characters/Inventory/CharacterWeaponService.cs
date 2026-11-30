@@ -12,8 +12,8 @@ public interface ICharacterWeaponService
 {
     Task<Result<List<CharacterWeaponDto>>> GetByCharacterIdAsync(Guid characterId);
     Task<Result<object>> CreateAsync(CharacterWeaponCreateDto characterWeapon);
-    Task<Result<object>> UpdateAsync(CharacterWeaponDto characterWeapon);
-    Task<Result<object>> DeleteAsync(Guid id);
+    Task<Result<object>> UpdateAsync(CharacterWeaponDto characterWeapon, Guid roomId);
+    Task<Result<object>> DeleteAsync(Guid id, Guid roomId);
 }
 
 
@@ -49,11 +49,13 @@ public class CharacterWeaponService(ApplicationDbContext context, IMapper mapper
         {
             var characterWeapon = _mapper.Map<CharacterWeapon>(characterWeaponCreate);
 
-            var existingCharacter = await _context.Characters.FindAsync(characterWeapon.CharacterId);
+            var existingCharacter = await _context.Characters.FirstOrDefaultAsync(character => character.Id == characterWeapon.CharacterId);
             if (existingCharacter is null)
                 return new Result<object> { IsError = true, Error = "Character not found" };
+            if (_context.RequestedRoomId != existingCharacter.IdRoom || !await _context.IsCurrentUserMemberOfRoomAsync(existingCharacter.IdRoom))
+                return new Result<object> { IsError = true, Error = "You are not a member of this room" };
 
-            var existingWeapon = await _context.Weapons.FindAsync(characterWeapon.WeaponId);
+            var existingWeapon = await _context.Weapons.FirstOrDefaultAsync(rule => rule.Id == characterWeapon.WeaponId);
             if (existingWeapon is null)
                 return new Result<object> { IsError = true, Error = "Weapon not found" };
 
@@ -78,12 +80,17 @@ public class CharacterWeaponService(ApplicationDbContext context, IMapper mapper
         }
     }
 
-    public async Task<Result<object>> UpdateAsync(CharacterWeaponDto characterWeaponDto)
+    public async Task<Result<object>> UpdateAsync(CharacterWeaponDto characterWeaponDto, Guid roomId)
     {
         try
         {
-            var characterWeapon = await _context.CharacterWeapons.FindAsync(characterWeaponDto.Id);
-            if (characterWeapon is null) 
+            if (_context.RequestedRoomId != roomId || !await _context.IsCurrentUserMemberOfRoomAsync(roomId))
+                return new Result<object> { IsError = true, Error = "You are not a member of this room" };
+
+            var characterWeapon = await _context.CharacterWeapons
+                .Include(weapon => weapon.Character)
+                .FirstOrDefaultAsync(weapon => weapon.Id == characterWeaponDto.Id);
+            if (characterWeapon is null || characterWeapon.Character.IdRoom != roomId)
                 return new Result<object> { IsError = true, Error = "CharacterWeapon not found" };
 
             _mapper.Map(characterWeaponDto, characterWeapon);
@@ -97,12 +104,17 @@ public class CharacterWeaponService(ApplicationDbContext context, IMapper mapper
         }
     }
 
-    public async Task<Result<object>> DeleteAsync(Guid id)
+    public async Task<Result<object>> DeleteAsync(Guid id, Guid roomId)
     {
         try
         {
-            var characterWeapon = await _context.CharacterWeapons.FindAsync(id);
-            if (characterWeapon  is null) 
+            if (_context.RequestedRoomId != roomId || !await _context.IsCurrentUserMemberOfRoomAsync(roomId))
+                return new Result<object> { IsError = true, Error = "You are not a member of this room" };
+
+            var characterWeapon = await _context.CharacterWeapons
+                .Include(weapon => weapon.Character)
+                .FirstOrDefaultAsync(weapon => weapon.Id == id);
+            if (characterWeapon is null || characterWeapon.Character.IdRoom != roomId)
                 return new Result<object> { IsError = true, Error = "CharacterWeapon not found" };
             _context.CharacterWeapons.Remove(characterWeapon);
             await _context.SaveChangesAsync();

@@ -75,6 +75,7 @@ public partial class RoomCharacterSheet
         }
         var parameters = new DialogParameters
             {
+                { "RoomId", Character.IdRoom },
                 { "CharacterInfos", new CharacterBasicInfosEditDto
                     {
                         Id = Character.Id,
@@ -134,7 +135,7 @@ public partial class RoomCharacterSheet
         if (Character is null)
             return;
 
-        var response = await Client!.PutAsJsonAsync($"/characters/xp/", new IdIntEditDto {Id = Character.Id, Value = Character.Experience });
+        var response = await Client!.PutAsJsonAsync($"/characters/xp/?roomId={Character.IdRoom}", new IdIntEditDto {Id = Character.Id, Value = Character.Experience });
 
         if (!response.IsSuccessStatusCode)
         {
@@ -148,7 +149,7 @@ public partial class RoomCharacterSheet
         if (Character is null)
             return;
 
-        var response = await Client!.PutAsJsonAsync($"/characters/chroniclermoney/", new IdIntEditDto { Id = Character.Id, Value = Character.ChroniclerMoney });
+        var response = await Client!.PutAsJsonAsync($"/characters/chroniclermoney/?roomId={Character.IdRoom}", new IdIntEditDto { Id = Character.Id, Value = Character.ChroniclerMoney });
 
         if (!response.IsSuccessStatusCode)
         {
@@ -162,7 +163,7 @@ public partial class RoomCharacterSheet
         if (Character is null)
             return;
 
-        var response = await Client!.PutAsJsonAsync($"/characters/dinar/", new IdIntEditDto { Id = Character.Id, Value = Character.DinarMoney });
+        var response = await Client!.PutAsJsonAsync($"/characters/dinar/?roomId={Character.IdRoom}", new IdIntEditDto { Id = Character.Id, Value = Character.DinarMoney });
 
         if (!response.IsSuccessStatusCode)
         {
@@ -176,7 +177,7 @@ public partial class RoomCharacterSheet
         if (Character is null)
             return;
 
-        var response = await Client!.PutAsJsonAsync($"/characters/permanent-spore-infestation/", new IdIntEditDto { Id = Character.Id, Value = Character.PermanentSporeInfestation });
+        var response = await Client!.PutAsJsonAsync($"/characters/permanent-spore-infestation/?roomId={Character.IdRoom}", new IdIntEditDto { Id = Character.Id, Value = Character.PermanentSporeInfestation });
 
         if (!response.IsSuccessStatusCode)
         {
@@ -192,7 +193,7 @@ public partial class RoomCharacterSheet
 
         Character.Ego = newValue;
 
-        var response = await Client!.PutAsJsonAsync($"/characters/ego/", new IdIntEditDto { Id = Character.Id, Value = Character.Ego });
+        var response = await Client!.PutAsJsonAsync($"/characters/ego/?roomId={Character.IdRoom}", new IdIntEditDto { Id = Character.Id, Value = Character.Ego });
 
         if (!response.IsSuccessStatusCode)
         {
@@ -208,7 +209,7 @@ public partial class RoomCharacterSheet
 
         Character.CurrentSporeInfestation = newValue;
 
-        var response = await Client!.PutAsJsonAsync($"/characters/current-spore-infestation/", new IdIntEditDto { Id = Character.Id, Value = Character.CurrentSporeInfestation });
+        var response = await Client!.PutAsJsonAsync($"/characters/current-spore-infestation/?roomId={Character.IdRoom}", new IdIntEditDto { Id = Character.Id, Value = Character.CurrentSporeInfestation });
 
         if (!response.IsSuccessStatusCode)
         {
@@ -224,7 +225,7 @@ public partial class RoomCharacterSheet
 
         Character.FleshWounds = newValue;
 
-        var response = await Client!.PutAsJsonAsync($"/characters/fleshwounds/", new IdIntEditDto { Id = Character.Id, Value = Character.FleshWounds });
+        var response = await Client!.PutAsJsonAsync($"/characters/fleshwounds/?roomId={Character.IdRoom}", new IdIntEditDto { Id = Character.Id, Value = Character.FleshWounds });
 
         if (!response.IsSuccessStatusCode)
         {
@@ -240,7 +241,7 @@ public partial class RoomCharacterSheet
 
         Character.Trauma = newValue;
 
-        var response = await Client!.PutAsJsonAsync($"/characters/trauma/", new IdIntEditDto { Id = Character.Id, Value = Character.Trauma });
+        var response = await Client!.PutAsJsonAsync($"/characters/trauma/?roomId={Character.IdRoom}", new IdIntEditDto { Id = Character.Id, Value = Character.Trauma });
 
         if (!response.IsSuccessStatusCode)
         {
@@ -263,7 +264,7 @@ public partial class RoomCharacterSheet
             Level = newValue
         };
 
-        var response = await Client!.PutAsJsonAsync("/character-backgrounds/", updateDto);
+        var response = await Client!.PutAsJsonAsync($"/character-backgrounds/?roomId={Character.IdRoom}", updateDto);
         if (!response.IsSuccessStatusCode) {
             var result = await response.Content.ReadFromJsonAsync<Result<object>>();
             Snackbar.Add(result?.Error ?? "Unknown error", Severity.Error);
@@ -335,7 +336,7 @@ public partial class RoomCharacterSheet
             Level = attribute.Level
         };
 
-        var response = await Client!.PutAsJsonAsync("/character-attributes/", updateDto);
+        var response = await Client!.PutAsJsonAsync($"/character-attributes/?roomId={Character.IdRoom}", updateDto);
         if (!response.IsSuccessStatusCode)
         {
             var result = await response.Content.ReadFromJsonAsync<Result<object>>();
@@ -353,7 +354,7 @@ public partial class RoomCharacterSheet
             Level = skill.Level
         };
 
-        var response = await Client!.PutAsJsonAsync("/character-skills/", updateDto);
+        var response = await Client!.PutAsJsonAsync($"/character-skills/?roomId={Character.IdRoom}", updateDto);
 
         if (!response.IsSuccessStatusCode)
         {
@@ -370,7 +371,7 @@ public partial class RoomCharacterSheet
             PotentialId = potential.PotentialId,
             Level = potential.Level
         };
-        var response = await Client!.PutAsJsonAsync("/character-potentials/", updateDto);
+        var response = await Client!.PutAsJsonAsync($"/character-potentials/?roomId={Character!.IdRoom}", updateDto);
         if (!response.IsSuccessStatusCode)
         {
             var result = await response.Content.ReadFromJsonAsync<Result<object>>();
@@ -383,7 +384,7 @@ public partial class RoomCharacterSheet
         if (Character is null)
             return;
 
-        var response = await Client!.PutAsJsonAsync($"/characters/notes/", new IdStringEditDto { Id = Character.Id, Value = Character.Notes });
+        var response = await Client!.PutAsJsonAsync($"/characters/notes/?roomId={Character.IdRoom}", new IdStringEditDto { Id = Character.Id, Value = Character.Notes });
 
         if (!response.IsSuccessStatusCode)
         {
@@ -473,7 +474,7 @@ public partial class RoomCharacterSheet
         if (Character is null)
             return;
 
-        var response = await Client!.DeleteAsync($"/character-potentials/{Character.Id}/{characterPotentialId}");
+        var response = await Client!.DeleteAsync($"/character-potentials/{Character.Id}/{characterPotentialId}?roomId={Character.IdRoom}");
         if (!response.IsSuccessStatusCode)
         {
             var result = await response.Content.ReadFromJsonAsync<Result<object>>();
@@ -481,7 +482,7 @@ public partial class RoomCharacterSheet
         }
     }
 
-    private static string GetCharacterUrl(Guid characterId, string view)
-    => $"/popped-out/{characterId}/{view}";
+    private string GetCharacterUrl(Guid characterId, string view)
+    => $"/popped-out/{characterId}/{view}?roomId={Character?.IdRoom}";
 
 }

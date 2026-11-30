@@ -18,7 +18,7 @@ public partial class ConceptList
 
     private async Task LoadConcepts()
     {
-        var conceptResult = await Client!.GetFromJsonAsync<Result<List<ConceptDto>>>("/concepts") ?? new Result<List<ConceptDto>> { IsError = true, Error = "Unknown error" };
+        var conceptResult = await Client!.GetFromJsonAsync<Result<List<ConceptDto>>>(GetDashboardTableUrl("/concepts")) ?? new Result<List<ConceptDto>> { IsError = true, Error = "Unknown error" };
         if (conceptResult.IsError)
         {
             Snackbar.Add("Error loading concepts: " + conceptResult.Error);

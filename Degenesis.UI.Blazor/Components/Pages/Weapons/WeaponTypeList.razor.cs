@@ -15,7 +15,7 @@ public partial class WeaponTypeList
 
     private async Task LoadWeaponTypes()
     {
-        var weaponTypeResult = await Client!.GetFromJsonAsync<Result<List<WeaponTypeDto>>>("/weapon-types") ?? new Result<List<WeaponTypeDto>> { IsError = true, Error = "Unknown error" };
+        var weaponTypeResult = await Client!.GetFromJsonAsync<Result<List<WeaponTypeDto>>>(GetDashboardTableUrl("/weapon-types")) ?? new Result<List<WeaponTypeDto>> { IsError = true, Error = "Unknown error" };
         if (weaponTypeResult.IsError)
         {
             Snackbar.Add($"Error loading weapon types: {weaponTypeResult.Error}", Severity.Error);

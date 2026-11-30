@@ -1,32 +1,40 @@
-﻿<MudNavMenu>
-    <MudNavLink Href="/dashboard/artifacts">Artifacts</MudNavLink>
-    <MudNavLink Href="/dashboard/burns">Burns</MudNavLink>
+﻿@inject NavigationManager NavigationManager
+
+<MudNavMenu>
+    <MudNavLink Href="@($"{DashboardPrefix}/artifacts")">Artifacts</MudNavLink>
+    <MudNavLink Href="@($"{DashboardPrefix}/burns")">Burns</MudNavLink>
     <MudNavGroup Title="Characters" Icon="@Icons.Material.Filled.Menu" Expanded="false">
-        <MudNavLink Href="/dashboard/attributes">Attributes</MudNavLink>
-        <MudNavLink Href="/dashboard/backgrounds">Backgrounds</MudNavLink>
-        <MudNavLink Href="/dashboard/concepts">Concepts</MudNavLink>
-        <MudNavLink Href="/dashboard/cults">Cults</MudNavLink>
-        <MudNavLink Href="/dashboard/cultures">Cultures</MudNavLink>
-        <MudNavLink Href="/dashboard/potentials">Potentials</MudNavLink>
-        <MudNavLink Href="/dashboard/potentialprerequisites">Potentials Prerequisites</MudNavLink>
-        <MudNavLink Href="/dashboard/ranks">Ranks</MudNavLink>
-        <MudNavLink Href="/dashboard/rankprerequisites">Rank Prerequisites</MudNavLink>
-        <MudNavLink Href="/dashboard/skills">Skills</MudNavLink>
+        <MudNavLink Href="@($"{DashboardPrefix}/attributes")">Attributes</MudNavLink>
+        <MudNavLink Href="@($"{DashboardPrefix}/backgrounds")">Backgrounds</MudNavLink>
+        <MudNavLink Href="@($"{DashboardPrefix}/concepts")">Concepts</MudNavLink>
+        <MudNavLink Href="@($"{DashboardPrefix}/cults")">Cults</MudNavLink>
+        <MudNavLink Href="@($"{DashboardPrefix}/cultures")">Cultures</MudNavLink>
+        <MudNavLink Href="@($"{DashboardPrefix}/potentials")">Potentials</MudNavLink>
+        <MudNavLink Href="@($"{DashboardPrefix}/potentialprerequisites")">Potentials Prerequisites</MudNavLink>
+        <MudNavLink Href="@($"{DashboardPrefix}/ranks")">Ranks</MudNavLink>
+        <MudNavLink Href="@($"{DashboardPrefix}/rankprerequisites")">Rank Prerequisites</MudNavLink>
+        <MudNavLink Href="@($"{DashboardPrefix}/skills")">Skills</MudNavLink>
     </MudNavGroup>
     <MudNavGroup Title="Equipments" Icon="@Icons.Material.Filled.Menu" Expanded="false">
-        <MudNavLink Href="/dashboard/equipments">Equipment</MudNavLink>
-        <MudNavLink Href="/dashboard/equipment-types">Equipment Types</MudNavLink>
+        <MudNavLink Href="@($"{DashboardPrefix}/equipments")">Equipment</MudNavLink>
+        <MudNavLink Href="@($"{DashboardPrefix}/equipment-types")">Equipment Types</MudNavLink>
     </MudNavGroup>
     <MudNavGroup Title="Protections" Icon="@Icons.Material.Filled.Menu" Expanded="false">
-        <MudNavLink Href="/dashboard/protections">Protections</MudNavLink>
+        <MudNavLink Href="@($"{DashboardPrefix}/protections")">Protections</MudNavLink>
     </MudNavGroup>
     <MudNavGroup Title="Vehicles" Icon="@Icons.Material.Filled.Menu" Expanded="false">
-        <MudNavLink Href="/dashboard/vehicles">Vehicles</MudNavLink>
-        <MudNavLink Href="/dashboard/vehicle-types">Vehicle Types</MudNavLink>
+        <MudNavLink Href="@($"{DashboardPrefix}/vehicles")">Vehicles</MudNavLink>
+        <MudNavLink Href="@($"{DashboardPrefix}/vehicle-types")">Vehicle Types</MudNavLink>
     </MudNavGroup>
     <MudNavGroup Title="Weapons" Icon="@Icons.Material.Filled.Menu" Expanded="false">
-        <MudNavLink Href="/dashboard/weapons">Weapons</MudNavLink>
-        <MudNavLink Href="/dashboard/weapon-types">Weapon Types</MudNavLink>
+        <MudNavLink Href="@($"{DashboardPrefix}/weapons")">Weapons</MudNavLink>
+        <MudNavLink Href="@($"{DashboardPrefix}/weapon-types")">Weapon Types</MudNavLink>
     </MudNavGroup>
-    <MudNavLink Href="/dashboard/base-npcs">Base NPCs</MudNavLink>
+    <MudNavLink Href="@($"{DashboardPrefix}/base-npcs")">Base NPCs</MudNavLink>
 </MudNavMenu>
+
+@code {
+    private string DashboardPrefix => NavigationManager.Uri.Contains("/gm-dashboard", StringComparison.OrdinalIgnoreCase)
+        ? "/gm-dashboard"
+        : "/admin-dashboard";
+}

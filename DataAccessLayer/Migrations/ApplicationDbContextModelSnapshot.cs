@@ -16,7 +16,7 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261123140403_InitialMigration";
+    public override string LastMigrationId => "20261126134905_InitialMigration";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -158,6 +158,9 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                     .IsRequired()
                     .HasColumnType("nvarchar(max)");
 
+                b.Property<Guid?>("IdGm")
+                    .HasColumnType("uniqueidentifier");
+
                 b.Property<string>("Name")
                     .IsRequired()
                     .HasMaxLength(100)
@@ -170,6 +173,8 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                     .HasColumnType("int");
 
                 b.HasKey("Id");
+
+                b.HasIndex("IdGm");
 
                 b.ToTable("Burns");
             });
@@ -185,12 +190,17 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                     .IsRequired()
                     .HasColumnType("nvarchar(max)");
 
+                b.Property<Guid?>("IdGm")
+                    .HasColumnType("uniqueidentifier");
+
                 b.Property<string>("Name")
                     .IsRequired()
                     .HasMaxLength(100)
                     .HasColumnType("nvarchar(100)");
 
                 b.HasKey("Id");
+
+                b.HasIndex("IdGm");
 
                 b.ToTable("Backgrounds");
             });
@@ -211,6 +221,9 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                     .IsRequired()
                     .HasColumnType("nvarchar(max)");
 
+                b.Property<Guid?>("IdGm")
+                    .HasColumnType("uniqueidentifier");
+
                 b.Property<bool>("IsFocusOriented")
                     .HasColumnType("bit");
 
@@ -220,6 +233,8 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                     .HasColumnType("nvarchar(100)");
 
                 b.HasKey("Id");
+
+                b.HasIndex("IdGm");
 
                 b.ToTable("Attributes");
             });
@@ -457,6 +472,9 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                     .IsRequired()
                     .HasColumnType("nvarchar(max)");
 
+                b.Property<Guid?>("IdGm")
+                    .HasColumnType("uniqueidentifier");
+
                 b.Property<string>("Name")
                     .IsRequired()
                     .HasMaxLength(100)
@@ -465,6 +483,8 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                 b.HasKey("Id");
 
                 b.HasIndex("BonusAttributeId");
+
+                b.HasIndex("IdGm");
 
                 b.ToTable("Concepts");
             });
@@ -494,6 +514,9 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                     .IsRequired()
                     .HasColumnType("nvarchar(max)");
 
+                b.Property<Guid?>("IdGm")
+                    .HasColumnType("uniqueidentifier");
+
                 b.Property<string>("ImageName")
                     .HasColumnType("nvarchar(max)");
 
@@ -503,6 +526,8 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                     .HasColumnType("nvarchar(100)");
 
                 b.HasKey("Id");
+
+                b.HasIndex("IdGm");
 
                 b.ToTable("Cults");
             });
@@ -520,12 +545,17 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                     .HasMaxLength(1000)
                     .HasColumnType("nvarchar(1000)");
 
+                b.Property<Guid?>("IdGm")
+                    .HasColumnType("uniqueidentifier");
+
                 b.Property<string>("Name")
                     .IsRequired()
                     .HasMaxLength(100)
                     .HasColumnType("nvarchar(100)");
 
                 b.HasKey("Id");
+
+                b.HasIndex("IdGm");
 
                 b.ToTable("Cultures");
             });
@@ -732,6 +762,9 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                     .HasMaxLength(1000)
                     .HasColumnType("nvarchar(1000)");
 
+                b.Property<Guid?>("IdGm")
+                    .HasColumnType("uniqueidentifier");
+
                 b.Property<string>("Name")
                     .IsRequired()
                     .HasMaxLength(100)
@@ -740,6 +773,8 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                 b.HasKey("Id");
 
                 b.HasIndex("CultId");
+
+                b.HasIndex("IdGm");
 
                 b.ToTable("Potentials");
             });
@@ -758,6 +793,9 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                     .HasColumnType("int");
 
                 b.Property<Guid?>("BackgroundRequiredId")
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<Guid?>("IdGm")
                     .HasColumnType("uniqueidentifier");
 
                 b.Property<bool>("IsBackgroundPrerequisite")
@@ -780,6 +818,8 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                 b.HasIndex("AttributeRequiredId");
 
                 b.HasIndex("BackgroundRequiredId");
+
+                b.HasIndex("IdGm");
 
                 b.HasIndex("RankRequiredId");
 
@@ -809,6 +849,9 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                     .HasMaxLength(200)
                     .HasColumnType("nvarchar(200)");
 
+                b.Property<Guid?>("IdGm")
+                    .HasColumnType("uniqueidentifier");
+
                 b.Property<string>("Name")
                     .IsRequired()
                     .HasMaxLength(100)
@@ -820,6 +863,8 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                 b.HasKey("Id");
 
                 b.HasIndex("CultId");
+
+                b.HasIndex("IdGm");
 
                 b.HasIndex("ParentRankId");
 
@@ -842,6 +887,9 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                 b.Property<Guid?>("BackgroundRequiredId")
                     .HasColumnType("uniqueidentifier");
 
+                b.Property<Guid?>("IdGm")
+                    .HasColumnType("uniqueidentifier");
+
                 b.Property<bool>("IsBackgroundPrerequisite")
                     .HasColumnType("bit");
 
@@ -856,6 +904,8 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                 b.HasIndex("AttributeRequiredId");
 
                 b.HasIndex("BackgroundRequiredId");
+
+                b.HasIndex("IdGm");
 
                 b.HasIndex("SkillRequiredId");
 
@@ -880,6 +930,9 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                     .IsRequired()
                     .HasColumnType("nvarchar(max)");
 
+                b.Property<Guid?>("IdGm")
+                    .HasColumnType("uniqueidentifier");
+
                 b.Property<bool>("IsFocusOriented")
                     .HasColumnType("bit");
 
@@ -891,6 +944,8 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                 b.HasKey("Id");
 
                 b.HasIndex("CAttributeId");
+
+                b.HasIndex("IdGm");
 
                 b.ToTable("Skills");
             });
@@ -917,6 +972,9 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                 b.Property<Guid>("EquipmentTypeId")
                     .HasColumnType("uniqueidentifier");
 
+                b.Property<Guid?>("IdGm")
+                    .HasColumnType("uniqueidentifier");
+
                 b.Property<string>("Name")
                     .IsRequired()
                     .HasMaxLength(100)
@@ -940,6 +998,8 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
 
                 b.HasIndex("EquipmentTypeId");
 
+                b.HasIndex("IdGm");
+
                 b.ToTable("Equipments");
             });
 
@@ -949,12 +1009,17 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                     .ValueGeneratedOnAdd()
                     .HasColumnType("uniqueidentifier");
 
+                b.Property<Guid?>("IdGm")
+                    .HasColumnType("uniqueidentifier");
+
                 b.Property<string>("Name")
                     .IsRequired()
                     .HasMaxLength(100)
                     .HasColumnType("nvarchar(100)");
 
                 b.HasKey("Id");
+
+                b.HasIndex("IdGm");
 
                 b.ToTable("EquipmentTypes");
             });
@@ -985,6 +1050,9 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                     .IsRequired()
                     .HasColumnType("nvarchar(max)");
 
+                b.Property<Guid?>("IdGm")
+                    .HasColumnType("uniqueidentifier");
+
                 b.Property<string>("Initiative")
                     .IsRequired()
                     .HasColumnType("nvarchar(max)");
@@ -1006,6 +1074,8 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                     .HasColumnType("nvarchar(max)");
 
                 b.HasKey("Id");
+
+                b.HasIndex("IdGm");
 
                 b.ToTable("BaseNPCs");
             });
@@ -1169,6 +1239,9 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                 b.Property<int>("Encumbrance")
                     .HasColumnType("int");
 
+                b.Property<Guid?>("IdGm")
+                    .HasColumnType("uniqueidentifier");
+
                 b.Property<string>("Name")
                     .IsRequired()
                     .HasMaxLength(100)
@@ -1193,6 +1266,8 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                     .HasColumnType("nvarchar(max)");
 
                 b.HasKey("Id");
+
+                b.HasIndex("IdGm");
 
                 b.ToTable("Protections");
             });
@@ -1508,6 +1583,9 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                     .HasMaxLength(1000)
                     .HasColumnType("nvarchar(1000)");
 
+                b.Property<Guid?>("IdGm")
+                    .HasColumnType("uniqueidentifier");
+
                 b.Property<int>("MaxSpeed")
                     .HasColumnType("int");
 
@@ -1540,6 +1618,8 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
 
                 b.HasIndex("CultId");
 
+                b.HasIndex("IdGm");
+
                 b.HasIndex("VehicleTypeId");
 
                 b.ToTable("Vehicles");
@@ -1557,12 +1637,17 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                     .HasMaxLength(1000)
                     .HasColumnType("nvarchar(1000)");
 
+                b.Property<Guid?>("IdGm")
+                    .HasColumnType("uniqueidentifier");
+
                 b.Property<string>("Name")
                     .IsRequired()
                     .HasMaxLength(100)
                     .HasColumnType("nvarchar(100)");
 
                 b.HasKey("Id");
+
+                b.HasIndex("IdGm");
 
                 b.ToTable("VehicleTypes");
             });
@@ -1606,6 +1691,9 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                     .HasMaxLength(1000)
                     .HasColumnType("nvarchar(1000)");
 
+                b.Property<Guid?>("IdGm")
+                    .HasColumnType("uniqueidentifier");
+
                 b.Property<int>("Magazine")
                     .HasColumnType("int");
 
@@ -1642,6 +1730,8 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
 
                 b.HasIndex("AttributeId");
 
+                b.HasIndex("IdGm");
+
                 b.HasIndex("SkillId");
 
                 b.HasIndex("WeaponTypeId");
@@ -1660,12 +1750,17 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                     .IsRequired()
                     .HasColumnType("nvarchar(max)");
 
+                b.Property<Guid?>("IdGm")
+                    .HasColumnType("uniqueidentifier");
+
                 b.Property<string>("Name")
                     .IsRequired()
                     .HasMaxLength(100)
                     .HasColumnType("nvarchar(100)");
 
                 b.HasKey("Id");
+
+                b.HasIndex("IdGm");
 
                 b.ToTable("WeaponTypes");
             });
@@ -1680,12 +1775,17 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                     .IsRequired()
                     .HasColumnType("nvarchar(max)");
 
+                b.Property<Guid?>("IdGm")
+                    .HasColumnType("uniqueidentifier");
+
                 b.Property<string>("Name")
                     .IsRequired()
                     .HasMaxLength(100)
                     .HasColumnType("nvarchar(100)");
 
                 b.HasKey("Id");
+
+                b.HasIndex("IdGm");
 
                 b.ToTable("Artifacts");
             });

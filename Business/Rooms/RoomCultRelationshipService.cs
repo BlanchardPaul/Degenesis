@@ -21,6 +21,9 @@ public class RoomCultRelationshipService(ApplicationDbContext context, IRoomBroa
     {
         try
         {
+            if (_context.RequestedRoomId != roomId || !await _context.IsCurrentUserMemberOfRoomAsync(roomId))
+                return new Result<List<CultRelationshipDto>> { IsError = true, Error = "You are not a member of this room" };
+
             var relationships = await _context.RoomCultRelationships
                 .Where(r => r.IdRoom == roomId)
                 .OrderBy(r => r.Cult.Name)
@@ -47,6 +50,9 @@ public class RoomCultRelationshipService(ApplicationDbContext context, IRoomBroa
     {
         try
         {
+            if (_context.RequestedRoomId != roomId || !await _context.IsCurrentUserMemberOfRoomAsync(roomId))
+                return new Result<object> { IsError = true, Error = "You are not a member of this room" };
+
             var relationship = await _context.RoomCultRelationships
                 .FirstOrDefaultAsync(r => r.Id == relationshipId && r.IdRoom == roomId);
             if (relationship is null)
@@ -70,8 +76,12 @@ public class RoomCultRelationshipService(ApplicationDbContext context, IRoomBroa
             if (idIntEditDto.Value is < -6 or > 6)
                 return new Result<object> { IsError = true, Error = "Relationship must be between -6 and 6" };
 
+            var roomId = _context.RequestedRoomId;
+            if (roomId is null || !await _context.IsCurrentUserMemberOfRoomAsync(roomId.Value))
+                return new Result<object> { IsError = true, Error = "You are not a member of this room" };
+
             var relationship = await _context.RoomCultRelationships
-                .FirstOrDefaultAsync(r => r.Id == idIntEditDto.Id);
+                .FirstOrDefaultAsync(r => r.Id == idIntEditDto.Id && r.IdRoom == roomId.Value);
             if (relationship is null)
                 return new Result<object> { IsError = true, Error = "Relationship not found" };
             relationship.Relationship = idIntEditDto.Value;

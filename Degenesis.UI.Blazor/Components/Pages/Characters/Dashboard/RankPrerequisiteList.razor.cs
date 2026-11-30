@@ -19,7 +19,7 @@ public partial class RankPrerequisiteList
 
     private async Task LoadRankPrerequisites()
     {
-        var rankPrerequisiteResult = await Client!.GetFromJsonAsync<Result<List<RankPrerequisiteDto>>>("/rank-prerequisites") ?? new Result<List<RankPrerequisiteDto>> { IsError = true, Error = "Unknown error" };
+        var rankPrerequisiteResult = await Client!.GetFromJsonAsync<Result<List<RankPrerequisiteDto>>>(GetDashboardTableUrl("/rank-prerequisites")) ?? new Result<List<RankPrerequisiteDto>> { IsError = true, Error = "Unknown error" };
         if(rankPrerequisiteResult.IsError)
         {
             Snackbar.Add($"Error loading rank prerequisites: {rankPrerequisiteResult.Error}", Severity.Error);

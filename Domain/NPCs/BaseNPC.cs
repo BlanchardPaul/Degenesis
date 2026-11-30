@@ -1,8 +1,9 @@
 ﻿namespace Domain.NPCs;
 
-public class BaseNPC
+public class BaseNPC : Domain.Users.IGmOwnedRule
 {
     public Guid Id { get; set; }
+    public Guid? IdGm { get; set; }
     public string Name { get; set; } = string.Empty;
     public string Initiative { get; set; } = string.Empty;
     public string Specialty {  get; set; } = string.Empty;

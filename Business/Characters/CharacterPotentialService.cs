@@ -26,6 +26,8 @@ public class CharacterPotentialService(ApplicationDbContext context, IRoomBroadc
                 .FirstOrDefaultAsync(cp => cp.Id == potentialToCreate.Id);
             if (existingCharacter is null)
                 return new Result<object> { IsError = true, Error = "Character not found" };
+            if (_context.RequestedRoomId != existingCharacter.IdRoom || !await _context.IsCurrentUserMemberOfRoomAsync(existingCharacter.IdRoom))
+                return new Result<object> { IsError = true, Error = "You are not a member of this room" };
 
             var existingPotential = await _context.Potentials
                 .FirstOrDefaultAsync(cp => cp.Id == potentialToCreate.Value);
@@ -65,6 +67,8 @@ public class CharacterPotentialService(ApplicationDbContext context, IRoomBroadc
                 .FirstOrDefaultAsync(c => c.Id == existingCharacterPotential.CharacterId);
             if (character is null)
                 return new Result<object> { IsError = true, Error = "Character not found" };
+            if (_context.RequestedRoomId != character.IdRoom || !await _context.IsCurrentUserMemberOfRoomAsync(character.IdRoom))
+                return new Result<object> { IsError = true, Error = "You are not a member of this room" };
 
             int oldValue = existingCharacterPotential.Level;
             int newValue = characterPotential.Level;
@@ -99,6 +103,10 @@ public class CharacterPotentialService(ApplicationDbContext context, IRoomBroadc
                 .FirstOrDefaultAsync(cp => cp.CharacterId == characterId && cp.PotentialId == characterPotentialId);
             if (existingCharacterPotential is null)
                 return new Result<object> { IsError = true, Error = "CharacterPotential not found" };
+
+            var character = await _context.Characters.FirstOrDefaultAsync(c => c.Id == characterId);
+            if (character is null || _context.RequestedRoomId != character.IdRoom || !await _context.IsCurrentUserMemberOfRoomAsync(character.IdRoom))
+                return new Result<object> { IsError = true, Error = "You are not a member of this room" };
 
             _context.Remove(existingCharacterPotential);
 

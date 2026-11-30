@@ -17,7 +17,7 @@ public partial class RankList
 
     private async Task LoadRanks()
     {
-        var rankResult = await Client!.GetFromJsonAsync<Result<List<RankDto>>>("/ranks") ?? new Result<List<RankDto>> { IsError = true, Error = "Unknown error" };
+        var rankResult = await Client!.GetFromJsonAsync<Result<List<RankDto>>>(GetDashboardTableUrl("/ranks")) ?? new Result<List<RankDto>> { IsError = true, Error = "Unknown error" };
         if(rankResult.IsError)
         {
             Snackbar.Add($"Error loading ranks: {rankResult.Error}", Severity.Error);

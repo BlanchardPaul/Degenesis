@@ -17,7 +17,7 @@ public interface IUserService
     Task<Result<string>> LoginAsync(UserLoginDto userLoginDto);
     Task<Result<AccountDisplayDto>> GetAccountAsync(string userName);
     Task<Result<List<UserDtoForAdmin>>> GetUsersForAdminAsync();
-    Task<Result<object>> UpdateRoleForAdminAsync(string userName, string roleName);
+    Task<Result<object>> UpdateRolesForAdminAsync(string userName, IReadOnlyCollection<string> roleNames);
     Task<Result<object>> DeleteUserForAdminAsync(string userName);
     Task<Result<object>> UpdateUserNameAsync(UpdateUserNameDto dto);
     Task<Result<object>> UpdateEmailAsync(UpdateEmailDto dto);
@@ -78,7 +78,11 @@ public class UserService(UserManager<ApplicationUser> userManager, IMapper mappe
                 return new Result<string> { IsError = true, Error = "JWT key is not configured" };
             var key = Encoding.UTF8.GetBytes(keyConfig);
             var userRoles = await _userManager.GetRolesAsync(user);
-            var claims = new List<Claim> { new(ClaimTypes.Name, user.UserName!) };
+            var claims = new List<Claim>
+            {
+                new(ClaimTypes.Name, user.UserName!),
+                new(ClaimTypes.NameIdentifier, user.Id.ToString())
+            };
             claims.AddRange(userRoles.Select(role => new Claim(ClaimTypes.Role, role)));
 
             var tokenDescriptor = new SecurityTokenDescriptor
@@ -143,24 +147,32 @@ public class UserService(UserManager<ApplicationUser> userManager, IMapper mappe
         }
     }
 
-    public async Task<Result<object>> UpdateRoleForAdminAsync(string userName, string roleName)
+    public async Task<Result<object>> UpdateRolesForAdminAsync(string userName, IReadOnlyCollection<string> roleNames)
     {
-        if (roleName is not (Role.Admin or Role.GameMaster or Role.Player))
-            return new Result<object> { IsError = true, Error = "Invalid role" };
+        var validRoles = new HashSet<string>(StringComparer.Ordinal)
+        {
+            Role.Admin,
+            Role.GameMaster,
+            Role.Player
+        };
+        var selectedRoles = roleNames.ToHashSet(StringComparer.Ordinal);
+        if (selectedRoles.Count == 0 || selectedRoles.Count != roleNames.Count || selectedRoles.Any(role => !validRoles.Contains(role)))
+            return new Result<object> { IsError = true, Error = "Select at least one valid role." };
 
         var user = await _userManager.FindByNameAsync(userName);
         if (user is null)
             return new Result<object> { IsError = true, Error = "User not found" };
 
         var currentRoles = await _userManager.GetRolesAsync(user);
-        if (!currentRoles.Contains(roleName))
+        var rolesToAdd = selectedRoles.Except(currentRoles, StringComparer.Ordinal).ToArray();
+        if (rolesToAdd.Length > 0)
         {
-            var addResult = await _userManager.AddToRoleAsync(user, roleName);
+            var addResult = await _userManager.AddToRolesAsync(user, rolesToAdd);
             if (!addResult.Succeeded)
                 return new Result<object> { IsError = true, Error = string.Join("; ", addResult.Errors.Select(error => error.Description)) };
         }
 
-        var rolesToRemove = currentRoles.Where(role => role != roleName).ToArray();
+        var rolesToRemove = currentRoles.Except(selectedRoles, StringComparer.Ordinal).ToArray();
         if (rolesToRemove.Length > 0)
         {
             var removeResult = await _userManager.RemoveFromRolesAsync(user, rolesToRemove);

@@ -15,7 +15,7 @@ public partial class NpcAddFromBase
 
     protected override async Task OnAuthenticatedInitializedAsync()
     {
-        var result = await Client!.GetFromJsonAsync<Result<List<BaseNPCDto>>>("/base-npcs")
+        var result = await Client!.GetFromJsonAsync<Result<List<BaseNPCDto>>>($"/base-npcs?roomId={IdRoom}")
             ?? new Result<List<BaseNPCDto>> { IsError = true, Error = "Unknown error" };
         if (result.IsError)
         {

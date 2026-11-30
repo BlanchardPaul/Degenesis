@@ -102,7 +102,7 @@ public partial class DiceRollModal
             // Load full character data
             try
             {
-                var response = await Client!.GetFromJsonAsync<Result<CharacterDisplayDto>>($"/characters/gm/character/{characterId}")
+                var response = await Client!.GetFromJsonAsync<Result<CharacterDisplayDto>>($"/characters/gm/character/{characterId}?roomId={IdRoom}")
                     ?? new Result<CharacterDisplayDto> { IsError = true, Error = "Unknown error" };
                 if (!response.IsError && response.Value is not null)
                 {
@@ -344,7 +344,7 @@ public partial class DiceRollModal
             SkillId = _selectedSkillId.Value
         };
 
-        var response = await Client!.PostAsJsonAsync("/character-saved-dice-rolls/", dto);
+        var response = await Client!.PostAsJsonAsync($"/character-saved-dice-rolls/?roomId={IdRoom}", dto);
         if (!response.IsSuccessStatusCode)
         {
             var error = await response.Content.ReadFromJsonAsync<Result<object>>();

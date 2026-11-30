@@ -16,7 +16,7 @@ public partial class CharacterAddBurn
 
     protected override async Task OnAuthenticatedInitializedAsync()
     {
-        var result = await Client!.GetFromJsonAsync<Result<List<BurnDto>>>("/burns") ?? new Result<List<BurnDto>> { IsError = true, Error = "Unknown error" };
+        var result = await Client!.GetFromJsonAsync<Result<List<BurnDto>>>($"/burns?roomId={Character.IdRoom}") ?? new Result<List<BurnDto>> { IsError = true, Error = "Unknown error" };
         if (result.IsError)
         {
             Snackbar.Add("Error loading burns: " + result.Error);
@@ -36,7 +36,7 @@ public partial class CharacterAddBurn
             return;
         }
 
-        var response = await Client!.PostAsJsonAsync($"/character-burns/", new CharacterBurnCreateDto { Id = Guid.NewGuid(), CharacterId = Character.Id, BurnId = burnId });
+        var response = await Client!.PostAsJsonAsync($"/character-burns/?roomId={Character.IdRoom}", new CharacterBurnCreateDto { Id = Guid.NewGuid(), CharacterId = Character.Id, BurnId = burnId });
         if (!response.IsSuccessStatusCode)
         {
             var result = await response.Content.ReadFromJsonAsync<Result<object>>();

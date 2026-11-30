@@ -35,87 +35,87 @@ public static class CharacterEndpoints
             return result.IsError ? Results.BadRequest(result) : Results.Created();
         });
 
-        group.MapPut("/basic-infos", async (CharacterBasicInfosEditDto characterBasicInfos, ICharacterService service) =>
+        group.MapPut("/basic-infos", async (CharacterBasicInfosEditDto characterBasicInfos, Guid roomId, ICharacterService service) =>
         {
-            var result = await service.UpdateCharacterBasicInfosAsync(characterBasicInfos);
+            var result = await service.UpdateCharacterBasicInfosAsync(characterBasicInfos, roomId);
             return result.IsError ? Results.BadRequest(result) : Results.Ok();
         });
         
-        group.MapPut("/chroniclermoney", async (IdIntEditDto characterChroniclerMoney, ICharacterService service) =>
+        group.MapPut("/chroniclermoney", async (IdIntEditDto characterChroniclerMoney, Guid roomId, ICharacterService service) =>
         {
-            var result = await service.UpdateCharacterChroniclerMoneyAsync(characterChroniclerMoney);
+            var result = await service.UpdateCharacterChroniclerMoneyAsync(characterChroniclerMoney, roomId);
             return result.IsError ? Results.BadRequest(result) : Results.Ok();
         });
 
-        group.MapPut("/current-spore-infestation", async (IdIntEditDto characterCurrentSporeInfestation, ICharacterService service) =>
+        group.MapPut("/current-spore-infestation", async (IdIntEditDto characterCurrentSporeInfestation, Guid roomId, ICharacterService service) =>
         {
-            var result = await service.UpdateCharacterCurrentSporeInfestationAsync(characterCurrentSporeInfestation);
+            var result = await service.UpdateCharacterCurrentSporeInfestationAsync(characterCurrentSporeInfestation, roomId);
             return result.IsError ? Results.BadRequest(result) : Results.Ok();
         });
 
-        group.MapPut("/dinar", async (IdIntEditDto characterDinar, ICharacterService service) =>
+        group.MapPut("/dinar", async (IdIntEditDto characterDinar, Guid roomId, ICharacterService service) =>
         {
-            var result = await service.UpdateCharacterDinarAsync(characterDinar);
+            var result = await service.UpdateCharacterDinarAsync(characterDinar, roomId);
             return result.IsError ? Results.BadRequest(result) : Results.Ok();
         });
 
-        group.MapPut("/ego", async (IdIntEditDto characterEgo, ICharacterService service) =>
+        group.MapPut("/ego", async (IdIntEditDto characterEgo, Guid roomId, ICharacterService service) =>
         {
-            var result = await service.UpdateCharacterEgoAsync(characterEgo);
+            var result = await service.UpdateCharacterEgoAsync(characterEgo, roomId);
             return result.IsError ? Results.BadRequest(result) : Results.Ok();
         });
 
-        group.MapPut("/fleshwounds", async (IdIntEditDto characterFleshWounds, ICharacterService service) =>
+        group.MapPut("/fleshwounds", async (IdIntEditDto characterFleshWounds, Guid roomId, ICharacterService service) =>
         {
-            var result = await service.UpdateCharacterFleshWoundsAsync(characterFleshWounds);
+            var result = await service.UpdateCharacterFleshWoundsAsync(characterFleshWounds, roomId);
             return result.IsError ? Results.BadRequest(result) : Results.Ok();
         });
 
-        group.MapPut("/notes", async (IdStringEditDto characterNotes, ICharacterService service) =>
+        group.MapPut("/notes", async (IdStringEditDto characterNotes, Guid roomId, ICharacterService service) =>
         {
-            var result = await service.UpdateCharacterNotesAsync(characterNotes);
+            var result = await service.UpdateCharacterNotesAsync(characterNotes, roomId);
             return result.IsError ? Results.BadRequest(result) : Results.Ok();
         });
-        group.MapPut("/inventory-notes", async (IdStringEditDto characterInventoryNotes, ICharacterService service) =>
+        group.MapPut("/inventory-notes", async (IdStringEditDto characterInventoryNotes, Guid roomId, ICharacterService service) =>
         {
-            var result = await service.UpdateCharacterInventoryNotesAsync(characterInventoryNotes);
-            return result.IsError ? Results.BadRequest(result) : Results.Ok();
-        });
-
-
-        group.MapPut("/permanent-spore-infestation", async (IdIntEditDto characterPermanentSporeInfestation, ICharacterService service) =>
-        {
-            var result = await service.UpdateCharacterPermanentSporeInfestationAsync(characterPermanentSporeInfestation);
+            var result = await service.UpdateCharacterInventoryNotesAsync(characterInventoryNotes, roomId);
             return result.IsError ? Results.BadRequest(result) : Results.Ok();
         });
 
-        group.MapPut("/rank", async (IdGuidEditDto characterRank, ICharacterService service) =>
+
+        group.MapPut("/permanent-spore-infestation", async (IdIntEditDto characterPermanentSporeInfestation, Guid roomId, ICharacterService service) =>
         {
-            var result = await service.UpdateCharacterRankAsync(characterRank);
+            var result = await service.UpdateCharacterPermanentSporeInfestationAsync(characterPermanentSporeInfestation, roomId);
             return result.IsError ? Results.BadRequest(result) : Results.Ok();
         });
 
-        group.MapPut("/trauma", async (IdIntEditDto characterTrauma, ICharacterService service) =>
+        group.MapPut("/rank", async (IdGuidEditDto characterRank, Guid roomId, ICharacterService service) =>
         {
-            var result = await service.UpdateCharacterTraumaAsync(characterTrauma);
+            var result = await service.UpdateCharacterRankAsync(characterRank, roomId);
             return result.IsError ? Results.BadRequest(result) : Results.Ok();
         });
 
-        group.MapPut("/xp", async (IdIntEditDto characterXp, ICharacterService service) =>
+        group.MapPut("/trauma", async (IdIntEditDto characterTrauma, Guid roomId, ICharacterService service) =>
         {
-            var result = await service.UpdateCharacterXpAsync(characterXp);
+            var result = await service.UpdateCharacterTraumaAsync(characterTrauma, roomId);
             return result.IsError ? Results.BadRequest(result) : Results.Ok();
         });
 
-        group.MapPost("/{characterId:guid}/avatar", async (Guid characterId, IFormFile file, ICharacterService service, ClaimsPrincipal user) =>
+        group.MapPut("/xp", async (IdIntEditDto characterXp, Guid roomId, ICharacterService service) =>
         {
-            var result = await service.SetCharacterAvatarAsync(characterId, file, user.Identity?.Name ?? string.Empty);
+            var result = await service.UpdateCharacterXpAsync(characterXp, roomId);
+            return result.IsError ? Results.BadRequest(result) : Results.Ok();
+        });
+
+        group.MapPost("/{characterId:guid}/avatar", async (Guid characterId, Guid roomId, IFormFile file, ICharacterService service, ClaimsPrincipal user) =>
+        {
+            var result = await service.SetCharacterAvatarAsync(characterId, roomId, file, user.Identity?.Name ?? string.Empty);
             return result.IsError ? Results.BadRequest(result) : Results.Ok();
         }).DisableAntiforgery();
 
-        group.MapDelete("/{characterId:guid}/avatar", async (Guid characterId, ICharacterService service, ClaimsPrincipal user) =>
+        group.MapDelete("/{characterId:guid}/avatar", async (Guid characterId, Guid roomId, ICharacterService service, ClaimsPrincipal user) =>
         {
-            var result = await service.RemoveCharacterAvatarAsync(characterId, user.Identity?.Name ?? string.Empty);
+            var result = await service.RemoveCharacterAvatarAsync(characterId, roomId, user.Identity?.Name ?? string.Empty);
             return result.IsError ? Results.BadRequest(result) : Results.Ok();
         });
 

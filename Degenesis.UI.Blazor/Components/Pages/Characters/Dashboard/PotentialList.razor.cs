@@ -18,7 +18,7 @@ public partial class PotentialList
 
     private async Task LoadPotentials()
     {
-        var potentialResult = await Client!.GetFromJsonAsync<Result<List<PotentialDto>>>("/potentials") ?? new Result<List<PotentialDto>> { IsError = true, Error = "Unknown error" };
+        var potentialResult = await Client!.GetFromJsonAsync<Result<List<PotentialDto>>>(GetDashboardTableUrl("/potentials")) ?? new Result<List<PotentialDto>> { IsError = true, Error = "Unknown error" };
         if(potentialResult.IsError)
         {
             Snackbar.Add($"Error loading potentials: {potentialResult.Error}", Severity.Error);

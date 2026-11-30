@@ -6,7 +6,8 @@ public partial class RoomGmCharacterList
 {
     [Parameter]
     public List<CharacterDisplayForGMListDto> GmCharacters { get; set; } = [];
+    [Parameter] public Guid IdRoom { get; set; }
 
-    private static string GetCharacterUrl(Guid characterId, string view)
-        => $"/popped-out/{characterId}/{view}";
+    private string GetCharacterUrl(Guid characterId, string view)
+        => $"/popped-out/{characterId}/{view}?roomId={IdRoom}";
 }

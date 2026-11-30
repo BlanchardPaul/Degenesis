@@ -232,7 +232,7 @@ else
                 }
             </MudItem>
 
-            <MudItem xs="3" class="d-flex flex-column" Style="height: 100%; border-left: 1px solid #ccc;">
+            <MudItem xs="3" class="d-flex flex-column chat-column-bg" Style="height: 100%; border-left: 1px solid #ccc;">
                 <div class="p-2">
                     <MudText Typo="Typo.subtitle1">GM: @room.GMName</MudText>
                     <MudText Typo="Typo.subtitle2">Players: @string.Join(", ", room.Players)</MudText>
@@ -293,7 +293,8 @@ else
                                   OnKeyUp="@(async e => { if (e.Key == "Enter") await SendMessage(); })"
                                   Class="flex-grow-1" />
 
-                    <MudButton OnClick="SendMessage"
+                    <MudButton Variant="Variant.Filled"
+                               OnClick="SendMessage"
                                Color="Color.Primary"
                                Class="ml-2">Send</MudButton>
                 </div>

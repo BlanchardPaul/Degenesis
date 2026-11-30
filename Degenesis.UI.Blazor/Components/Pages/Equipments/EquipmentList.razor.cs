@@ -19,7 +19,7 @@ public partial class EquipmentList
 
     private async Task LoadEquipments()
     {
-        var equipmentResult = await Client!.GetFromJsonAsync<Result<List<EquipmentDto>>>("/equipments") ?? new Result<List<EquipmentDto>> { IsError = true, Error = "Unknown error" };
+        var equipmentResult = await Client!.GetFromJsonAsync<Result<List<EquipmentDto>>>(GetDashboardTableUrl("/equipments")) ?? new Result<List<EquipmentDto>> { IsError = true, Error = "Unknown error" };
         if (equipmentResult.IsError)
         {
             Snackbar.Add($"Error loading equipments: {equipmentResult.Error}", Severity.Error);

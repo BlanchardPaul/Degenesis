@@ -41,7 +41,7 @@ public partial class CreateCharacter
     protected override async Task OnAuthenticatedInitializedAsync()
     {
         Character.IdRoom = IdRoom;
-        var resultCulture = await Client!.GetFromJsonAsync<Result<List<CultureDto>>>("/cultures") ?? new Result<List<CultureDto>> { IsError = true, Error = "Unknown error" };
+        var resultCulture = await Client!.GetFromJsonAsync<Result<List<CultureDto>>>($"/cultures?roomId={IdRoom}") ?? new Result<List<CultureDto>> { IsError = true, Error = "Unknown error" };
         if (resultCulture.IsError)
         {
             Snackbar.Add("Error loading Cultures: " + resultCulture.Error);
@@ -50,7 +50,7 @@ public partial class CreateCharacter
         else
             Cultures = resultCulture.Value ?? [];
 
-        var resultConcept = await Client!.GetFromJsonAsync<Result<List<ConceptDto>>>("/concepts") ?? new Result<List<ConceptDto>> { IsError = true, Error = "Unknown error" };
+        var resultConcept = await Client!.GetFromJsonAsync<Result<List<ConceptDto>>>($"/concepts?roomId={IdRoom}") ?? new Result<List<ConceptDto>> { IsError = true, Error = "Unknown error" };
         if (resultConcept.IsError)
         {
             Snackbar.Add("Error loading Concepts: " + resultConcept.Error);
@@ -59,7 +59,7 @@ public partial class CreateCharacter
         else
             Concepts = resultConcept.Value ?? [];
 
-        var resultAttribute = await Client!.GetFromJsonAsync<Result<List<AttributeDto>>>("/attributes") ?? new Result<List<AttributeDto>> { IsError = true, Error = "Unknown error" };
+        var resultAttribute = await Client!.GetFromJsonAsync<Result<List<AttributeDto>>>($"/attributes?roomId={IdRoom}") ?? new Result<List<AttributeDto>> { IsError = true, Error = "Unknown error" };
         if (resultAttribute.IsError)
         {
             Snackbar.Add("Error loading Attributes: " + resultAttribute.Error);
@@ -68,7 +68,7 @@ public partial class CreateCharacter
         else
             Attributes = resultAttribute.Value ?? [];
 
-        var resultSkill = await Client!.GetFromJsonAsync<Result<List<SkillDto>>>("/skills") ?? new Result<List<SkillDto>> { IsError = true, Error = "Unknown error" };
+        var resultSkill = await Client!.GetFromJsonAsync<Result<List<SkillDto>>>($"/skills?roomId={IdRoom}") ?? new Result<List<SkillDto>> { IsError = true, Error = "Unknown error" };
         if (resultSkill.IsError)
         {
             Snackbar.Add("Error loading Skills: " + resultSkill.Error);
@@ -77,7 +77,7 @@ public partial class CreateCharacter
         else
             Skills = resultSkill.Value ?? [];
 
-        var resultBackground = await Client!.GetFromJsonAsync<Result<List<BackgroundDto>>>("/backgrounds") ?? new Result<List<BackgroundDto>> { IsError = true, Error = "Unknown error" };
+        var resultBackground = await Client!.GetFromJsonAsync<Result<List<BackgroundDto>>>($"/backgrounds?roomId={IdRoom}") ?? new Result<List<BackgroundDto>> { IsError = true, Error = "Unknown error" };
         if (resultBackground.IsError)
         {
             Snackbar.Add("Error loading Backgrounds: " + resultBackground.Error);
@@ -86,7 +86,7 @@ public partial class CreateCharacter
         else
             Backgrounds = resultBackground.Value ?? [];
 
-        var resultRank = await Client!.GetFromJsonAsync<Result<List<RankDto>>>("/ranks") ?? new Result<List<RankDto>> { IsError = true, Error = "Unknown error" };
+        var resultRank = await Client!.GetFromJsonAsync<Result<List<RankDto>>>($"/ranks?roomId={IdRoom}") ?? new Result<List<RankDto>> { IsError = true, Error = "Unknown error" };
         if (resultRank.IsError)
         {
             Snackbar.Add("Error loading Ranks: " + resultRank.Error);
@@ -95,7 +95,7 @@ public partial class CreateCharacter
         else
             Ranks = resultRank.Value ?? [];
 
-        var resultPotential = await Client!.GetFromJsonAsync<Result<List<PotentialDto>>>("/potentials") ?? new Result<List<PotentialDto>> { IsError = true, Error = "Unknown error" };
+        var resultPotential = await Client!.GetFromJsonAsync<Result<List<PotentialDto>>>($"/potentials?roomId={IdRoom}") ?? new Result<List<PotentialDto>> { IsError = true, Error = "Unknown error" };
         if (resultPotential.IsError)
         {
             Snackbar.Add("Error loading Potentials: " + resultPotential.Error);
@@ -171,7 +171,7 @@ public partial class CreateCharacter
     {
         try
         {
-            var response = await Client!.PostAsJsonAsync("/characters", Character);
+            var response = await Client!.PostAsJsonAsync($"/characters?roomId={Character.IdRoom}", Character);
             if (!response.IsSuccessStatusCode)
             {
                 var result = await response.Content.ReadFromJsonAsync<Result<object>>();

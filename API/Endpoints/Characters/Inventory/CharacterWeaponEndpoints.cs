@@ -18,14 +18,14 @@ public static class CharacterWeaponEndpoints
             var result = await service.CreateAsync(characterWeaponCreate);
             return result.IsError ? Results.BadRequest(result) : Results.Created();
         });
-        group.MapPut("/", async (CharacterWeaponDto characterWeaponDto, ICharacterWeaponService service) =>
+        group.MapPut("/", async (CharacterWeaponDto characterWeaponDto, Guid roomId, ICharacterWeaponService service) =>
         {
-            var result = await service.UpdateAsync(characterWeaponDto);
+            var result = await service.UpdateAsync(characterWeaponDto, roomId);
             return result.IsError ? Results.BadRequest(result) : Results.Ok();
         });
-        group.MapDelete("/{id:guid}", async (Guid id, ICharacterWeaponService service) =>
+        group.MapDelete("/{id:guid}", async (Guid id, Guid roomId, ICharacterWeaponService service) =>
         {
-            var result = await service.DeleteAsync(id);
+            var result = await service.DeleteAsync(id, roomId);
             return result.IsError ? Results.BadRequest(result) : Results.NoContent();
         });
     }

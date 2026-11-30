@@ -12,8 +12,8 @@ public interface ICharacterBurnService
     Task<Result<CharacterBurnDto>> GetByIdAsync(Guid id);
     Task<Result<List<CharacterBurnDto>>> GetByCharacterIdAsync(Guid characterId);
     Task<Result<object>> CreateAsync(CharacterBurnCreateDto characterBurn);
-    Task<Result<object>> UpdateAsync(CharacterBurnDto characterBurn);
-    Task<Result<object>> DeleteAsync(Guid id);
+    Task<Result<object>> UpdateAsync(CharacterBurnDto characterBurn, Guid roomId);
+    Task<Result<object>> DeleteAsync(Guid id, Guid roomId);
 }
 
 public class CharacterBurnService(ApplicationDbContext context, IMapper mapper, IRoomBroadcastService broadcast) : ICharacterBurnService
@@ -63,11 +63,13 @@ public class CharacterBurnService(ApplicationDbContext context, IMapper mapper, 
         {
             var characterBurn = _mapper.Map<CharacterBurn>(characterBurnCreate);
 
-            var existingCharacter = await _context.Characters.FindAsync(characterBurnCreate.CharacterId);
+            var existingCharacter = await _context.Characters.FirstOrDefaultAsync(character => character.Id == characterBurnCreate.CharacterId);
             if (existingCharacter is null)
                 return new Result<object> { IsError = true, Error = "Character not found" };
+            if (_context.RequestedRoomId != existingCharacter.IdRoom || !await _context.IsCurrentUserMemberOfRoomAsync(existingCharacter.IdRoom))
+                return new Result<object> { IsError = true, Error = "You are not a member of this room" };
 
-            var existingBurn = await _context.Burns.FindAsync(characterBurnCreate.BurnId);
+            var existingBurn = await _context.Burns.FirstOrDefaultAsync(rule => rule.Id == characterBurnCreate.BurnId);
             if (existingBurn is null)
                 return new Result<object> { IsError = true, Error = "Burn not found" };
 
@@ -85,12 +87,17 @@ public class CharacterBurnService(ApplicationDbContext context, IMapper mapper, 
         }
     }
 
-    public async Task<Result<object>> UpdateAsync(CharacterBurnDto characterBurn)
+    public async Task<Result<object>> UpdateAsync(CharacterBurnDto characterBurn, Guid roomId)
     {
         try
         {
-            var existing = await _context.CharacterBurns.FirstOrDefaultAsync(cb => cb.Id == characterBurn.Id);
-            if (existing is null)
+            if (_context.RequestedRoomId != roomId || !await _context.IsCurrentUserMemberOfRoomAsync(roomId))
+                return new Result<object> { IsError = true, Error = "You are not a member of this room" };
+
+            var existing = await _context.CharacterBurns
+                .Include(cb => cb.Character)
+                .FirstOrDefaultAsync(cb => cb.Id == characterBurn.Id);
+            if (existing is null || existing.Character.IdRoom != roomId)
                 return new Result<object> { IsError = true, Error = "CharacterBurn not found" };
 
             _mapper.Map(characterBurn, existing);
@@ -104,12 +111,17 @@ public class CharacterBurnService(ApplicationDbContext context, IMapper mapper, 
         }
     }
 
-    public async Task<Result<object>> DeleteAsync(Guid id)
+    public async Task<Result<object>> DeleteAsync(Guid id, Guid roomId)
     {
         try
         {
-            var characterBurn = await _context.CharacterBurns.FirstOrDefaultAsync(cb => cb.Id == id);
-            if (characterBurn is null)
+            if (_context.RequestedRoomId != roomId || !await _context.IsCurrentUserMemberOfRoomAsync(roomId))
+                return new Result<object> { IsError = true, Error = "You are not a member of this room" };
+
+            var characterBurn = await _context.CharacterBurns
+                .Include(cb => cb.Character)
+                .FirstOrDefaultAsync(cb => cb.Id == id);
+            if (characterBurn is null || characterBurn.Character.IdRoom != roomId)
                 return new Result<object> { IsError = true, Error = "CharacterBurn not found" };
 
             _context.CharacterBurns.Remove(characterBurn);

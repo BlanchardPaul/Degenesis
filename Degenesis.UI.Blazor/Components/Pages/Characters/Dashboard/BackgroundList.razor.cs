@@ -16,7 +16,7 @@ public partial class BackgroundList
 
     private async Task LoadBackgrounds()
     {
-        var result = await Client!.GetFromJsonAsync<Result<List<BackgroundDto>>>("/backgrounds") ?? new Result<List<BackgroundDto>> { IsError = true, Error = "Unknown error" };
+        var result = await Client!.GetFromJsonAsync<Result<List<BackgroundDto>>>(GetDashboardTableUrl("/backgrounds")) ?? new Result<List<BackgroundDto>> { IsError = true, Error = "Unknown error" };
         if (result.IsError)
         {
             Snackbar.Add("Error loading backgrounds: " + result.Error);

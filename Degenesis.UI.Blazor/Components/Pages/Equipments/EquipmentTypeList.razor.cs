@@ -16,7 +16,7 @@ public partial class EquipmentTypeList
 
     private async Task LoadEquipmentTypes()
     {
-        var equipmentTypeResult = await Client!.GetFromJsonAsync<Result<List<EquipmentTypeDto>>>("/equipment-types") ?? new Result<List<EquipmentTypeDto>> { IsError = true, Error = "Unknown error" };
+        var equipmentTypeResult = await Client!.GetFromJsonAsync<Result<List<EquipmentTypeDto>>>(GetDashboardTableUrl("/equipment-types")) ?? new Result<List<EquipmentTypeDto>> { IsError = true, Error = "Unknown error" };
         if (equipmentTypeResult.IsError)
         {
             Snackbar.Add($"Error loading equipment types: {equipmentTypeResult.Error}", Severity.Error);

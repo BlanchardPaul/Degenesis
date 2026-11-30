@@ -16,7 +16,7 @@ public partial class CultList
 
     private async Task LoadCults()
     {
-        var cultResult = await Client!.GetFromJsonAsync<Result<List<CultDto>>>("/cults") ?? new Result<List<CultDto>> { IsError = true, Error = "Unknown error" };
+        var cultResult = await Client!.GetFromJsonAsync<Result<List<CultDto>>>(GetDashboardTableUrl("/cults")) ?? new Result<List<CultDto>> { IsError = true, Error = "Unknown error" };
         if (cultResult.IsError)
         {
             Snackbar.Add("Error loading cults: " + cultResult.Error);

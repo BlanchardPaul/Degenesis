@@ -17,7 +17,7 @@ public partial class ArtifactList : AuthenticatedComponentBase
 
     private async Task LoadArtifacts()
     {
-        var result = await Client!.GetFromJsonAsync<Result<List<ArtifactDto>>>("/artifacts") ?? new Result<List<ArtifactDto>> { IsError = true, Error = "Unknown error" };
+        var result = await Client!.GetFromJsonAsync<Result<List<ArtifactDto>>>(GetDashboardTableUrl("/artifacts")) ?? new Result<List<ArtifactDto>> { IsError = true, Error = "Unknown error" };
         if (result.IsError)
         {
             Snackbar.Add("Error loading artifacts: " + result.Error);

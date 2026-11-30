@@ -18,9 +18,9 @@ public static class UserEndpoints
         })
         .RequireAuthorization(policy => policy.RequireRole(Role.Admin));
 
-        group.MapPut("/management/{userName}/role", async (string userName, [FromBody] string role, IUserService service) =>
+        group.MapPut("/management/{userName}/role", async (string userName, [FromBody] List<string> roles, IUserService service) =>
         {
-            var result = await service.UpdateRoleForAdminAsync(userName, role);
+            var result = await service.UpdateRolesForAdminAsync(userName, roles);
             return result.IsError ? Results.BadRequest(result) : Results.Ok(result);
         })
         .RequireAuthorization(policy => policy.RequireRole(Role.Admin));

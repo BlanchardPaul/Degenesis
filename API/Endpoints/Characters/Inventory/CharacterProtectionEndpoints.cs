@@ -19,14 +19,14 @@ public static class CharacterProtectionEndpoints
             var result = await service.CreateAsync(characterProtection);
             return result.IsError ? Results.BadRequest(result) : Results.Created();
         });
-        group.MapPut("/", async (CharacterProtectionDto characterProtection, ICharacterProtectionService service) =>
+        group.MapPut("/", async (CharacterProtectionDto characterProtection, Guid roomId, ICharacterProtectionService service) =>
         {
-            var result = await service.UpdateAsync(characterProtection);
+            var result = await service.UpdateAsync(characterProtection, roomId);
             return result.IsError ? Results.BadRequest(result) : Results.Ok();
         });
-        group.MapDelete("/{id:guid}", async (Guid id, ICharacterProtectionService service) =>
+        group.MapDelete("/{id:guid}", async (Guid id, Guid roomId, ICharacterProtectionService service) =>
         {
-            var result = await service.DeleteAsync(id);
+            var result = await service.DeleteAsync(id, roomId);
             return result.IsError ? Results.BadRequest(result) : Results.NoContent();
         });
     }

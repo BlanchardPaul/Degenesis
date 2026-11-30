@@ -7,7 +7,7 @@ using Microsoft.EntityFrameworkCore;
 namespace Business.Characters;
 public interface ICharacterAttributeService
 {
-    Task<Result<object>> UpdateCharacterAttributeAsync(CharacterAttributeDto characterAttribute);
+    Task<Result<object>> UpdateCharacterAttributeAsync(CharacterAttributeDto characterAttribute, Guid roomId);
 }
 
 public class CharacterAttributeService(ApplicationDbContext context, IRoomBroadcastService broadcast) : ICharacterAttributeService
@@ -15,13 +15,17 @@ public class CharacterAttributeService(ApplicationDbContext context, IRoomBroadc
     private readonly ApplicationDbContext _context = context;
     private readonly IRoomBroadcastService _broadcast = broadcast;
 
-    public async Task<Result<object>> UpdateCharacterAttributeAsync(CharacterAttributeDto characterAttribute)
+    public async Task<Result<object>> UpdateCharacterAttributeAsync(CharacterAttributeDto characterAttribute, Guid roomId)
     {
         try
         {
+            if (_context.RequestedRoomId != roomId || !await _context.IsCurrentUserMemberOfRoomAsync(roomId))
+                return new Result<object> { IsError = true, Error = "You are not a member of this room" };
+
             var existingCharacterAttribute = await _context.CharacterAttributes
-                .FirstOrDefaultAsync(ca => ca.CharacterId == characterAttribute.CharacterId && ca.AttributeId == characterAttribute.AttributeId) ;
-            if(existingCharacterAttribute is null)
+                .Include(link => link.Character)
+                .FirstOrDefaultAsync(ca => ca.CharacterId == characterAttribute.CharacterId && ca.AttributeId == characterAttribute.AttributeId);
+            if (existingCharacterAttribute is null || existingCharacterAttribute.Character.IdRoom != roomId)
                 return new Result<object> { IsError = true, Error = "CharacterAttribute not found" };
 
             var attribute = await _context.Attributes

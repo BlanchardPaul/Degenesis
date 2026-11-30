@@ -45,7 +45,7 @@ public partial class RoomCharacterInventory
         if (Character is null)
             return;
 
-        var result = await Client!.PutAsJsonAsync($"/character-artifacts/", CharacterArtifact);
+        var result = await Client!.PutAsJsonAsync($"/character-artifacts/?roomId={Character.IdRoom}", CharacterArtifact);
 
         if (!result.IsSuccessStatusCode)
         {
@@ -73,7 +73,10 @@ public partial class RoomCharacterInventory
 
     private async Task DeleteCharacterArtifact(Guid artifactId)
     {
-        var result = await Client!.DeleteAsync($"/character-artifacts/{artifactId}");
+        if (Character is null)
+            return;
+
+        var result = await Client!.DeleteAsync($"/character-artifacts/{artifactId}?roomId={Character.IdRoom}");
         if (!result.IsSuccessStatusCode)
             Snackbar.Add("Error during deletion", Severity.Error);
         else
@@ -111,7 +114,7 @@ public partial class RoomCharacterInventory
     {
         if (Character is null)
             return;
-        var result = await Client!.PutAsJsonAsync($"/character-burns/", CharacterBurn);
+        var result = await Client!.PutAsJsonAsync($"/character-burns/?roomId={Character.IdRoom}", CharacterBurn);
         if (!result.IsSuccessStatusCode)
         {
             Snackbar.Add("Error while updating Burn", Severity.Error);
@@ -138,7 +141,10 @@ public partial class RoomCharacterInventory
 
     private async Task DeleteCharacterBurn(Guid burnId)
     {
-        var result = await Client!.DeleteAsync($"/character-burns/{burnId}");
+        if (Character is null)
+            return;
+
+        var result = await Client!.DeleteAsync($"/character-burns/{burnId}?roomId={Character.IdRoom}");
         if (!result.IsSuccessStatusCode)
             Snackbar.Add("Error during deletion", Severity.Error);
         else
@@ -198,7 +204,10 @@ public partial class RoomCharacterInventory
 
     private async Task DeleteCharacterEquipment(Guid equipmentId)
     {
-        var result = await Client!.DeleteAsync($"/character-equipments/{equipmentId}");
+        if (Character is null)
+            return;
+
+        var result = await Client!.DeleteAsync($"/character-equipments/{equipmentId}?roomId={Character.IdRoom}");
         if (!result.IsSuccessStatusCode)
             Snackbar.Add("Error during deletion", Severity.Error);
         else
@@ -242,7 +251,7 @@ public partial class RoomCharacterInventory
     {
         if (Character is null)
             return;
-        var result = await Client!.PutAsJsonAsync($"/character-protections/", CharacterProtection);
+        var result = await Client!.PutAsJsonAsync($"/character-protections/?roomId={Character.IdRoom}", CharacterProtection);
         if (!result.IsSuccessStatusCode)
         {
             Snackbar.Add("Error while updating Protection", Severity.Error);
@@ -269,7 +278,10 @@ public partial class RoomCharacterInventory
 
     private async Task DeleteCharacterProtection(Guid protectionId)
     {
-        var result = await Client!.DeleteAsync($"/character-protections/{protectionId}");
+        if (Character is null)
+            return;
+
+        var result = await Client!.DeleteAsync($"/character-protections/{protectionId}?roomId={Character.IdRoom}");
         if (!result.IsSuccessStatusCode)
             Snackbar.Add("Error during deletion", Severity.Error);
         else
@@ -313,7 +325,7 @@ public partial class RoomCharacterInventory
     {
         if (Character is null)
             return;
-        var result = await Client!.PutAsJsonAsync($"/character-vehicles/", CharacterVehicle);
+        var result = await Client!.PutAsJsonAsync($"/character-vehicles/?roomId={Character.IdRoom}", CharacterVehicle);
         if (!result.IsSuccessStatusCode)
         {
             Snackbar.Add("Error while updating Vehicle", Severity.Error);
@@ -340,7 +352,10 @@ public partial class RoomCharacterInventory
 
     private async Task DeleteCharacterVehicle(Guid vehicleId)
     {
-        var result = await Client!.DeleteAsync($"/character-vehicles/{vehicleId }");
+        if (Character is null)
+            return;
+
+        var result = await Client!.DeleteAsync($"/character-vehicles/{vehicleId}?roomId={Character.IdRoom}");
         if (!result.IsSuccessStatusCode)
             Snackbar.Add("Error during deletion", Severity.Error);
         else
@@ -412,7 +427,7 @@ public partial class RoomCharacterInventory
     {
         if (Character is null)
             return;
-        var result = await Client!.PutAsJsonAsync($"/character-weapons/", CharacterWeapon);
+        var result = await Client!.PutAsJsonAsync($"/character-weapons/?roomId={Character.IdRoom}", CharacterWeapon);
         if (!result.IsSuccessStatusCode)
         {
             Snackbar.Add("Error while updating Weapon", Severity.Error);
@@ -439,7 +454,10 @@ public partial class RoomCharacterInventory
 
     private async Task DeleteCharacterWeapon(Guid weaponId)
     {
-        var result = await Client!.DeleteAsync($"/character-weapons/{weaponId}");
+        if (Character is null)
+            return;
+
+        var result = await Client!.DeleteAsync($"/character-weapons/{weaponId}?roomId={Character.IdRoom}");
         if (!result.IsSuccessStatusCode)
             Snackbar.Add("Error during deletion", Severity.Error);
         else
@@ -467,7 +485,7 @@ public partial class RoomCharacterInventory
         if (Character is null)
             return;
 
-        var response = await Client!.PutAsJsonAsync($"/characters/inventory-notes/", new IdStringEditDto { Id = Character.Id, Value = Character.InventoryNotes });
+        var response = await Client!.PutAsJsonAsync($"/characters/inventory-notes/?roomId={Character.IdRoom}", new IdStringEditDto { Id = Character.Id, Value = Character.InventoryNotes });
 
         if (!response.IsSuccessStatusCode)
         {

@@ -64,7 +64,7 @@ public partial class SavedRollsDrawer
 
     private async Task DeleteSavedRollAsync(Guid savedRollId)
     {
-        var response = await Client!.DeleteAsync($"/character-saved-dice-rolls/{savedRollId}");
+        var response = await Client!.DeleteAsync($"/character-saved-dice-rolls/{savedRollId}?roomId={IdRoom}");
         if (!response.IsSuccessStatusCode)
         {
             var result = await response.Content.ReadFromJsonAsync<Result<object>>();

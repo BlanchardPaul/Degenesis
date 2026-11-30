@@ -10,9 +10,9 @@ public static class CharacterBackgroundEndpoints
     {
         var group = app.MapGroup("/character-backgrounds").WithTags("Character Backgrounds");
 
-        group.MapPut("/", async (CharacterBackgroundDto characterBackground, ICharacterBackgroundService service) =>
+        group.MapPut("/", async (CharacterBackgroundDto characterBackground, Guid roomId, ICharacterBackgroundService service) =>
         {
-            var result = await service.UpdateCharacterBackgroundAsync(characterBackground);
+            var result = await service.UpdateCharacterBackgroundAsync(characterBackground, roomId);
             return result.IsError ? Results.BadRequest(result) : Results.Ok();
         });
     }

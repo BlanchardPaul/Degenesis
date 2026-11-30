@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Components.Server.ProtectedBrowserStorage;
+﻿using Microsoft.AspNetCore.Components;
+using Microsoft.AspNetCore.Components.Server.ProtectedBrowserStorage;
 using System.Net.Http.Headers;
 
 namespace Degenesis.UI.Blazor.Extensions;
@@ -7,11 +8,13 @@ public class AuthenticatedHttpClientService
 {
     private readonly IHttpClientFactory _clientFactory;
     private readonly ProtectedLocalStorage _localStorage;
+    private readonly NavigationManager _navigationManager;
 
-    public AuthenticatedHttpClientService(IHttpClientFactory clientFactory, ProtectedLocalStorage localStorage)
+    public AuthenticatedHttpClientService(IHttpClientFactory clientFactory, ProtectedLocalStorage localStorage, NavigationManager navigationManager)
     {
         _clientFactory = clientFactory;
         _localStorage = localStorage;
+        _navigationManager = navigationManager;
     }
 
     // Method to get an authentified HTTP client
@@ -31,13 +34,24 @@ public class AuthenticatedHttpClientService
                     new AuthenticationHeaderValue("Bearer", token);
             }
 
+            AddDashboardContext(client);
             return client;
         }
         catch (Exception)
         {
-            return _clientFactory.CreateClient("API");
+            var client = _clientFactory.CreateClient("API");
+            AddDashboardContext(client);
+            return client;
         }
 
+    }
+
+    private void AddDashboardContext(HttpClient client)
+    {
+        var path = new Uri(_navigationManager.Uri).AbsolutePath;
+        if (path.Equals("/gm-dashboard", StringComparison.OrdinalIgnoreCase)
+            || path.StartsWith("/gm-dashboard/", StringComparison.OrdinalIgnoreCase))
+            client.DefaultRequestHeaders.Add("X-Dashboard-Context", "gm");
     }
 
     public async Task<string?> GetTokenAsync()

@@ -1,7 +1,8 @@
 ﻿namespace Domain.Characters;
-public class PotentialPrerequisite
+public class PotentialPrerequisite : Domain.Users.IGmOwnedRule
 {
     public Guid Id { get; set; }
+    public Guid? IdGm { get; set; }
     public Guid? AttributeRequiredId { get; set; }
     public CAttribute? AttributeRequired { get; set; }
     public Guid? SkillRequiredId { get; set; }

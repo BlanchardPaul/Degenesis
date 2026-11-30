@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace DataAccessLayer.Migrations;
 
 [DbContext(typeof(ApplicationDbContext))]
-[Migration("20261123140403_InitialMigration")]
-partial class _20261123140403_InitialMigration
+[Migration("20261126134905_InitialMigration")]
+partial class _20261126134905_InitialMigration
 {
     /// <inheritdoc />
     protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -156,6 +156,9 @@ partial class _20261123140403_InitialMigration
                     .IsRequired()
                     .HasColumnType("nvarchar(max)");
 
+                b.Property<Guid?>("IdGm")
+                    .HasColumnType("uniqueidentifier");
+
                 b.Property<string>("Name")
                     .IsRequired()
                     .HasMaxLength(100)
@@ -168,6 +171,8 @@ partial class _20261123140403_InitialMigration
                     .HasColumnType("int");
 
                 b.HasKey("Id");
+
+                b.HasIndex("IdGm");
 
                 b.ToTable("Burns");
             });
@@ -183,12 +188,17 @@ partial class _20261123140403_InitialMigration
                     .IsRequired()
                     .HasColumnType("nvarchar(max)");
 
+                b.Property<Guid?>("IdGm")
+                    .HasColumnType("uniqueidentifier");
+
                 b.Property<string>("Name")
                     .IsRequired()
                     .HasMaxLength(100)
                     .HasColumnType("nvarchar(100)");
 
                 b.HasKey("Id");
+
+                b.HasIndex("IdGm");
 
                 b.ToTable("Backgrounds");
             });
@@ -209,6 +219,9 @@ partial class _20261123140403_InitialMigration
                     .IsRequired()
                     .HasColumnType("nvarchar(max)");
 
+                b.Property<Guid?>("IdGm")
+                    .HasColumnType("uniqueidentifier");
+
                 b.Property<bool>("IsFocusOriented")
                     .HasColumnType("bit");
 
@@ -218,6 +231,8 @@ partial class _20261123140403_InitialMigration
                     .HasColumnType("nvarchar(100)");
 
                 b.HasKey("Id");
+
+                b.HasIndex("IdGm");
 
                 b.ToTable("Attributes");
             });
@@ -455,6 +470,9 @@ partial class _20261123140403_InitialMigration
                     .IsRequired()
                     .HasColumnType("nvarchar(max)");
 
+                b.Property<Guid?>("IdGm")
+                    .HasColumnType("uniqueidentifier");
+
                 b.Property<string>("Name")
                     .IsRequired()
                     .HasMaxLength(100)
@@ -463,6 +481,8 @@ partial class _20261123140403_InitialMigration
                 b.HasKey("Id");
 
                 b.HasIndex("BonusAttributeId");
+
+                b.HasIndex("IdGm");
 
                 b.ToTable("Concepts");
             });
@@ -492,6 +512,9 @@ partial class _20261123140403_InitialMigration
                     .IsRequired()
                     .HasColumnType("nvarchar(max)");
 
+                b.Property<Guid?>("IdGm")
+                    .HasColumnType("uniqueidentifier");
+
                 b.Property<string>("ImageName")
                     .HasColumnType("nvarchar(max)");
 
@@ -501,6 +524,8 @@ partial class _20261123140403_InitialMigration
                     .HasColumnType("nvarchar(100)");
 
                 b.HasKey("Id");
+
+                b.HasIndex("IdGm");
 
                 b.ToTable("Cults");
             });
@@ -518,12 +543,17 @@ partial class _20261123140403_InitialMigration
                     .HasMaxLength(1000)
                     .HasColumnType("nvarchar(1000)");
 
+                b.Property<Guid?>("IdGm")
+                    .HasColumnType("uniqueidentifier");
+
                 b.Property<string>("Name")
                     .IsRequired()
                     .HasMaxLength(100)
                     .HasColumnType("nvarchar(100)");
 
                 b.HasKey("Id");
+
+                b.HasIndex("IdGm");
 
                 b.ToTable("Cultures");
             });
@@ -730,6 +760,9 @@ partial class _20261123140403_InitialMigration
                     .HasMaxLength(1000)
                     .HasColumnType("nvarchar(1000)");
 
+                b.Property<Guid?>("IdGm")
+                    .HasColumnType("uniqueidentifier");
+
                 b.Property<string>("Name")
                     .IsRequired()
                     .HasMaxLength(100)
@@ -738,6 +771,8 @@ partial class _20261123140403_InitialMigration
                 b.HasKey("Id");
 
                 b.HasIndex("CultId");
+
+                b.HasIndex("IdGm");
 
                 b.ToTable("Potentials");
             });
@@ -756,6 +791,9 @@ partial class _20261123140403_InitialMigration
                     .HasColumnType("int");
 
                 b.Property<Guid?>("BackgroundRequiredId")
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<Guid?>("IdGm")
                     .HasColumnType("uniqueidentifier");
 
                 b.Property<bool>("IsBackgroundPrerequisite")
@@ -778,6 +816,8 @@ partial class _20261123140403_InitialMigration
                 b.HasIndex("AttributeRequiredId");
 
                 b.HasIndex("BackgroundRequiredId");
+
+                b.HasIndex("IdGm");
 
                 b.HasIndex("RankRequiredId");
 
@@ -807,6 +847,9 @@ partial class _20261123140403_InitialMigration
                     .HasMaxLength(200)
                     .HasColumnType("nvarchar(200)");
 
+                b.Property<Guid?>("IdGm")
+                    .HasColumnType("uniqueidentifier");
+
                 b.Property<string>("Name")
                     .IsRequired()
                     .HasMaxLength(100)
@@ -818,6 +861,8 @@ partial class _20261123140403_InitialMigration
                 b.HasKey("Id");
 
                 b.HasIndex("CultId");
+
+                b.HasIndex("IdGm");
 
                 b.HasIndex("ParentRankId");
 
@@ -840,6 +885,9 @@ partial class _20261123140403_InitialMigration
                 b.Property<Guid?>("BackgroundRequiredId")
                     .HasColumnType("uniqueidentifier");
 
+                b.Property<Guid?>("IdGm")
+                    .HasColumnType("uniqueidentifier");
+
                 b.Property<bool>("IsBackgroundPrerequisite")
                     .HasColumnType("bit");
 
@@ -854,6 +902,8 @@ partial class _20261123140403_InitialMigration
                 b.HasIndex("AttributeRequiredId");
 
                 b.HasIndex("BackgroundRequiredId");
+
+                b.HasIndex("IdGm");
 
                 b.HasIndex("SkillRequiredId");
 
@@ -878,6 +928,9 @@ partial class _20261123140403_InitialMigration
                     .IsRequired()
                     .HasColumnType("nvarchar(max)");
 
+                b.Property<Guid?>("IdGm")
+                    .HasColumnType("uniqueidentifier");
+
                 b.Property<bool>("IsFocusOriented")
                     .HasColumnType("bit");
 
@@ -889,6 +942,8 @@ partial class _20261123140403_InitialMigration
                 b.HasKey("Id");
 
                 b.HasIndex("CAttributeId");
+
+                b.HasIndex("IdGm");
 
                 b.ToTable("Skills");
             });
@@ -915,6 +970,9 @@ partial class _20261123140403_InitialMigration
                 b.Property<Guid>("EquipmentTypeId")
                     .HasColumnType("uniqueidentifier");
 
+                b.Property<Guid?>("IdGm")
+                    .HasColumnType("uniqueidentifier");
+
                 b.Property<string>("Name")
                     .IsRequired()
                     .HasMaxLength(100)
@@ -938,6 +996,8 @@ partial class _20261123140403_InitialMigration
 
                 b.HasIndex("EquipmentTypeId");
 
+                b.HasIndex("IdGm");
+
                 b.ToTable("Equipments");
             });
 
@@ -947,12 +1007,17 @@ partial class _20261123140403_InitialMigration
                     .ValueGeneratedOnAdd()
                     .HasColumnType("uniqueidentifier");
 
+                b.Property<Guid?>("IdGm")
+                    .HasColumnType("uniqueidentifier");
+
                 b.Property<string>("Name")
                     .IsRequired()
                     .HasMaxLength(100)
                     .HasColumnType("nvarchar(100)");
 
                 b.HasKey("Id");
+
+                b.HasIndex("IdGm");
 
                 b.ToTable("EquipmentTypes");
             });
@@ -983,6 +1048,9 @@ partial class _20261123140403_InitialMigration
                     .IsRequired()
                     .HasColumnType("nvarchar(max)");
 
+                b.Property<Guid?>("IdGm")
+                    .HasColumnType("uniqueidentifier");
+
                 b.Property<string>("Initiative")
                     .IsRequired()
                     .HasColumnType("nvarchar(max)");
@@ -1004,6 +1072,8 @@ partial class _20261123140403_InitialMigration
                     .HasColumnType("nvarchar(max)");
 
                 b.HasKey("Id");
+
+                b.HasIndex("IdGm");
 
                 b.ToTable("BaseNPCs");
             });
@@ -1167,6 +1237,9 @@ partial class _20261123140403_InitialMigration
                 b.Property<int>("Encumbrance")
                     .HasColumnType("int");
 
+                b.Property<Guid?>("IdGm")
+                    .HasColumnType("uniqueidentifier");
+
                 b.Property<string>("Name")
                     .IsRequired()
                     .HasMaxLength(100)
@@ -1191,6 +1264,8 @@ partial class _20261123140403_InitialMigration
                     .HasColumnType("nvarchar(max)");
 
                 b.HasKey("Id");
+
+                b.HasIndex("IdGm");
 
                 b.ToTable("Protections");
             });
@@ -1506,6 +1581,9 @@ partial class _20261123140403_InitialMigration
                     .HasMaxLength(1000)
                     .HasColumnType("nvarchar(1000)");
 
+                b.Property<Guid?>("IdGm")
+                    .HasColumnType("uniqueidentifier");
+
                 b.Property<int>("MaxSpeed")
                     .HasColumnType("int");
 
@@ -1538,6 +1616,8 @@ partial class _20261123140403_InitialMigration
 
                 b.HasIndex("CultId");
 
+                b.HasIndex("IdGm");
+
                 b.HasIndex("VehicleTypeId");
 
                 b.ToTable("Vehicles");
@@ -1555,12 +1635,17 @@ partial class _20261123140403_InitialMigration
                     .HasMaxLength(1000)
                     .HasColumnType("nvarchar(1000)");
 
+                b.Property<Guid?>("IdGm")
+                    .HasColumnType("uniqueidentifier");
+
                 b.Property<string>("Name")
                     .IsRequired()
                     .HasMaxLength(100)
                     .HasColumnType("nvarchar(100)");
 
                 b.HasKey("Id");
+
+                b.HasIndex("IdGm");
 
                 b.ToTable("VehicleTypes");
             });
@@ -1604,6 +1689,9 @@ partial class _20261123140403_InitialMigration
                     .HasMaxLength(1000)
                     .HasColumnType("nvarchar(1000)");
 
+                b.Property<Guid?>("IdGm")
+                    .HasColumnType("uniqueidentifier");
+
                 b.Property<int>("Magazine")
                     .HasColumnType("int");
 
@@ -1640,6 +1728,8 @@ partial class _20261123140403_InitialMigration
 
                 b.HasIndex("AttributeId");
 
+                b.HasIndex("IdGm");
+
                 b.HasIndex("SkillId");
 
                 b.HasIndex("WeaponTypeId");
@@ -1658,12 +1748,17 @@ partial class _20261123140403_InitialMigration
                     .IsRequired()
                     .HasColumnType("nvarchar(max)");
 
+                b.Property<Guid?>("IdGm")
+                    .HasColumnType("uniqueidentifier");
+
                 b.Property<string>("Name")
                     .IsRequired()
                     .HasMaxLength(100)
                     .HasColumnType("nvarchar(100)");
 
                 b.HasKey("Id");
+
+                b.HasIndex("IdGm");
 
                 b.ToTable("WeaponTypes");
             });
@@ -1678,12 +1773,17 @@ partial class _20261123140403_InitialMigration
                     .IsRequired()
                     .HasColumnType("nvarchar(max)");
 
+                b.Property<Guid?>("IdGm")
+                    .HasColumnType("uniqueidentifier");
+
                 b.Property<string>("Name")
                     .IsRequired()
                     .HasMaxLength(100)
                     .HasColumnType("nvarchar(100)");
 
                 b.HasKey("Id");
+
+                b.HasIndex("IdGm");
 
                 b.ToTable("Artifacts");
             });

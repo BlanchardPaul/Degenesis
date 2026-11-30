@@ -17,7 +17,7 @@ public partial class BurnList : AuthenticatedComponentBase
 
     private async Task LoadBurns()
     {
-        var result = await Client!.GetFromJsonAsync<Result<List<BurnDto>>>("/burns") ?? new Result<List<BurnDto>> { IsError = true, Error = "Unknown error" };
+        var result = await Client!.GetFromJsonAsync<Result<List<BurnDto>>>(GetDashboardTableUrl("/burns")) ?? new Result<List<BurnDto>> { IsError = true, Error = "Unknown error" };
         if (result.IsError)
         {
             Snackbar.Add("Error loading burns: " + result.Error);

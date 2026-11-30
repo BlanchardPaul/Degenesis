@@ -12,8 +12,8 @@ public interface ICharacterProtectionService
 {
     Task<Result<List<CharacterProtectionDto>>> GetByCharacterIdAsync(Guid characterId);
     Task<Result<object>> CreateAsync(CharacterProtectionCreateDto characterProtection);
-    Task<Result<object>> UpdateAsync(CharacterProtectionDto characterProtection);
-    Task<Result<object>> DeleteAsync(Guid id);
+    Task<Result<object>> UpdateAsync(CharacterProtectionDto characterProtection, Guid roomId);
+    Task<Result<object>> DeleteAsync(Guid id, Guid roomId);
 }
 
 public class CharacterProtectionService(ApplicationDbContext context, IMapper mapper, IRoomBroadcastService broadcast) : ICharacterProtectionService
@@ -45,11 +45,13 @@ public class CharacterProtectionService(ApplicationDbContext context, IMapper ma
         {
             var characterProtection = _mapper.Map<CharacterProtection>(characterProtectionCreate);
 
-            var existingCharacter = await _context.Characters.FindAsync(characterProtection.CharacterId);
+            var existingCharacter = await _context.Characters.FirstOrDefaultAsync(character => character.Id == characterProtection.CharacterId);
             if (existingCharacter is null)
                 return new Result<object> { IsError = true, Error = "Character not found" };
+            if (_context.RequestedRoomId != existingCharacter.IdRoom || !await _context.IsCurrentUserMemberOfRoomAsync(existingCharacter.IdRoom))
+                return new Result<object> { IsError = true, Error = "You are not a member of this room" };
 
-            var existingProtection = await _context.Protections.FindAsync(characterProtection.ProtectionId);
+            var existingProtection = await _context.Protections.FirstOrDefaultAsync(rule => rule.Id == characterProtection.ProtectionId);
             if (existingProtection is null)
                 return new Result<object> { IsError = true, Error = "Protection not found" };
 
@@ -72,12 +74,17 @@ public class CharacterProtectionService(ApplicationDbContext context, IMapper ma
         }
     }
 
-    public async Task<Result<object>> UpdateAsync(CharacterProtectionDto characterProtectionDto)
+    public async Task<Result<object>> UpdateAsync(CharacterProtectionDto characterProtectionDto, Guid roomId)
     {
         try
         {
-            var existing = await _context.CharacterProtections.FirstOrDefaultAsync(cb => cb.Id == characterProtectionDto.Id);
-            if (existing is null)
+            if (_context.RequestedRoomId != roomId || !await _context.IsCurrentUserMemberOfRoomAsync(roomId))
+                return new Result<object> { IsError = true, Error = "You are not a member of this room" };
+
+            var existing = await _context.CharacterProtections
+                .Include(protection => protection.Character)
+                .FirstOrDefaultAsync(protection => protection.Id == characterProtectionDto.Id);
+            if (existing is null || existing.Character.IdRoom != roomId)
                 return new Result<object> { IsError = true, Error = "CharacterProtection not found" };
             _mapper.Map(characterProtectionDto, existing);
 
@@ -91,12 +98,17 @@ public class CharacterProtectionService(ApplicationDbContext context, IMapper ma
         }
     }
 
-    public async Task<Result<object>> DeleteAsync(Guid id)
+    public async Task<Result<object>> DeleteAsync(Guid id, Guid roomId)
     {
         try
         {
-            var existing = await _context.CharacterProtections.FirstOrDefaultAsync(cb => cb.Id == id);
-            if (existing is null)
+            if (_context.RequestedRoomId != roomId || !await _context.IsCurrentUserMemberOfRoomAsync(roomId))
+                return new Result<object> { IsError = true, Error = "You are not a member of this room" };
+
+            var existing = await _context.CharacterProtections
+                .Include(protection => protection.Character)
+                .FirstOrDefaultAsync(protection => protection.Id == id);
+            if (existing is null || existing.Character.IdRoom != roomId)
                 return new Result<object> { IsError = true, Error = "CharacterProtection not found" };
             _context.CharacterProtections.Remove(existing);
             await _context.SaveChangesAsync();

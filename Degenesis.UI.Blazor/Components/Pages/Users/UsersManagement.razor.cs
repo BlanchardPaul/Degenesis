@@ -21,13 +21,13 @@ public partial class UsersManagement : AuthenticatedComponentBase
             { dialog => dialog.CurrentRole, user.Role }
         };
         var options = new DialogOptions { CloseButton = true, MaxWidth = MaxWidth.Small, FullWidth = true };
-        var dialog = await DialogService.ShowAsync<EditUserRoleDialog>("Edit role", parameters, options);
+        var dialog = await DialogService.ShowAsync<EditUserRoleDialog>("Edit roles", parameters, options);
         var dialogResult = await dialog.Result;
 
-        if (dialogResult is null || dialogResult.Canceled || dialogResult.Data is not string role)
+        if (dialogResult is null || dialogResult.Canceled || dialogResult.Data is not string[] roles)
             return;
 
-        var response = await Client!.PutAsJsonAsync($"/users/management/{Uri.EscapeDataString(user.UserName)}/role", role);
+        var response = await Client!.PutAsJsonAsync($"/users/management/{Uri.EscapeDataString(user.UserName)}/role", roles);
         if (!response.IsSuccessStatusCode)
         {
             var result = await response.Content.ReadFromJsonAsync<Result<object>>();
@@ -66,6 +66,10 @@ public partial class UsersManagement : AuthenticatedComponentBase
         Snackbar.Add("User deleted", Severity.Success);
         await LoadUsersAsync();
     }
+
+    private static string FormatRoles(string roles) => string.Join(", ", roles
+        .Split(',', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries)
+        .Select(role => role == "GameMaster" ? "Game master" : role));
 
     private async Task LoadUsersAsync()
     {

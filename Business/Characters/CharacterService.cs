@@ -19,20 +19,20 @@ public interface ICharacterService
     Task<Result<List<CharacterDisplayForGMListDto>>> GetAllCharactersInRoomAsync(Guid roomId, string userName);
     Task<Result<CharacterDisplayDto>> GetCharacterByIdForGMAsync(Guid characterId, string userName);
     Task<Result<object>> CreateCharacterAsync(CharacterCreateDto character, string userName);
-    Task<Result<object>> UpdateCharacterBasicInfosAsync(CharacterBasicInfosEditDto characterBasicInfosEditDto);
-    Task<Result<object>> UpdateCharacterChroniclerMoneyAsync(IdIntEditDto characterChroniclerMoney); 
-    Task<Result<object>> UpdateCharacterCurrentSporeInfestationAsync(IdIntEditDto characterCurrentSporeInfestation);
-    Task<Result<object>> UpdateCharacterEgoAsync(IdIntEditDto characterEgo); 
-    Task<Result<object>> UpdateCharacterFleshWoundsAsync(IdIntEditDto characterFleshWounds);
-    Task<Result<object>> UpdateCharacterDinarAsync(IdIntEditDto characterDinar);
-    Task<Result<object>> UpdateCharacterNotesAsync(IdStringEditDto characterNotes);
-    Task<Result<object>> UpdateCharacterInventoryNotesAsync(IdStringEditDto characterInventoryNotes);
-    Task<Result<object>> UpdateCharacterPermanentSporeInfestationAsync(IdIntEditDto characterPermanentSporeInfestation);
-    Task<Result<object>> UpdateCharacterRankAsync(IdGuidEditDto characterRank);
-    Task<Result<object>> UpdateCharacterTraumaAsync(IdIntEditDto characterTrauma);
-    Task<Result<object>> UpdateCharacterXpAsync(IdIntEditDto characterXp);
-    Task<Result<object>> SetCharacterAvatarAsync(Guid characterId, IFormFile file, string userName);
-    Task<Result<object>> RemoveCharacterAvatarAsync(Guid characterId, string userName);
+    Task<Result<object>> UpdateCharacterBasicInfosAsync(CharacterBasicInfosEditDto characterBasicInfosEditDto, Guid roomId);
+    Task<Result<object>> UpdateCharacterChroniclerMoneyAsync(IdIntEditDto characterChroniclerMoney, Guid roomId);
+    Task<Result<object>> UpdateCharacterCurrentSporeInfestationAsync(IdIntEditDto characterCurrentSporeInfestation, Guid roomId);
+    Task<Result<object>> UpdateCharacterEgoAsync(IdIntEditDto characterEgo, Guid roomId);
+    Task<Result<object>> UpdateCharacterFleshWoundsAsync(IdIntEditDto characterFleshWounds, Guid roomId);
+    Task<Result<object>> UpdateCharacterDinarAsync(IdIntEditDto characterDinar, Guid roomId);
+    Task<Result<object>> UpdateCharacterNotesAsync(IdStringEditDto characterNotes, Guid roomId);
+    Task<Result<object>> UpdateCharacterInventoryNotesAsync(IdStringEditDto characterInventoryNotes, Guid roomId);
+    Task<Result<object>> UpdateCharacterPermanentSporeInfestationAsync(IdIntEditDto characterPermanentSporeInfestation, Guid roomId);
+    Task<Result<object>> UpdateCharacterRankAsync(IdGuidEditDto characterRank, Guid roomId);
+    Task<Result<object>> UpdateCharacterTraumaAsync(IdIntEditDto characterTrauma, Guid roomId);
+    Task<Result<object>> UpdateCharacterXpAsync(IdIntEditDto characterXp, Guid roomId);
+    Task<Result<object>> SetCharacterAvatarAsync(Guid characterId, Guid roomId, IFormFile file, string userName);
+    Task<Result<object>> RemoveCharacterAvatarAsync(Guid characterId, Guid roomId, string userName);
     Task<Result<object>> DeleteCharacterAsync(Guid roomId, string userName);
 }
 
@@ -228,23 +228,25 @@ public class CharacterService(ApplicationDbContext context, IMapper mapper, User
             character.IdApplicationUser = user.Id;
             character.ApplicationUser = user;
 
-            var room = await _context.Rooms.FindAsync(characterCreate.IdRoom);
+            var room = await _context.Rooms.FirstOrDefaultAsync(existingRoom => existingRoom.Id == characterCreate.IdRoom);
             if (room is null)
                 return new Result<object> { IsError = true, Error = "Room not found" };
+            if (_context.RequestedRoomId != room.Id || !await _context.IsCurrentUserMemberOfRoomAsync(room.Id))
+                return new Result<object> { IsError = true, Error = "You are not a member of this room" };
 
-            var cult = await _context.Cults.FindAsync(characterCreate.CultId);
+            var cult = await _context.Cults.FirstOrDefaultAsync(rule => rule.Id == characterCreate.CultId);
             if (cult is null)
                 return new Result<object> { IsError = true, Error = "Cult not found" };
 
-            var culture = await _context.Cultures.FindAsync(characterCreate.CultureId);
+            var culture = await _context.Cultures.FirstOrDefaultAsync(rule => rule.Id == characterCreate.CultureId);
             if (culture is null)
                 return new Result<object> { IsError = true, Error = "Culture not found" };
-                
-            var concept = await _context.Concepts.FindAsync(characterCreate.ConceptId);
+
+            var concept = await _context.Concepts.FirstOrDefaultAsync(rule => rule.Id == characterCreate.ConceptId);
             if (concept is null)
                 return new Result<object> { IsError = true, Error = "Concept not found" };
 
-            var rank = await _context.Ranks.FindAsync(characterCreate.RankId);
+            var rank = await _context.Ranks.FirstOrDefaultAsync(rule => rule.Id == characterCreate.RankId);
             if (rank is null)
                 return new Result<object> { IsError = true, Error = "Rank not found" };
 
@@ -258,7 +260,7 @@ public class CharacterService(ApplicationDbContext context, IMapper mapper, User
 
             foreach (var attrDto in characterCreate.Attributes)
             {
-                var attribute = await _context.Attributes.FindAsync(attrDto.AttributeId);
+                var attribute = await _context.Attributes.FirstOrDefaultAsync(rule => rule.Id == attrDto.AttributeId);
                 if (attribute is null)
                     return new Result<object> { IsError = true, Error = "Attribute not found" };
 
@@ -274,7 +276,7 @@ public class CharacterService(ApplicationDbContext context, IMapper mapper, User
 
             foreach (var skillDto in characterCreate.Skills)
             {
-                var skill = await _context.Skills.FindAsync(skillDto.SkillId);
+                var skill = await _context.Skills.FirstOrDefaultAsync(rule => rule.Id == skillDto.SkillId);
                 if (skill is null)
                     return new Result<object> { IsError = true, Error = "Skill not found" };
 
@@ -290,7 +292,7 @@ public class CharacterService(ApplicationDbContext context, IMapper mapper, User
 
             foreach (var bgDto in characterCreate.Backgrounds)
             {
-                var background = await _context.Backgrounds.FindAsync(bgDto.BackgroundId);
+                var background = await _context.Backgrounds.FirstOrDefaultAsync(rule => rule.Id == bgDto.BackgroundId);
                 if (background is null)
                     return new Result<object> { IsError = true, Error = "Background not found" };
 
@@ -306,7 +308,7 @@ public class CharacterService(ApplicationDbContext context, IMapper mapper, User
 
             foreach (var cpDto in characterCreate.Potentials)
             {
-                var potential = await _context.Potentials.FindAsync(cpDto.PotentialId);
+                var potential = await _context.Potentials.FirstOrDefaultAsync(rule => rule.Id == cpDto.PotentialId);
                 if (potential is null)
                     return new Result<object> { IsError = true, Error = "Potential not found" };
 
@@ -330,14 +332,22 @@ public class CharacterService(ApplicationDbContext context, IMapper mapper, User
         }
     }
 
-    public async Task<Result<object>> UpdateCharacterBasicInfosAsync(CharacterBasicInfosEditDto characterBasicInfosEditDto)
+    private async Task<Character?> FindCharacterInRoomAsync(Guid characterId, Guid roomId)
+    {
+        if (_context.RequestedRoomId != roomId || !await _context.IsCurrentUserMemberOfRoomAsync(roomId))
+            return null;
+
+        return await _context.Characters
+            .FirstOrDefaultAsync(character => character.Id == characterId && character.IdRoom == roomId);
+    }
+
+    public async Task<Result<object>> UpdateCharacterBasicInfosAsync(CharacterBasicInfosEditDto characterBasicInfosEditDto, Guid roomId)
     {
         try
         {
-            var existingCharacter = await _context.Characters
-                .FirstOrDefaultAsync(c => c.Id == characterBasicInfosEditDto.Id);
+            var existingCharacter = await FindCharacterInRoomAsync(characterBasicInfosEditDto.Id, roomId);
             if (existingCharacter is null)
-                return new Result<object> { IsError = true, Error = "Character not found" };
+                return new Result<object> { IsError = true, Error = "Character not found or room access denied" };
 
             _mapper.Map(characterBasicInfosEditDto, existingCharacter);
 
@@ -352,14 +362,13 @@ public class CharacterService(ApplicationDbContext context, IMapper mapper, User
 
     }
 
-    public async Task<Result<object>> UpdateCharacterChroniclerMoneyAsync(IdIntEditDto characterChroniclerMoney)
+    public async Task<Result<object>> UpdateCharacterChroniclerMoneyAsync(IdIntEditDto characterChroniclerMoney, Guid roomId)
     {
         try
         {
-            var existingCharacter = await _context.Characters
-                .FirstOrDefaultAsync(c => c.Id == characterChroniclerMoney.Id);
+            var existingCharacter = await FindCharacterInRoomAsync(characterChroniclerMoney.Id, roomId);
             if (existingCharacter is null)
-                return new Result<object> { IsError = true, Error = "Character not found" };
+                return new Result<object> { IsError = true, Error = "Character not found or room access denied" };
 
             existingCharacter.ChroniclerMoney = characterChroniclerMoney.Value;
 
@@ -374,14 +383,13 @@ public class CharacterService(ApplicationDbContext context, IMapper mapper, User
 
     }
 
-    public async Task<Result<object>> UpdateCharacterCurrentSporeInfestationAsync(IdIntEditDto characterCurrentSporeInfestation)
+    public async Task<Result<object>> UpdateCharacterCurrentSporeInfestationAsync(IdIntEditDto characterCurrentSporeInfestation, Guid roomId)
     {
         try
         {
-            var existingCharacter = await _context.Characters
-                .FirstOrDefaultAsync(c => c.Id == characterCurrentSporeInfestation.Id);
+            var existingCharacter = await FindCharacterInRoomAsync(characterCurrentSporeInfestation.Id, roomId);
             if (existingCharacter is null)
-                return new Result<object> { IsError = true, Error = "Character not found" };
+                return new Result<object> { IsError = true, Error = "Character not found or room access denied" };
 
             existingCharacter.CurrentSporeInfestation = characterCurrentSporeInfestation.Value;
 
@@ -395,14 +403,13 @@ public class CharacterService(ApplicationDbContext context, IMapper mapper, User
         }
     }
 
-    public async Task<Result<object>> UpdateCharacterDinarAsync(IdIntEditDto characterDinar)
+    public async Task<Result<object>> UpdateCharacterDinarAsync(IdIntEditDto characterDinar, Guid roomId)
     {
         try
         {
-            var existingCharacter = await _context.Characters
-                .FirstOrDefaultAsync(c => c.Id == characterDinar.Id);
+            var existingCharacter = await FindCharacterInRoomAsync(characterDinar.Id, roomId);
             if (existingCharacter is null)
-                return new Result<object> { IsError = true, Error = "Character not found" };
+                return new Result<object> { IsError = true, Error = "Character not found or room access denied" };
 
             existingCharacter.DinarMoney = characterDinar.Value;
 
@@ -417,14 +424,13 @@ public class CharacterService(ApplicationDbContext context, IMapper mapper, User
 
     }
 
-    public async Task<Result<object>> UpdateCharacterEgoAsync(IdIntEditDto characterEgo)
+    public async Task<Result<object>> UpdateCharacterEgoAsync(IdIntEditDto characterEgo, Guid roomId)
     {
         try
         {
-            var existingCharacter = await _context.Characters
-                .FirstOrDefaultAsync(c => c.Id == characterEgo.Id);
+            var existingCharacter = await FindCharacterInRoomAsync(characterEgo.Id, roomId);
             if (existingCharacter is null)
-                return new Result<object> { IsError = true, Error = "Character not found" };
+                return new Result<object> { IsError = true, Error = "Character not found or room access denied" };
 
             existingCharacter.Ego = characterEgo.Value;
 
@@ -438,14 +444,13 @@ public class CharacterService(ApplicationDbContext context, IMapper mapper, User
         }
     }
 
-    public async Task<Result<object>> UpdateCharacterFleshWoundsAsync(IdIntEditDto characterFleshWounds)
+    public async Task<Result<object>> UpdateCharacterFleshWoundsAsync(IdIntEditDto characterFleshWounds, Guid roomId)
     {
         try
         {
-            var existingCharacter = await _context.Characters
-                .FirstOrDefaultAsync(c => c.Id == characterFleshWounds.Id);
+            var existingCharacter = await FindCharacterInRoomAsync(characterFleshWounds.Id, roomId);
             if (existingCharacter is null)
-                return new Result<object> { IsError = true, Error = "Character not found" };
+                return new Result<object> { IsError = true, Error = "Character not found or room access denied" };
 
             existingCharacter.FleshWounds = characterFleshWounds.Value;
 
@@ -459,14 +464,13 @@ public class CharacterService(ApplicationDbContext context, IMapper mapper, User
         }
     }
 
-    public async Task<Result<object>> UpdateCharacterNotesAsync(IdStringEditDto characterNotes)
+    public async Task<Result<object>> UpdateCharacterNotesAsync(IdStringEditDto characterNotes, Guid roomId)
     {
         try
         {
-            var existingCharacter = await _context.Characters
-                .FirstOrDefaultAsync(c => c.Id == characterNotes.Id);
+            var existingCharacter = await FindCharacterInRoomAsync(characterNotes.Id, roomId);
             if (existingCharacter is null)
-                return new Result<object> { IsError = true, Error = "Character not found" };
+                return new Result<object> { IsError = true, Error = "Character not found or room access denied" };
 
             existingCharacter.Notes = characterNotes.Value;
 
@@ -480,14 +484,13 @@ public class CharacterService(ApplicationDbContext context, IMapper mapper, User
         }
     }
 
-    public async Task<Result<object>> UpdateCharacterInventoryNotesAsync(IdStringEditDto characterInventoryNotes)
+    public async Task<Result<object>> UpdateCharacterInventoryNotesAsync(IdStringEditDto characterInventoryNotes, Guid roomId)
     {
         try
         {
-            var existingCharacter = await _context.Characters
-                .FirstOrDefaultAsync(c => c.Id == characterInventoryNotes.Id);
+            var existingCharacter = await FindCharacterInRoomAsync(characterInventoryNotes.Id, roomId);
             if (existingCharacter is null)
-                return new Result<object> { IsError = true, Error = "Character not found" };
+                return new Result<object> { IsError = true, Error = "Character not found or room access denied" };
 
             existingCharacter.InventoryNotes = characterInventoryNotes.Value;
             await _context.SaveChangesAsync();
@@ -500,14 +503,13 @@ public class CharacterService(ApplicationDbContext context, IMapper mapper, User
         }
     }
 
-    public async Task<Result<object>> UpdateCharacterPermanentSporeInfestationAsync(IdIntEditDto characterPermanentSporeInfestation)
+    public async Task<Result<object>> UpdateCharacterPermanentSporeInfestationAsync(IdIntEditDto characterPermanentSporeInfestation, Guid roomId)
     {
         try
         {
-            var existingCharacter = await _context.Characters
-                .FirstOrDefaultAsync(c => c.Id == characterPermanentSporeInfestation.Id);
+            var existingCharacter = await FindCharacterInRoomAsync(characterPermanentSporeInfestation.Id, roomId);
             if (existingCharacter is null)
-                return new Result<object> { IsError = true, Error = "Character not found" };
+                return new Result<object> { IsError = true, Error = "Character not found or room access denied" };
 
             existingCharacter.PermanentSporeInfestation = characterPermanentSporeInfestation.Value;
 
@@ -521,15 +523,13 @@ public class CharacterService(ApplicationDbContext context, IMapper mapper, User
         }
     }
 
-    public async Task<Result<object>> UpdateCharacterRankAsync(IdGuidEditDto characterRank)
+    public async Task<Result<object>> UpdateCharacterRankAsync(IdGuidEditDto characterRank, Guid roomId)
     {
         try
         {
-            var existingCharacter = await _context.Characters
-                .Include(c => c.Rank)
-                .FirstOrDefaultAsync(c => c.Id == characterRank.Id);
+            var existingCharacter = await FindCharacterInRoomAsync(characterRank.Id, roomId);
             if (existingCharacter is null)
-                return new Result<object> { IsError = true, Error = "Character not found" };
+                return new Result<object> { IsError = true, Error = "Character not found or room access denied" };
 
             var newRank = await _context.Ranks
                 .FirstOrDefaultAsync(r => r.Id == characterRank.Value);
@@ -549,14 +549,13 @@ public class CharacterService(ApplicationDbContext context, IMapper mapper, User
         }
     }
 
-    public async Task<Result<object>> UpdateCharacterTraumaAsync(IdIntEditDto characterTrauma)
+    public async Task<Result<object>> UpdateCharacterTraumaAsync(IdIntEditDto characterTrauma, Guid roomId)
     {
         try
         {
-            var existingCharacter = await _context.Characters
-                .FirstOrDefaultAsync(c => c.Id == characterTrauma.Id);
+            var existingCharacter = await FindCharacterInRoomAsync(characterTrauma.Id, roomId);
             if (existingCharacter is null)
-                return new Result<object> { IsError = true, Error = "Character not found" };
+                return new Result<object> { IsError = true, Error = "Character not found or room access denied" };
 
             existingCharacter.Trauma = characterTrauma.Value;
 
@@ -570,14 +569,13 @@ public class CharacterService(ApplicationDbContext context, IMapper mapper, User
         }
     }
 
-    public async Task<Result<object>> UpdateCharacterXpAsync(IdIntEditDto characterXp)
+    public async Task<Result<object>> UpdateCharacterXpAsync(IdIntEditDto characterXp, Guid roomId)
     {
         try
         {
-            var existingCharacter = await _context.Characters
-                .FirstOrDefaultAsync(c => c.Id == characterXp.Id);
+            var existingCharacter = await FindCharacterInRoomAsync(characterXp.Id, roomId);
             if (existingCharacter is null)
-                return new Result<object> { IsError = true, Error = "Character not found" };
+                return new Result<object> { IsError = true, Error = "Character not found or room access denied" };
 
             existingCharacter.Experience = characterXp.Value;
 
@@ -592,13 +590,13 @@ public class CharacterService(ApplicationDbContext context, IMapper mapper, User
 
     }
 
-    public async Task<Result<object>> SetCharacterAvatarAsync(Guid characterId, IFormFile file, string userName)
+    public async Task<Result<object>> SetCharacterAvatarAsync(Guid characterId, Guid roomId, IFormFile file, string userName)
     {
         try
         {
-            var character = await _context.Characters.FirstOrDefaultAsync(c => c.Id == characterId);
+            var character = await FindCharacterInRoomAsync(characterId, roomId);
             if (character is null)
-                return new Result<object> { IsError = true, Error = "Character not found" };
+                return new Result<object> { IsError = true, Error = "Character not found or room access denied" };
 
             var user = await _userManager.FindByNameAsync(userName);
             if (user is null)
@@ -644,13 +642,13 @@ public class CharacterService(ApplicationDbContext context, IMapper mapper, User
         }
     }
 
-    public async Task<Result<object>> RemoveCharacterAvatarAsync(Guid characterId, string userName)
+    public async Task<Result<object>> RemoveCharacterAvatarAsync(Guid characterId, Guid roomId, string userName)
     {
         try
         {
-            var character = await _context.Characters.FirstOrDefaultAsync(c => c.Id == characterId);
+            var character = await FindCharacterInRoomAsync(characterId, roomId);
             if (character is null)
-                return new Result<object> { IsError = true, Error = "Character not found" };
+                return new Result<object> { IsError = true, Error = "Character not found or room access denied" };
 
             var user = await _userManager.FindByNameAsync(userName);
             if (user is null)
@@ -680,6 +678,9 @@ public class CharacterService(ApplicationDbContext context, IMapper mapper, User
 
     public async Task<Result<object>> DeleteCharacterAsync(Guid roomId, string userName)
     {
+        if (_context.RequestedRoomId != roomId || !await _context.IsCurrentUserMemberOfRoomAsync(roomId))
+            return new Result<object> { IsError = true, Error = "You are not a member of this room" };
+
         var user = await _userManager.FindByNameAsync(userName);
         if (user is null)
             return new Result<object> { IsError = true, Error = "User not found" };

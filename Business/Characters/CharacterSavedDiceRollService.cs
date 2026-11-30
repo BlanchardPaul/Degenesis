@@ -12,8 +12,8 @@ public interface ICharacterSavedDiceRollService
 {
     Task<Result<List<CharacterSavedDiceRollDisplayDto>>> GetCharacterSavedDiceRollByIdCharacterAsync(Guid characterId);
     Task<Result<object>> CreateCharacterSavedDiceRollAsync(CharacterSavedDiceRollDto characterSavedDiceRoll);
-    Task<Result<object>> UpdateCharacterSavedDiceRollAsync(CharacterSavedDiceRollDto characterSavedDiceRoll);
-    Task<Result<object>> DeleteCharacterSavedDiceRollAsync(Guid characterSavedDiceRollId);
+    Task<Result<object>> UpdateCharacterSavedDiceRollAsync(CharacterSavedDiceRollDto characterSavedDiceRoll, Guid roomId);
+    Task<Result<object>> DeleteCharacterSavedDiceRollAsync(Guid characterSavedDiceRollId, Guid roomId);
 }
 
 public class CharacterSavedDiceRollService(ApplicationDbContext context, IMapper mapper, IRoomBroadcastService broadcast) : ICharacterSavedDiceRollService
@@ -45,15 +45,17 @@ public class CharacterSavedDiceRollService(ApplicationDbContext context, IMapper
     {
         try
         {
-            var character = await _context.Characters.FindAsync(characterSavedDiceRoll.CharacterId);
+            var character = await _context.Characters.FirstOrDefaultAsync(existingCharacter => existingCharacter.Id == characterSavedDiceRoll.CharacterId);
             if (character is null)
                 return new Result<object> { IsError = true, Error = "Character not found" };
+            if (_context.RequestedRoomId != character.IdRoom || !await _context.IsCurrentUserMemberOfRoomAsync(character.IdRoom))
+                return new Result<object> { IsError = true, Error = "You are not a member of this room" };
 
-            var attribute = await _context.Attributes.FindAsync(characterSavedDiceRoll.AttributeId);
+            var attribute = await _context.Attributes.FirstOrDefaultAsync(rule => rule.Id == characterSavedDiceRoll.AttributeId);
             if (attribute is null)
                 return new Result<object> { IsError = true, Error = "Attribute not found" };
 
-            var skill = await _context.Skills.FindAsync(characterSavedDiceRoll.SkillId);
+            var skill = await _context.Skills.FirstOrDefaultAsync(rule => rule.Id == characterSavedDiceRoll.SkillId);
             if (skill is null)
                 return new Result<object> { IsError = true, Error = "Skill not found" };
 
@@ -74,13 +76,17 @@ public class CharacterSavedDiceRollService(ApplicationDbContext context, IMapper
         }
     }
 
-    public async Task<Result<object>> UpdateCharacterSavedDiceRollAsync(CharacterSavedDiceRollDto characterSavedDiceRoll)
+    public async Task<Result<object>> UpdateCharacterSavedDiceRollAsync(CharacterSavedDiceRollDto characterSavedDiceRoll, Guid roomId)
     {
         try
         {
+            if (_context.RequestedRoomId != roomId || !await _context.IsCurrentUserMemberOfRoomAsync(roomId))
+                return new Result<object> { IsError = true, Error = "You are not a member of this room" };
+
             var existing = await _context.CharacterSavedDiceRolls
+                .Include(roll => roll.Character)
                 .FirstOrDefaultAsync(sr => sr.Id == characterSavedDiceRoll.Id);
-            if (existing is null)
+            if (existing is null || existing.Character.IdRoom != roomId)
                 return new Result<object> { IsError = true, Error = "Saved dice roll not found" };
 
             existing.Name = characterSavedDiceRoll.Name;
@@ -97,13 +103,17 @@ public class CharacterSavedDiceRollService(ApplicationDbContext context, IMapper
         }
     }
 
-    public async Task<Result<object>> DeleteCharacterSavedDiceRollAsync(Guid characterSavedDiceRollId)
+    public async Task<Result<object>> DeleteCharacterSavedDiceRollAsync(Guid characterSavedDiceRollId, Guid roomId)
     {
         try
         {
+            if (_context.RequestedRoomId != roomId || !await _context.IsCurrentUserMemberOfRoomAsync(roomId))
+                return new Result<object> { IsError = true, Error = "You are not a member of this room" };
+
             var existing = await _context.CharacterSavedDiceRolls
+                .Include(roll => roll.Character)
                 .FirstOrDefaultAsync(sr => sr.Id == characterSavedDiceRollId);
-            if (existing is null)
+            if (existing is null || existing.Character.IdRoom != roomId)
                 return new Result<object> { IsError = true, Error = "Saved dice roll not found" };
 
             _context.CharacterSavedDiceRolls.Remove(existing);

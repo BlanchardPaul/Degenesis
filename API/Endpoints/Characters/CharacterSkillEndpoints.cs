@@ -9,9 +9,9 @@ public static class CharacterSkillEndpoints
     {
         var group = app.MapGroup("/character-skills").WithTags("CharacterSkills");
 
-        group.MapPut("/", async (CharacterSkillDto characterSkill, ICharacterSkillService service) =>
+        group.MapPut("/", async (CharacterSkillDto characterSkill, Guid roomId, ICharacterSkillService service) =>
         {
-            var result = await service.UpdateCharacterSkillAsync(characterSkill);
+            var result = await service.UpdateCharacterSkillAsync(characterSkill, roomId);
             return result.IsError ? Results.BadRequest(result) : Results.Created();
         });
     }

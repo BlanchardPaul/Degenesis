@@ -1,9 +1,10 @@
 ﻿using Domain.Characters;
 
 namespace Domain.Vehicles;
-public class Vehicle
+public class Vehicle : Domain.Users.IGmOwnedRule
 {
     public Guid Id { get; set; }
+    public Guid? IdGm { get; set; }
     public string Name { get; set; } = string.Empty;
     public string Description { get; set; } = string.Empty;
     public int MaxSpeed { get; set; } = 0;

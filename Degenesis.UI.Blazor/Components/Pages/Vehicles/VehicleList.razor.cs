@@ -19,7 +19,7 @@ public partial class VehicleList
 
     private async Task LoadVehicles()
     {
-        var vehicleResult = await Client!.GetFromJsonAsync<Result<List<VehicleDto>>>("/vehicles") ?? new Result<List<VehicleDto>> { IsError = true, Error = "Unknown error" };
+        var vehicleResult = await Client!.GetFromJsonAsync<Result<List<VehicleDto>>>(GetDashboardTableUrl("/vehicles")) ?? new Result<List<VehicleDto>> { IsError = true, Error = "Unknown error" };
         if (vehicleResult.IsError)
         {
             Snackbar.Add($"Error loading vehicles: {vehicleResult.Error}", Severity.Error);

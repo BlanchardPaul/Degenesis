@@ -27,15 +27,15 @@ public static class CharacterEquipmentEndpoints
             return result.IsError ? Results.BadRequest(result) : Results.Created();
         });
 
-        group.MapPut("/", async (CharacterEquipmentDto characterEquipment, ICharacterEquipmentService service) =>
+        group.MapPut("/", async (CharacterEquipmentDto characterEquipment, Guid roomId, ICharacterEquipmentService service) =>
         {
-            var result = await service.UpdateAsync(characterEquipment);
+            var result = await service.UpdateAsync(characterEquipment, roomId);
             return result.IsError ? Results.BadRequest(result) : Results.Ok();
         });
 
-        group.MapDelete("/{id:guid}", async (Guid id, ICharacterEquipmentService service) =>
+        group.MapDelete("/{id:guid}", async (Guid id, Guid roomId, ICharacterEquipmentService service) =>
         {
-            var result = await service.DeleteAsync(id);
+            var result = await service.DeleteAsync(id, roomId);
             return result.IsError ? Results.BadRequest(result) : Results.NoContent();
         });
     }

@@ -67,7 +67,7 @@ public partial class CharacterAvatarModal
             new System.Net.Http.Headers.MediaTypeHeaderValue(_imageFile.ContentType);
         content.Add(streamContent, "file", _imageFile.Name);
 
-        var response = await Client.PostAsync($"/characters/{Character.Id}/avatar", content);
+        var response = await Client.PostAsync($"/characters/{Character.Id}/avatar?roomId={Character.IdRoom}", content);
         if (!response.IsSuccessStatusCode)
         {
             var result = await response.Content.ReadFromJsonAsync<Result<object>>();
@@ -99,7 +99,7 @@ public partial class CharacterAvatarModal
 
     private async Task RemoveAvatar()
     {
-        var response = await Client!.DeleteAsync($"/characters/{Character.Id}/avatar");
+        var response = await Client!.DeleteAsync($"/characters/{Character.Id}/avatar?roomId={Character.IdRoom}");
         if (!response.IsSuccessStatusCode)
         {
             var result = await response.Content.ReadFromJsonAsync<Result<object>>();

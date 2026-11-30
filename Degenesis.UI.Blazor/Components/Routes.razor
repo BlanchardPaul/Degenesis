@@ -46,8 +46,12 @@
             || route.StartsWith("users-management/", StringComparison.OrdinalIgnoreCase))
             return "Admin";
 
-        if (route.Equals("dashboard", StringComparison.OrdinalIgnoreCase)
-            || route.StartsWith("dashboard/", StringComparison.OrdinalIgnoreCase))
+        if (route.Equals("admin-dashboard", StringComparison.OrdinalIgnoreCase)
+            || route.StartsWith("admin-dashboard/", StringComparison.OrdinalIgnoreCase))
+            return "Admin";
+
+        if (route.Equals("gm-dashboard", StringComparison.OrdinalIgnoreCase)
+            || route.StartsWith("gm-dashboard/", StringComparison.OrdinalIgnoreCase))
             return "Admin,GameMaster";
 
         return null;

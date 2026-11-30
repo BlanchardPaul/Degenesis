@@ -99,6 +99,7 @@ public static class ServiceCollectionExtensions
         });
 
         builder.Services.AddAuthorization();
+        builder.Services.AddHttpContextAccessor();
         builder.Services.AddSignalR();
         services.AddCors(options =>
         {

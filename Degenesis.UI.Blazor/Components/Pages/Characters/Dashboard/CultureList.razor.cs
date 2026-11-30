@@ -18,7 +18,7 @@ public partial class CultureList
 
     private async Task LoadCultures()
     {
-        var cultureResult = await Client!.GetFromJsonAsync<Result<List<CultureDto>>>("/cultures") ?? new Result<List<CultureDto>> { IsError = true, Error = "Unknown error" };
+        var cultureResult = await Client!.GetFromJsonAsync<Result<List<CultureDto>>>(GetDashboardTableUrl("/cultures")) ?? new Result<List<CultureDto>> { IsError = true, Error = "Unknown error" };
         if (cultureResult.IsError)
         {
             Snackbar.Add($"Error loading cultures: {cultureResult.Error}", Severity.Error);

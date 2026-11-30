@@ -15,6 +15,7 @@ public partial class RoomPoppedOutCharacterSheet
 
     [Parameter] public Guid CharacterId { get; set; }
     [Parameter] public string View { get; set; } = "sheet";
+    [SupplyParameterFromQuery(Name = "roomId")] public Guid IdRoom { get; set; }
 
     private CharacterDisplayDto? Character;
     private HubConnection? hubConnection;
@@ -49,7 +50,7 @@ public partial class RoomPoppedOutCharacterSheet
     private async Task ReloadCharacter()
     {
         loadError = false;
-        var response = await Client!.GetFromJsonAsync<Result<CharacterDisplayDto>>($"/characters/gm/character/{CharacterId}")
+        var response = await Client!.GetFromJsonAsync<Result<CharacterDisplayDto>>($"/characters/gm/character/{CharacterId}?roomId={IdRoom}")
             ?? new Result<CharacterDisplayDto> { IsError = true, Error = "Unknown error" };
         if (response.IsError)
         {

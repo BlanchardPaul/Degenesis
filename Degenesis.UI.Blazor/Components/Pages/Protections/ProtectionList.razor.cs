@@ -19,7 +19,7 @@ public partial class ProtectionList
 
     private async Task LoadProtections()
     {
-        var protectionResult = await Client!.GetFromJsonAsync<Result<List<ProtectionDto>>>("/protections") ?? new Result<List<ProtectionDto>> { IsError = true, Error = "Unknown error" };
+        var protectionResult = await Client!.GetFromJsonAsync<Result<List<ProtectionDto>>>(GetDashboardTableUrl("/protections")) ?? new Result<List<ProtectionDto>> { IsError = true, Error = "Unknown error" };
         if (protectionResult.IsError)
         {
             Snackbar.Add($"Error loading potentials: {protectionResult.Error}", Severity.Error);

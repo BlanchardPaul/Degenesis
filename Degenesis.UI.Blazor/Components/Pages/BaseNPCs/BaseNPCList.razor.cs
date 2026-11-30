@@ -15,7 +15,7 @@ public partial class BaseNPCList : AuthenticatedComponentBase
 
     private async Task ReloadNPCs()
     {
-        var result = await Client!.GetFromJsonAsync<Result<List<BaseNPCDto>>>("/base-npcs") ?? new Result<List<BaseNPCDto>> { IsError = true, Error = "Unknown error" };
+        var result = await Client!.GetFromJsonAsync<Result<List<BaseNPCDto>>>(GetDashboardTableUrl("/base-npcs")) ?? new Result<List<BaseNPCDto>> { IsError = true, Error = "Unknown error" };
         if (result.IsError)
         {
             Snackbar.Add("Error loading NPCs: " + result.Error, Severity.Error);

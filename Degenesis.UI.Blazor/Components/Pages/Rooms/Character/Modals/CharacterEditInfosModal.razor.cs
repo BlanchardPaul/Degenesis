@@ -10,10 +10,11 @@ public partial class CharacterEditInfosModal
     [CascadingParameter] private IMudDialogInstance MudDialog { get; set; } = null!;
 
     [Parameter] public CharacterBasicInfosEditDto CharacterInfos { get; set; } = new();
+    [Parameter] public Guid RoomId { get; set; }
 
     private async Task SaveCharacterInfos()
     {
-        var response = await Client!.PutAsJsonAsync("/characters/basic-infos", CharacterInfos);
+        var response = await Client!.PutAsJsonAsync($"/characters/basic-infos/?roomId={RoomId}", CharacterInfos);
         if (!response.IsSuccessStatusCode)
         {
             var result = await response.Content.ReadFromJsonAsync<Result<object>>();

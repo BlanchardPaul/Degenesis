@@ -27,15 +27,15 @@ public static class CharacterBurnEndpoints
             return result.IsError ? Results.BadRequest(result) : Results.Created();
         });
 
-        group.MapPut("/", async (CharacterBurnDto characterBurn, ICharacterBurnService service) =>
+        group.MapPut("/", async (CharacterBurnDto characterBurn, Guid roomId, ICharacterBurnService service) =>
         {
-            var result = await service.UpdateAsync(characterBurn);
+            var result = await service.UpdateAsync(characterBurn, roomId);
             return result.IsError ? Results.BadRequest(result) : Results.Ok();
         });
 
-        group.MapDelete("/{id:guid}", async (Guid id, ICharacterBurnService service) =>
+        group.MapDelete("/{id:guid}", async (Guid id, Guid roomId, ICharacterBurnService service) =>
         {
-            var result = await service.DeleteAsync(id);
+            var result = await service.DeleteAsync(id, roomId);
             return result.IsError ? Results.BadRequest(result) : Results.NoContent();
         });
     }

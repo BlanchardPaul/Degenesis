@@ -16,7 +16,7 @@ public partial class CharacterAddArtifact
 
     protected override async Task OnAuthenticatedInitializedAsync()
     {
-        var result = await Client!.GetFromJsonAsync<Result<List<ArtifactDto>>>("/artifacts") ?? new Result<List<ArtifactDto>> { IsError = true, Error = "Unknown error" };
+        var result = await Client!.GetFromJsonAsync<Result<List<ArtifactDto>>>($"/artifacts?roomId={Character.IdRoom}") ?? new Result<List<ArtifactDto>> { IsError = true, Error = "Unknown error" };
         if (result.IsError)
         {
             Snackbar.Add("Error loading artifacts: " + result.Error);
@@ -36,7 +36,7 @@ public partial class CharacterAddArtifact
             return;
         }
 
-        var response = await Client!.PostAsJsonAsync($"/character-artifacts/", new CharacterArtifactCreateDto {Id = Guid.NewGuid(), CharacterId = Character.Id, ArtifactId = artifactId });
+        var response = await Client!.PostAsJsonAsync($"/character-artifacts/?roomId={Character.IdRoom}", new CharacterArtifactCreateDto {Id = Guid.NewGuid(), CharacterId = Character.Id, ArtifactId = artifactId });
         if (!response.IsSuccessStatusCode)
         {
             var result = await response.Content.ReadFromJsonAsync<Result<object>>();

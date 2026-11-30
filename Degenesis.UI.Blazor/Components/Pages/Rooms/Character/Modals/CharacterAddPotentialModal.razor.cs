@@ -17,7 +17,7 @@ public partial class CharacterAddPotentialModal
     protected override async Task OnAuthenticatedInitializedAsync()
     {
         List<Guid> ownedPotentialIds = [.. Character.Potentials.Select(p => p.PotentialId)];
-        var potentialResult = await Client!.GetFromJsonAsync<Result<List<PotentialDto>>>("/potentials") ?? new Result<List<PotentialDto>> { IsError = true, Error = "Unknown error" };
+        var potentialResult = await Client!.GetFromJsonAsync<Result<List<PotentialDto>>>($"/potentials?roomId={Character.IdRoom}") ?? new Result<List<PotentialDto>> { IsError = true, Error = "Unknown error" };
         if (potentialResult is null)
         {
             Snackbar.Add($"Error loading potentials", Severity.Error);
@@ -100,7 +100,7 @@ public partial class CharacterAddPotentialModal
             return;
         }
 
-        var response = await Client!.PostAsJsonAsync($"/character-potentials/", new IdGuidEditDto { Id = Character.Id, Value = SelectedPotentialId });
+        var response = await Client!.PostAsJsonAsync($"/character-potentials/?roomId={Character.IdRoom}", new IdGuidEditDto { Id = Character.Id, Value = SelectedPotentialId });
         if (!response.IsSuccessStatusCode)
         {
             var result = await response.Content.ReadFromJsonAsync<Result<object>>();

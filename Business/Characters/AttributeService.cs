@@ -57,12 +57,16 @@ public class AttributeService(ApplicationDbContext context, IMapper mapper) : IA
     {
         try
         {
+            await using var transaction = await _context.Database.BeginTransactionAsync();
             var attribute = _mapper.Map<CAttribute>(attributeCreate);
             _context.Attributes.Add(attribute);
+            await _context.SaveChangesAsync();
 
-
-            // Link the new attribute to every existing character
-            var characters = await _context.Characters.ToListAsync();
+            // Link the new attribute only to characters in rooms owned by its GM.
+            var characterQuery = _context.Characters.AsQueryable();
+            if (attribute.IdGm is Guid gmId)
+                characterQuery = characterQuery.Where(character => character.Room.UserRooms.Any(userRoom => userRoom.IdApplicationUser == gmId && userRoom.IsGM));
+            var characters = await characterQuery.ToListAsync();
             foreach (var character in characters)
             {
                 _context.CharacterAttributes.Add(new CharacterAttribute
@@ -73,8 +77,8 @@ public class AttributeService(ApplicationDbContext context, IMapper mapper) : IA
                 });
             }
 
-            // Link the new attribute to every existing base NPC
-            var npcs = await _context.BaseNPCs.ToListAsync();
+            // Keep GM-only attributes off the shared base NPC templates.
+            var npcs = await _context.BaseNPCs.Where(npc => npc.IdGm == attribute.IdGm).ToListAsync();
             foreach (var npc in npcs)
             {
                 _context.BaseNPCAttributes.Add(new BaseNPCAttribute
@@ -86,6 +90,7 @@ public class AttributeService(ApplicationDbContext context, IMapper mapper) : IA
             }
 
             await _context.SaveChangesAsync();
+            await transaction.CommitAsync();
             return new Result<object> { Value = null };
         }
         catch (Exception) { 

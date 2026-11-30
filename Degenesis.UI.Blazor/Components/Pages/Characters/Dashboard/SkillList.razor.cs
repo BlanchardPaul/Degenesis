@@ -17,7 +17,7 @@ public partial class SkillList
 
     private async Task LoadSkills()
     {
-        var skillResult = await Client!.GetFromJsonAsync<Result<List<SkillDto>>>("/skills") ?? new Result<List<SkillDto>> { IsError = true, Error = "Unknown error" };
+        var skillResult = await Client!.GetFromJsonAsync<Result<List<SkillDto>>>(GetDashboardTableUrl("/skills")) ?? new Result<List<SkillDto>> { IsError = true, Error = "Unknown error" };
         if (skillResult.IsError)
         {
             Snackbar.Add($"Error loading skills: {skillResult.Error}", Severity.Error);

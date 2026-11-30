@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace DataAccessLayer.Migrations;
 
 /// <inheritdoc />
-public partial class _20261123140403_InitialMigration : Migration
+public partial class _20261126134905_InitialMigration : Migration
 {
     /// <inheritdoc />
     protected override void Up(MigrationBuilder migrationBuilder)
@@ -16,6 +16,7 @@ public partial class _20261123140403_InitialMigration : Migration
             columns: table => new
             {
                 Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                IdGm = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
                 Name = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: false),
                 Description = table.Column<string>(type: "nvarchar(max)", nullable: false)
             },
@@ -68,6 +69,7 @@ public partial class _20261123140403_InitialMigration : Migration
             columns: table => new
             {
                 Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false, defaultValueSql: "NEWID()"),
+                IdGm = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
                 Name = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: false),
                 Abbreviation = table.Column<string>(type: "nvarchar(10)", maxLength: 10, nullable: false),
                 Description = table.Column<string>(type: "nvarchar(max)", nullable: false),
@@ -83,6 +85,7 @@ public partial class _20261123140403_InitialMigration : Migration
             columns: table => new
             {
                 Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false, defaultValueSql: "NEWID()"),
+                IdGm = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
                 Name = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: false),
                 Description = table.Column<string>(type: "nvarchar(max)", nullable: false)
             },
@@ -96,6 +99,7 @@ public partial class _20261123140403_InitialMigration : Migration
             columns: table => new
             {
                 Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                IdGm = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
                 Name = table.Column<string>(type: "nvarchar(max)", nullable: false),
                 Initiative = table.Column<string>(type: "nvarchar(max)", nullable: false),
                 Specialty = table.Column<string>(type: "nvarchar(max)", nullable: false),
@@ -117,6 +121,7 @@ public partial class _20261123140403_InitialMigration : Migration
             columns: table => new
             {
                 Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false, defaultValueSql: "NEWID()"),
+                IdGm = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
                 Name = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: false),
                 Description = table.Column<string>(type: "nvarchar(1000)", maxLength: 1000, nullable: false),
                 Chakra = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: false),
@@ -135,6 +140,7 @@ public partial class _20261123140403_InitialMigration : Migration
             columns: table => new
             {
                 Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                IdGm = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
                 Name = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: false),
                 Description = table.Column<string>(type: "nvarchar(max)", nullable: false),
                 ImageName = table.Column<string>(type: "nvarchar(max)", nullable: true)
@@ -149,6 +155,7 @@ public partial class _20261123140403_InitialMigration : Migration
             columns: table => new
             {
                 Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false, defaultValueSql: "NEWID()"),
+                IdGm = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
                 Name = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: false),
                 Description = table.Column<string>(type: "nvarchar(1000)", maxLength: 1000, nullable: false)
             },
@@ -162,6 +169,7 @@ public partial class _20261123140403_InitialMigration : Migration
             columns: table => new
             {
                 Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                IdGm = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
                 Name = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: false)
             },
             constraints: table =>
@@ -174,6 +182,7 @@ public partial class _20261123140403_InitialMigration : Migration
             columns: table => new
             {
                 Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false, defaultValueSql: "NEWID()"),
+                IdGm = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
                 Name = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: false),
                 Description = table.Column<string>(type: "nvarchar(max)", nullable: false),
                 Armor = table.Column<int>(type: "int", nullable: true),
@@ -210,6 +219,7 @@ public partial class _20261123140403_InitialMigration : Migration
             columns: table => new
             {
                 Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false, defaultValueSql: "NEWID()"),
+                IdGm = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
                 Name = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: false),
                 Description = table.Column<string>(type: "nvarchar(1000)", maxLength: 1000, nullable: false)
             },
@@ -223,6 +233,7 @@ public partial class _20261123140403_InitialMigration : Migration
             columns: table => new
             {
                 Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false, defaultValueSql: "NEWID()"),
+                IdGm = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
                 Name = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: false),
                 Description = table.Column<string>(type: "nvarchar(max)", nullable: false)
             },
@@ -342,6 +353,7 @@ public partial class _20261123140403_InitialMigration : Migration
             columns: table => new
             {
                 Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false, defaultValueSql: "NEWID()"),
+                IdGm = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
                 Name = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: false),
                 Description = table.Column<string>(type: "nvarchar(max)", nullable: false),
                 BonusAttributeId = table.Column<Guid>(type: "uniqueidentifier", nullable: false)
@@ -362,6 +374,7 @@ public partial class _20261123140403_InitialMigration : Migration
             columns: table => new
             {
                 Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                IdGm = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
                 Name = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: false),
                 Abbreviation = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: false),
                 Description = table.Column<string>(type: "nvarchar(max)", nullable: false),
@@ -409,6 +422,7 @@ public partial class _20261123140403_InitialMigration : Migration
             columns: table => new
             {
                 Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false, defaultValueSql: "NEWID()"),
+                IdGm = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
                 Name = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: false),
                 Description = table.Column<string>(type: "nvarchar(1000)", maxLength: 1000, nullable: false),
                 CultId = table.Column<Guid>(type: "uniqueidentifier", nullable: true)
@@ -428,6 +442,7 @@ public partial class _20261123140403_InitialMigration : Migration
             columns: table => new
             {
                 Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false, defaultValueSql: "NEWID()"),
+                IdGm = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
                 CultId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                 Name = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: false),
                 Description = table.Column<string>(type: "nvarchar(1000)", maxLength: 1000, nullable: false),
@@ -504,6 +519,7 @@ public partial class _20261123140403_InitialMigration : Migration
             columns: table => new
             {
                 Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false, defaultValueSql: "NEWID()"),
+                IdGm = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
                 Name = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: false),
                 Description = table.Column<string>(type: "nvarchar(max)", nullable: false),
                 Effect = table.Column<string>(type: "nvarchar(max)", nullable: false),
@@ -684,6 +700,7 @@ public partial class _20261123140403_InitialMigration : Migration
             columns: table => new
             {
                 Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false, defaultValueSql: "NEWID()"),
+                IdGm = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
                 Name = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: false),
                 Description = table.Column<string>(type: "nvarchar(1000)", maxLength: 1000, nullable: false),
                 MaxSpeed = table.Column<int>(type: "int", nullable: false),
@@ -816,6 +833,7 @@ public partial class _20261123140403_InitialMigration : Migration
             columns: table => new
             {
                 Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false, defaultValueSql: "NEWID()"),
+                IdGm = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
                 AttributeRequiredId = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
                 SkillRequiredId = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
                 SumRequired = table.Column<int>(type: "int", nullable: true),
@@ -849,6 +867,7 @@ public partial class _20261123140403_InitialMigration : Migration
             columns: table => new
             {
                 Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false, defaultValueSql: "NEWID()"),
+                IdGm = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
                 Name = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: false),
                 Description = table.Column<string>(type: "nvarchar(max)", nullable: false),
                 Caliber = table.Column<string>(type: "nvarchar(1000)", maxLength: 1000, nullable: false),
@@ -968,6 +987,7 @@ public partial class _20261123140403_InitialMigration : Migration
             columns: table => new
             {
                 Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false, defaultValueSql: "NEWID()"),
+                IdGm = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
                 AttributeRequiredId = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
                 SkillRequiredId = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
                 SumRequired = table.Column<int>(type: "int", nullable: true),
@@ -1472,6 +1492,11 @@ public partial class _20261123140403_InitialMigration : Migration
             });
 
         migrationBuilder.CreateIndex(
+            name: "IX_Artifacts_IdGm",
+            table: "Artifacts",
+            column: "IdGm");
+
+        migrationBuilder.CreateIndex(
             name: "IX_AspNetRoleClaims_RoleId",
             table: "AspNetRoleClaims",
             column: "RoleId");
@@ -1518,14 +1543,34 @@ public partial class _20261123140403_InitialMigration : Migration
             filter: "[NormalizedUserName] IS NOT NULL");
 
         migrationBuilder.CreateIndex(
+            name: "IX_Attributes_IdGm",
+            table: "Attributes",
+            column: "IdGm");
+
+        migrationBuilder.CreateIndex(
+            name: "IX_Backgrounds_IdGm",
+            table: "Backgrounds",
+            column: "IdGm");
+
+        migrationBuilder.CreateIndex(
             name: "IX_BaseNPCAttributes_AttributeId",
             table: "BaseNPCAttributes",
             column: "AttributeId");
 
         migrationBuilder.CreateIndex(
+            name: "IX_BaseNPCs_IdGm",
+            table: "BaseNPCs",
+            column: "IdGm");
+
+        migrationBuilder.CreateIndex(
             name: "IX_BaseNPCSkills_SkillId",
             table: "BaseNPCSkills",
             column: "SkillId");
+
+        migrationBuilder.CreateIndex(
+            name: "IX_Burns_IdGm",
+            table: "Burns",
+            column: "IdGm");
 
         migrationBuilder.CreateIndex(
             name: "IX_CAttributeCulture_CultureId",
@@ -1663,6 +1708,11 @@ public partial class _20261123140403_InitialMigration : Migration
             column: "BonusAttributeId");
 
         migrationBuilder.CreateIndex(
+            name: "IX_Concepts_IdGm",
+            table: "Concepts",
+            column: "IdGm");
+
+        migrationBuilder.CreateIndex(
             name: "IX_ConceptSkill_SkillId",
             table: "ConceptSkill",
             column: "SkillId");
@@ -1683,9 +1733,19 @@ public partial class _20261123140403_InitialMigration : Migration
             column: "ProtectionId");
 
         migrationBuilder.CreateIndex(
+            name: "IX_Cults_IdGm",
+            table: "Cults",
+            column: "IdGm");
+
+        migrationBuilder.CreateIndex(
             name: "IX_CultSkill_CultId",
             table: "CultSkill",
             column: "CultId");
+
+        migrationBuilder.CreateIndex(
+            name: "IX_Cultures_IdGm",
+            table: "Cultures",
+            column: "IdGm");
 
         migrationBuilder.CreateIndex(
             name: "IX_CultureSkill_CultureId",
@@ -1701,6 +1761,16 @@ public partial class _20261123140403_InitialMigration : Migration
             name: "IX_Equipments_EquipmentTypeId",
             table: "Equipments",
             column: "EquipmentTypeId");
+
+        migrationBuilder.CreateIndex(
+            name: "IX_Equipments_IdGm",
+            table: "Equipments",
+            column: "IdGm");
+
+        migrationBuilder.CreateIndex(
+            name: "IX_EquipmentTypes_IdGm",
+            table: "EquipmentTypes",
+            column: "IdGm");
 
         migrationBuilder.CreateIndex(
             name: "IX_NPCAttributes_AttributeId",
@@ -1733,6 +1803,11 @@ public partial class _20261123140403_InitialMigration : Migration
             column: "BackgroundRequiredId");
 
         migrationBuilder.CreateIndex(
+            name: "IX_PotentialPrerequisites_IdGm",
+            table: "PotentialPrerequisites",
+            column: "IdGm");
+
+        migrationBuilder.CreateIndex(
             name: "IX_PotentialPrerequisites_RankRequiredId",
             table: "PotentialPrerequisites",
             column: "RankRequiredId");
@@ -1748,6 +1823,16 @@ public partial class _20261123140403_InitialMigration : Migration
             column: "CultId");
 
         migrationBuilder.CreateIndex(
+            name: "IX_Potentials_IdGm",
+            table: "Potentials",
+            column: "IdGm");
+
+        migrationBuilder.CreateIndex(
+            name: "IX_Protections_IdGm",
+            table: "Protections",
+            column: "IdGm");
+
+        migrationBuilder.CreateIndex(
             name: "IX_RankPrerequisites_AttributeRequiredId",
             table: "RankPrerequisites",
             column: "AttributeRequiredId");
@@ -1756,6 +1841,11 @@ public partial class _20261123140403_InitialMigration : Migration
             name: "IX_RankPrerequisites_BackgroundRequiredId",
             table: "RankPrerequisites",
             column: "BackgroundRequiredId");
+
+        migrationBuilder.CreateIndex(
+            name: "IX_RankPrerequisites_IdGm",
+            table: "RankPrerequisites",
+            column: "IdGm");
 
         migrationBuilder.CreateIndex(
             name: "IX_RankPrerequisites_SkillRequiredId",
@@ -1771,6 +1861,11 @@ public partial class _20261123140403_InitialMigration : Migration
             name: "IX_Ranks_CultId",
             table: "Ranks",
             column: "CultId");
+
+        migrationBuilder.CreateIndex(
+            name: "IX_Ranks_IdGm",
+            table: "Ranks",
+            column: "IdGm");
 
         migrationBuilder.CreateIndex(
             name: "IX_Ranks_ParentRankId",
@@ -1809,6 +1904,11 @@ public partial class _20261123140403_InitialMigration : Migration
             column: "CAttributeId");
 
         migrationBuilder.CreateIndex(
+            name: "IX_Skills_IdGm",
+            table: "Skills",
+            column: "IdGm");
+
+        migrationBuilder.CreateIndex(
             name: "IX_UserRooms_IdApplicationUser",
             table: "UserRooms",
             column: "IdApplicationUser");
@@ -1824,14 +1924,29 @@ public partial class _20261123140403_InitialMigration : Migration
             column: "CultId");
 
         migrationBuilder.CreateIndex(
+            name: "IX_Vehicles_IdGm",
+            table: "Vehicles",
+            column: "IdGm");
+
+        migrationBuilder.CreateIndex(
             name: "IX_Vehicles_VehicleTypeId",
             table: "Vehicles",
             column: "VehicleTypeId");
 
         migrationBuilder.CreateIndex(
+            name: "IX_VehicleTypes_IdGm",
+            table: "VehicleTypes",
+            column: "IdGm");
+
+        migrationBuilder.CreateIndex(
             name: "IX_Weapons_AttributeId",
             table: "Weapons",
             column: "AttributeId");
+
+        migrationBuilder.CreateIndex(
+            name: "IX_Weapons_IdGm",
+            table: "Weapons",
+            column: "IdGm");
 
         migrationBuilder.CreateIndex(
             name: "IX_Weapons_SkillId",
@@ -1842,6 +1957,11 @@ public partial class _20261123140403_InitialMigration : Migration
             name: "IX_Weapons_WeaponTypeId",
             table: "Weapons",
             column: "WeaponTypeId");
+
+        migrationBuilder.CreateIndex(
+            name: "IX_WeaponTypes_IdGm",
+            table: "WeaponTypes",
+            column: "IdGm");
     }
 
     /// <inheritdoc />

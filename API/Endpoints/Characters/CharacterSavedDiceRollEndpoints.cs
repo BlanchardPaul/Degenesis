@@ -20,15 +20,15 @@ public static class CharacterSavedDiceRollEndpoints
             return result.IsError ? Results.BadRequest(result) : Results.Ok();
         });
 
-        group.MapPut("/", async (CharacterSavedDiceRollDto dto, ICharacterSavedDiceRollService service) =>
+        group.MapPut("/", async (CharacterSavedDiceRollDto dto, Guid roomId, ICharacterSavedDiceRollService service) =>
         {
-            var result = await service.UpdateCharacterSavedDiceRollAsync(dto);
+            var result = await service.UpdateCharacterSavedDiceRollAsync(dto, roomId);
             return result.IsError ? Results.BadRequest(result) : Results.Ok();
         });
 
-        group.MapDelete("/{id:guid}", async (Guid id, ICharacterSavedDiceRollService service) =>
+        group.MapDelete("/{id:guid}", async (Guid id, Guid roomId, ICharacterSavedDiceRollService service) =>
         {
-            var result = await service.DeleteCharacterSavedDiceRollAsync(id);
+            var result = await service.DeleteCharacterSavedDiceRollAsync(id, roomId);
             return result.IsError ? Results.BadRequest(result) : Results.NoContent();
         });
     }
