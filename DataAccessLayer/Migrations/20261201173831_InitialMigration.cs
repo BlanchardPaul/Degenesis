@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace DataAccessLayer.Migrations;
 
 /// <inheritdoc />
-public partial class _20261126134905_InitialMigration : Migration
+public partial class _20261201173831_InitialMigration : Migration
 {
     /// <inheritdoc />
     protected override void Up(MigrationBuilder migrationBuilder)
@@ -355,6 +355,7 @@ public partial class _20261126134905_InitialMigration : Migration
                 Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false, defaultValueSql: "NEWID()"),
                 IdGm = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
                 Name = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: false),
+                Order = table.Column<int>(type: "int", nullable: false),
                 Description = table.Column<string>(type: "nvarchar(max)", nullable: false),
                 BonusAttributeId = table.Column<Guid>(type: "uniqueidentifier", nullable: false)
             },

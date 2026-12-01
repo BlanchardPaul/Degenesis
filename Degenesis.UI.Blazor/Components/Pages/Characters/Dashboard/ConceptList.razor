@@ -21,18 +21,19 @@ else
         </ToolBarContent>
         <HeaderContent>
             <MudTh>
-                <MudTableSortLabel 
-                    InitialDirection="SortDirection.Ascending" 
-                    SortBy="@((ConceptDto x) => x.Name)">
-                    Name
+                <MudTableSortLabel InitialDirection="SortDirection.Ascending"
+                                   SortBy="@((ConceptDto x) => x.Order)">
+                    Order
                 </MudTableSortLabel>
             </MudTh>
+            <MudTh>Name</MudTh>
             <MudTh>Description</MudTh>
             <MudTh>Bonus Attribute</MudTh>
             <MudTh>Bonus Skills</MudTh>
             <MudTh>Actions</MudTh>
         </HeaderContent>
         <RowTemplate>
+            <MudTd DataLabel="Order">@context.Order</MudTd>
             <MudTd DataLabel="Name">@context.Name</MudTd>
             <MudTd DataLabel="Description">@context.Description</MudTd>
             <MudTd DataLabel="Bonus Attribute">@context.BonusAttribute?.Name</MudTd>

@@ -1,7 +1,7 @@
 ﻿<MudDialog>
     <DialogContent>
         <MudTextField Label="Name" @bind-Value="Concept.Name" Required="true" />
-
+        <MudNumericField Label="Order" @bind-Value="Concept.Order" Required="true" />
         <MudTextField Label="Description" @bind-Value="Concept.Description" Required="true" />
 
         <MudSelect T="Guid" Label="Bonus Attribute" @bind-Value="Concept.BonusAttributeId">

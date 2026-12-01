@@ -4,7 +4,7 @@ public class Concept : Domain.Users.IGmOwnedRule
     public Guid Id { get; set; }
     public Guid? IdGm { get; set; }
     public string Name { get; set; } = string.Empty;
-
+    public int Order { get; set; } = 0;
     public string Description { get; set; } = string.Empty;
 
     // Attributes wich can get a +1

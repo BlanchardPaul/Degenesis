@@ -74,17 +74,17 @@ public partial class RoomList
 
     private async Task AcceptInvitation(Guid roomId)
     {
-        var acceptResult = await Client!.GetFromJsonAsync<Result<object>>($"/rooms/acceptinvite/{roomId}") ?? new Result<object> { IsError = true, Error = "Unknown error" };
-        if (acceptResult.IsError)
+        var response = await Client!.GetAsync($"/rooms/acceptinvite/{roomId}");
+        if (!response.IsSuccessStatusCode)
         {
-            Snackbar.Add($"Error accepting invitation : {acceptResult.Error}", Severity.Error);
+            var result = await response.Content.ReadFromJsonAsync<Result<object>>();
+            Snackbar.Add($"Error accepting invitation : {result?.Error ?? "Unknown error"}", Severity.Error);
             rooms = [];
         }
         else
             Snackbar.Add("Accepted", Severity.Success);
 
         await LoadRooms();
-        return;
     }
 
     private async Task ConfirmLeaveRoom(Guid roomId)
@@ -107,16 +107,16 @@ public partial class RoomList
 
     private async Task DeclineInvitation(Guid roomId)
     {
-        var acceptResult = await Client!.GetFromJsonAsync<Result<object>>($"/rooms/declineinvite/{roomId}") ?? new Result<object> { IsError = true, Error = "Unknown error" };
-        if (acceptResult.IsError)
+        var response = await Client!.GetAsync($"/rooms/declineinvite/{roomId}");
+        if (!response.IsSuccessStatusCode)
         {
-            Snackbar.Add($"Error declining invitation : {acceptResult.Error}", Severity.Error);
+            var result = await response.Content.ReadFromJsonAsync<Result<object>>();
+            Snackbar.Add($"Error declining invitation : {result?.Error ?? "Unknown error"}", Severity.Error);
             return;
         }
         Snackbar.Add("Declined", Severity.Success);
 
         await LoadRooms();
-        return;
     }
 
     private async Task ConfirmDeleteRoom(Guid roomId)

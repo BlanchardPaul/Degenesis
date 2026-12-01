@@ -28,7 +28,6 @@ public class ConceptService(ApplicationDbContext context, IMapper mapper) : ICon
             var concept = await _context.Concepts
                 .Include(c => c.BonusAttribute)
                 .Include(c => c.BonusSkills)
-                .OrderBy(c => c.Name)
                 .FirstOrDefaultAsync(c => c.Id == id);
             if(concept is null)
                 return new Result<ConceptDto> { IsError = true, Error = "Concept not found" };
@@ -48,6 +47,8 @@ public class ConceptService(ApplicationDbContext context, IMapper mapper) : ICon
             var concepts = await _context.Concepts
                 .Include(c => c.BonusAttribute)
                 .Include(c => c.BonusSkills)
+                .OrderBy(c => c.Order)
+                .ThenBy(c => c.Name)
                 .ToListAsync();
             return new Result<List<ConceptDto>> { Value = _mapper.Map<List<ConceptDto>>(concepts) };
         }
@@ -107,6 +108,9 @@ public class ConceptService(ApplicationDbContext context, IMapper mapper) : ICon
             if (attribute is null)
                 return new Result<object> { IsError = true, Error = "Attribute not found" };
 
+            existingConcept.Name = conceptDto.Name;
+            existingConcept.Order = conceptDto.Order;
+            existingConcept.Description = conceptDto.Description;
             existingConcept.BonusAttribute = attribute;
 
             existingConcept.BonusSkills.Clear();
