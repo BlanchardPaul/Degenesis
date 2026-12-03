@@ -21,6 +21,8 @@ internal sealed class ConceptConfiguration : IEntityTypeConfiguration<Concept>
         builder.Property(c => c.Description)
             .IsRequired();
 
+        builder.Property(c => c.LogoName);
+
         builder.HasOne(c => c.BonusAttribute)
             .WithMany()
             .HasForeignKey(c => c.BonusAttributeId)

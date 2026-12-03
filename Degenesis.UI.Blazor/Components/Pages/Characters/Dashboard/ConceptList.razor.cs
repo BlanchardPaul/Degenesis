@@ -90,6 +90,22 @@ public partial class ConceptList
         }
     }
 
+    private async Task ShowLogoDialog(Guid conceptId)
+    {
+        var concept = concepts?.FirstOrDefault(c => c.Id == conceptId);
+        if (concept is null)
+            return;
+
+        var parameters = new DialogParameters { { "Concept", concept } };
+        var options = new DialogOptions { CloseButton = true, MaxWidth = MaxWidth.Small, FullWidth = true, BackdropClick = false };
+
+        var dialog = await DialogService.ShowAsync<ConceptLogoModal>("Concept logo", parameters, options);
+        var result = await dialog.Result;
+
+        if (result is not null && !result.Canceled)
+            await LoadConcepts();
+    }
+
     private async Task ConfirmDeleteConcept(Guid conceptId)
     {
         var parameters = new DialogParameters<ConfirmationDialog>

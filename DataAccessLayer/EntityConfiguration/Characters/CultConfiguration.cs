@@ -21,6 +21,7 @@ internal class CultConfiguration : IEntityTypeConfiguration<Cult>
 
         builder.Property(c => c.Description);
         builder.Property(c => c.ImageName);
+        builder.Property(c => c.LogoName);
 
         builder.HasMany(c => c.BonusSkills)
             .WithMany();

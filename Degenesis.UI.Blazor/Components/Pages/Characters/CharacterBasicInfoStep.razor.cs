@@ -39,15 +39,48 @@ public partial class CharacterBasicInfoStep
         await CultureChanged.InvokeAsync(selectedCultureId);
     }
 
+    private string GetCultureStyle(CultureDto culture)
+    {
+        const string layoutStyle = "border:1px solid !important; box-sizing:border-box; width:calc(33.333% - 1rem); margin-left:0 !important;";
+        if (culture.LogoName is null || Client?.BaseAddress is null)
+            return layoutStyle;
+
+        var apiRoot = new Uri(Client.BaseAddress, "..").GetLeftPart(UriPartial.Authority);
+        var imageUrl = $"{apiRoot}/culture-images/{Uri.EscapeDataString(culture.LogoName)}";
+        return $"{layoutStyle} background-image:url('{imageUrl}'); background-repeat:no-repeat; background-position:center; background-size:150px 150px;";
+    }
+
     private async Task HandleCultChange(Guid selectedCultId)
     {
         Character.CultId = selectedCultId;
         await CultChanged.InvokeAsync(selectedCultId);
     }
 
+    private string GetCultStyle(CultDto cult)
+    {
+        const string layoutStyle = "border:1px solid !important; box-sizing:border-box; width:calc(33.333% - 1rem); margin-left:0 !important;";
+        if (cult.LogoName is null || Client?.BaseAddress is null)
+            return layoutStyle;
+
+        var apiRoot = new Uri(Client.BaseAddress, "..").GetLeftPart(UriPartial.Authority);
+        var logoUrl = $"{apiRoot}/cult-logos/{Uri.EscapeDataString(cult.LogoName)}";
+        return $"{layoutStyle} background-image:url('{logoUrl}'); background-repeat:no-repeat; background-position:center; background-size:150px 150px;";
+    }
+
     private async Task HandleConceptChange(Guid selectedConceptId)
     {
         Character.ConceptId = selectedConceptId;
         await ConceptChanged.InvokeAsync(selectedConceptId);
+    }
+
+    private string GetConceptStyle(ConceptDto concept)
+    {
+        const string layoutStyle = "border:1px solid !important; box-sizing:border-box; width:calc(33.333% - 1rem); margin-left:0 !important;";
+        if (concept.LogoName is null || Client?.BaseAddress is null)
+            return layoutStyle;
+
+        var apiRoot = new Uri(Client.BaseAddress, "..").GetLeftPart(UriPartial.Authority);
+        var imageUrl = $"{apiRoot}/concept-images/{Uri.EscapeDataString(concept.LogoName)}";
+        return $"{layoutStyle} background-image:url('{imageUrl}'); background-repeat:no-repeat; background-position:center; background-size:150px 150px;";
     }
 }

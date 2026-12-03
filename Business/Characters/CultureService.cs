@@ -3,6 +3,8 @@ using DataAccessLayer;
 using Degenesis.Shared.DTOs;
 using Degenesis.Shared.DTOs.Characters.CRUD;
 using Domain.Characters;
+using Microsoft.AspNetCore.Hosting;
+using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
 
 namespace Business.Characters;
@@ -13,13 +15,20 @@ public interface ICultureService
     Task<Result<CultureDto>> GetCultureByIdAsync(Guid id);
     Task<Result<object>> CreateCultureAsync(CultureCreateDto cultureCreate);
     Task<Result<object>> UpdateCultureAsync(CultureDto culture);
+    Task<Result<object>> SetCultureLogoAsync(Guid cultureId, IFormFile file);
+    Task<Result<object>> RemoveCultureLogoAsync(Guid cultureId);
     Task<Result<object>> DeleteCultureAsync(Guid id);
 }
 
-public class CultureService(ApplicationDbContext context, IMapper mapper) : ICultureService
+public class CultureService(ApplicationDbContext context, IMapper mapper, IWebHostEnvironment env) : ICultureService
 {
+    private readonly string _cultureImagesFolder = Path.Combine(env.WebRootPath!, "culture-images");
     private readonly ApplicationDbContext _context = context;
     private readonly IMapper _mapper = mapper;
+
+    private const int RequiredImageWidth = 150;
+    private const int RequiredImageHeight = 150;
+    private const long MaxImageSizeBytes = 2 * 1024 * 1024;
 
     public async Task<Result<List<CultureDto>>> GetAllCulturesAsync()
     {
@@ -165,6 +174,76 @@ public class CultureService(ApplicationDbContext context, IMapper mapper) : ICul
         }
     }
 
+    public async Task<Result<object>> SetCultureLogoAsync(Guid cultureId, IFormFile file)
+    {
+        try
+        {
+            var culture = await _context.Cultures.FindAsync(cultureId);
+            if (culture is null)
+                return new Result<object> { IsError = true, Error = "Culture not found" };
+
+            if (file.Length == 0)
+                return new Result<object> { IsError = true, Error = "No file provided" };
+            if (file.Length > MaxImageSizeBytes)
+                return new Result<object> { IsError = true, Error = "File too large (max 2 MB)" };
+            if (!string.Equals(Path.GetExtension(file.FileName), ".png", StringComparison.OrdinalIgnoreCase))
+                return new Result<object> { IsError = true, Error = "Only PNG images are allowed" };
+
+            using var ms = new MemoryStream();
+            await file.CopyToAsync(ms);
+
+            var resized = ImageProcessing.ResizeContainPng(ms.ToArray(), RequiredImageWidth, RequiredImageHeight, out var imgError);
+            if (resized is null)
+                return new Result<object> { IsError = true, Error = imgError ?? "An error occurred while processing the image" };
+
+            Directory.CreateDirectory(_cultureImagesFolder);
+            var fileName = $"{cultureId}.png";
+            var fullPath = Path.Combine(_cultureImagesFolder, fileName);
+
+            foreach (var old in Directory.GetFiles(_cultureImagesFolder, $"{cultureId}.*"))
+                File.Delete(old);
+
+            await File.WriteAllBytesAsync(fullPath, resized);
+
+            culture.LogoName = fileName;
+            await _context.SaveChangesAsync();
+            return new Result<object> { Value = null };
+        }
+        catch (Exception)
+        {
+            return new Result<object> { IsError = true, Error = "A server error occurred" };
+        }
+    }
+
+    public async Task<Result<object>> RemoveCultureLogoAsync(Guid cultureId)
+    {
+        try
+        {
+            var culture = await _context.Cultures.FindAsync(cultureId);
+            if (culture is null)
+                return new Result<object> { IsError = true, Error = "Culture not found" };
+
+            if (culture.LogoName is not null)
+            {
+                try
+                {
+                    var fullPath = Path.Combine(_cultureImagesFolder, culture.LogoName);
+                    if (File.Exists(fullPath))
+                        File.Delete(fullPath);
+                }
+                catch { /* Don't break everything if the file is already missing. */ }
+            }
+
+            culture.LogoName = null;
+            await _context.SaveChangesAsync();
+            return new Result<object> { Value = null };
+        }
+        catch (Exception)
+        {
+            return new Result<object> { IsError = true, Error = "A server error occurred" };
+        }
+    }
+
     public async Task<Result<object>> DeleteCultureAsync(Guid id)
     {
         try
@@ -176,6 +255,17 @@ public class CultureService(ApplicationDbContext context, IMapper mapper) : ICul
                 .FirstOrDefaultAsync(c => c.Id == id);
             if (culture is null)
                 return new Result<object> { IsError = true, Error = "Culture not found" };
+
+            if (culture.LogoName is not null)
+            {
+                try
+                {
+                    var fullPath = Path.Combine(_cultureImagesFolder, culture.LogoName);
+                    if (File.Exists(fullPath))
+                        File.Delete(fullPath);
+                }
+                catch { /* Ignore file system errors during culture deletion. */ }
+            }
 
             _context.Cultures.Remove(culture);
             await _context.SaveChangesAsync();

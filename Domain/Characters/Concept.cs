@@ -6,6 +6,7 @@ public class Concept : Domain.Users.IGmOwnedRule
     public string Name { get; set; } = string.Empty;
     public int Order { get; set; } = 0;
     public string Description { get; set; } = string.Empty;
+    public string? LogoName { get; set; }
 
     // Attributes wich can get a +1
     public Guid BonusAttributeId { get; set; }

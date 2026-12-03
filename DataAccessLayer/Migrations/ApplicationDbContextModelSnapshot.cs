@@ -16,7 +16,7 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261201173831_InitialMigration";
+    public override string LastMigrationId => "20261203132640_InitialMigration";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -475,6 +475,9 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                 b.Property<Guid?>("IdGm")
                     .HasColumnType("uniqueidentifier");
 
+                b.Property<string>("LogoName")
+                    .HasColumnType("nvarchar(max)");
+
                 b.Property<string>("Name")
                     .IsRequired()
                     .HasMaxLength(100)
@@ -523,6 +526,9 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                 b.Property<string>("ImageName")
                     .HasColumnType("nvarchar(max)");
 
+                b.Property<string>("LogoName")
+                    .HasColumnType("nvarchar(max)");
+
                 b.Property<string>("Name")
                     .IsRequired()
                     .HasMaxLength(100)
@@ -550,6 +556,9 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
 
                 b.Property<Guid?>("IdGm")
                     .HasColumnType("uniqueidentifier");
+
+                b.Property<string>("LogoName")
+                    .HasColumnType("nvarchar(max)");
 
                 b.Property<string>("Name")
                     .IsRequired()

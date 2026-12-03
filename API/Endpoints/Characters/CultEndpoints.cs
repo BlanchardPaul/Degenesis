@@ -46,6 +46,17 @@ public static class CultEndpoints
             return result.IsError ? Results.BadRequest(result) : Results.Ok();
         });
 
+        group.MapPost("/{id:guid}/logo", async (Guid id, IFormFile file, ICultService service) =>
+        {
+            var result = await service.SetCultLogoAsync(id, file);
+            return result.IsError ? Results.BadRequest(result) : Results.Ok();
+        }).DisableAntiforgery();
+
+        group.MapDelete("/{id:guid}/logo", async (Guid id, ICultService service) =>
+        {
+            var result = await service.RemoveCultLogoAsync(id);
+            return result.IsError ? Results.BadRequest(result) : Results.Ok();
+        });
 
         group.MapDelete("/{id:guid}", async (Guid id, ICultService service) =>
         {

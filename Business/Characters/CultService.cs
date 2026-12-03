@@ -18,6 +18,8 @@ public interface ICultService
     Task<Result<object>> UpdateCultAsync(CultDto cult);
     Task<Result<object>> SetCultImageAsync(Guid cultId, IFormFile file);
     Task<Result<object>> RemoveCultImageAsync(Guid cultId);
+    Task<Result<object>> SetCultLogoAsync(Guid cultId, IFormFile file);
+    Task<Result<object>> RemoveCultLogoAsync(Guid cultId);
     Task<Result<object>> DeleteCultAsync(Guid id);
 }
 
@@ -25,11 +27,14 @@ public class CultService(ApplicationDbContext context, IMapper mapper,
     IWebHostEnvironment env) : ICultService
 {
     private readonly string _cultImagesFolder = Path.Combine(env.WebRootPath!, "cult-images");
+    private readonly string _cultLogosFolder = Path.Combine(env.WebRootPath!, "cult-logos");
     private readonly ApplicationDbContext _context = context;
     private readonly IMapper _mapper = mapper;
 
     private const int RequiredImageWidth = 1200;
     private const int RequiredImageHeight = 600;
+    private const int RequiredLogoWidth = 150;
+    private const int RequiredLogoHeight = 150;
     private const long MaxImageSizeBytes = 2 * 1024 * 1024;
     private static readonly string[] AllowedImageExtensions = [".jpg", ".jpeg", ".png", ".webp"];
 
@@ -181,6 +186,76 @@ public class CultService(ApplicationDbContext context, IMapper mapper,
         }
     }
 
+    public async Task<Result<object>> SetCultLogoAsync(Guid cultId, IFormFile file)
+    {
+        try
+        {
+            var cult = await _context.Cults.FindAsync(cultId);
+            if (cult is null)
+                return new Result<object> { IsError = true, Error = "Cult not found" };
+
+            if (file.Length == 0)
+                return new Result<object> { IsError = true, Error = "No logo provided" };
+            if (file.Length > MaxImageSizeBytes)
+                return new Result<object> { IsError = true, Error = "Logo too large (max 2 MB)" };
+            if (!string.Equals(Path.GetExtension(file.FileName), ".png", StringComparison.OrdinalIgnoreCase))
+                return new Result<object> { IsError = true, Error = "Only PNG logos are allowed" };
+
+            using var ms = new MemoryStream();
+            await file.CopyToAsync(ms);
+
+            var resized = ImageProcessing.ResizeContainPng(ms.ToArray(), RequiredLogoWidth, RequiredLogoHeight, out var imgError);
+            if (resized is null)
+                return new Result<object> { IsError = true, Error = imgError ?? "An error occurred while processing the logo" };
+
+            Directory.CreateDirectory(_cultLogosFolder);
+            var fileName = $"{cultId}.png";
+            var fullPath = Path.Combine(_cultLogosFolder, fileName);
+
+            foreach (var old in Directory.GetFiles(_cultLogosFolder, $"{cultId}.*"))
+                File.Delete(old);
+
+            await File.WriteAllBytesAsync(fullPath, resized);
+
+            cult.LogoName = fileName;
+            await _context.SaveChangesAsync();
+            return new Result<object> { Value = null };
+        }
+        catch (Exception)
+        {
+            return new Result<object> { IsError = true, Error = "A server error occurred" };
+        }
+    }
+
+    public async Task<Result<object>> RemoveCultLogoAsync(Guid cultId)
+    {
+        try
+        {
+            var cult = await _context.Cults.FindAsync(cultId);
+            if (cult is null)
+                return new Result<object> { IsError = true, Error = "Cult not found" };
+
+            if (cult.LogoName is not null)
+            {
+                try
+                {
+                    var fullPath = Path.Combine(_cultLogosFolder, cult.LogoName);
+                    if (File.Exists(fullPath))
+                        File.Delete(fullPath);
+                }
+                catch { /* Don't break everything if the logo is already missing. */ }
+            }
+
+            cult.LogoName = null;
+            await _context.SaveChangesAsync();
+            return new Result<object> { Value = null };
+        }
+        catch (Exception)
+        {
+            return new Result<object> { IsError = true, Error = "A server error occurred" };
+        }
+    }
+
     public async Task<Result<object>> RemoveCultImageAsync(Guid cultId)
     {
         try
@@ -229,6 +304,17 @@ public class CultService(ApplicationDbContext context, IMapper mapper,
                         File.Delete(fullPath);
                 }
                 catch { /* ignore file system errors */ }
+            }
+
+            if (cult.LogoName is not null)
+            {
+                try
+                {
+                    var fullPath = Path.Combine(_cultLogosFolder, cult.LogoName);
+                    if (File.Exists(fullPath))
+                        File.Delete(fullPath);
+                }
+                catch { /* Ignore file system errors during cult deletion. */ }
             }
 
             _context.Cults.Remove(cult);

@@ -13,5 +13,6 @@ public class ConceptCreateDto
 public class ConceptDto : ConceptCreateDto
 {
     public Guid Id { get; set; }
+    public string? LogoName { get; set; }
 }
    

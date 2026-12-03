@@ -101,6 +101,22 @@ public partial class CultureList
         }
     }
 
+    private async Task ShowLogoDialog(Guid cultureId)
+    {
+        var culture = cultures?.FirstOrDefault(c => c.Id == cultureId);
+        if (culture is null)
+            return;
+
+        var parameters = new DialogParameters { { "Culture", culture } };
+        var options = new DialogOptions { CloseButton = true, MaxWidth = MaxWidth.Small, FullWidth = true, BackdropClick = false };
+
+        var dialog = await DialogService.ShowAsync<CultureLogoModal>("Culture logo", parameters, options);
+        var result = await dialog.Result;
+
+        if (result is not null && !result.Canceled)
+            await LoadCultures();
+    }
+
     private async Task ConfirmDeleteCulture(Guid cultureId)
     {
         var parameters = new DialogParameters<ConfirmationDialog>

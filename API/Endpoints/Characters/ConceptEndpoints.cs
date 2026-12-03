@@ -1,5 +1,6 @@
 ﻿using Business.Characters;
 using Degenesis.Shared.DTOs.Characters.CRUD;
+using Microsoft.AspNetCore.Http;
 
 namespace API.Endpoints.Characters;
 
@@ -30,6 +31,18 @@ public static class ConceptEndpoints
         group.MapPut("/", async (ConceptDto concept, IConceptService service) =>
         {
             var result = await service.UpdateConceptAsync(concept);
+            return result.IsError ? Results.BadRequest(result) : Results.Ok();
+        });
+
+        group.MapPost("/{id:guid}/logo", async (Guid id, IFormFile file, IConceptService service) =>
+        {
+            var result = await service.SetConceptLogoAsync(id, file);
+            return result.IsError ? Results.BadRequest(result) : Results.Ok();
+        }).DisableAntiforgery();
+
+        group.MapDelete("/{id:guid}/logo", async (Guid id, IConceptService service) =>
+        {
+            var result = await service.RemoveConceptLogoAsync(id);
             return result.IsError ? Results.BadRequest(result) : Results.Ok();
         });
 

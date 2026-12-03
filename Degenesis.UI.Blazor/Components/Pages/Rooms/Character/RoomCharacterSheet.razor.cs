@@ -18,6 +18,20 @@ public partial class RoomCharacterSheet
         ? null
         : $"{ApiRoot}/character-avatars/{Character.AvatarName}?v={_avatarVersion}";
 
+    private string CultLogoBackgroundStyle => GetLogoBackgroundStyle(Character?.Cult?.LogoName, "cult-logos");
+    private string CultureLogoBackgroundStyle => GetLogoBackgroundStyle(Character?.Culture?.LogoName, "culture-images");
+    private string ConceptLogoBackgroundStyle => GetLogoBackgroundStyle(Character?.Concept?.LogoName, "concept-images");
+
+    private string GetLogoBackgroundStyle(string? logoName, string folder)
+    {
+        const string containerStyle = "flex:1 1 0; min-width:0; min-height:150px; padding:8px; box-sizing:border-box; background-repeat:no-repeat; background-position:center; background-size:contain;";
+        if (logoName is null || Client?.BaseAddress is null)
+            return containerStyle;
+
+        var logoUrl = $"{ApiRoot}/{folder}/{Uri.EscapeDataString(logoName)}";
+        return $"{containerStyle} background-image:url('{logoUrl}');";
+    }
+
     protected override void OnParametersSet()
     {
         if (!ReferenceEquals(Character, _lastAvatarCharacter))

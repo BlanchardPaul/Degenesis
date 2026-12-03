@@ -86,15 +86,15 @@ else
 
         <MudPaper Elevation="0" Class="my-4">
             <MudStack Justify="Justify.SpaceEvenly" Row="true">
-                <MudStack AlignItems="AlignItems.Center">
+                <MudStack AlignItems="AlignItems.Center" Style="@CultLogoBackgroundStyle">
                     <MudText Typo="Typo.h6">Cult</MudText>
                     <MudText Typo="Typo.h6">@Character.Cult?.Name</MudText>
                 </MudStack>
-                <MudStack AlignItems="AlignItems.Center">
+                <MudStack AlignItems="AlignItems.Center" Style="@CultureLogoBackgroundStyle">
                     <MudText Typo="Typo.h6">Culture</MudText>
                     <MudText Typo="Typo.h6">@Character.Culture?.Name</MudText>
                 </MudStack>
-                <MudStack AlignItems="AlignItems.Center">
+                <MudStack AlignItems="AlignItems.Center" Style="@ConceptLogoBackgroundStyle">
                     <MudText Typo="Typo.h6">Concept</MudText>
                     <MudText Typo="Typo.h6">@Character.Concept?.Order. @Character.Concept?.Name</MudText>
                 </MudStack>

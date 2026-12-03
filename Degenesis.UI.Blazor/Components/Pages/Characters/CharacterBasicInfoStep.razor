@@ -23,7 +23,7 @@
         {
             <MudToggleItem Value="@culture.Id"
                            Class="p-4 rounded-lg"
-                           Style="border:1px solid !important; box-sizing:border-box; width:calc(33.333% - 1rem); margin-left:0 !important;">
+                           Style="@GetCultureStyle(culture)">
 
                 <MudStack Justify="Justify.SpaceBetween" Style="min-height: 200px;">
 
@@ -67,7 +67,7 @@
     {
           <MudToggleItem Value="@cult.Id"
                        Class="p-4 rounded-lg"
-                       Style="border:1px solid !important; box-sizing:border-box; width:calc(33.333% - 1rem); margin-left:0 !important;">
+                       Style="@GetCultStyle(cult)">
 
             <MudStack Justify="Justify.SpaceBetween" Row="false" Class="h-100" Style="min-height: 450px;">
 
@@ -106,7 +106,7 @@
         {
             <MudToggleItem Value="@concept.Id"
                            Class="p-4 rounded-lg"
-                           Style="border:1px solid !important; box-sizing:border-box; width:calc(33.333% - 1rem); margin-left:0 !important;">
+                           Style="@GetConceptStyle(concept)">
 
                 <MudStack Justify="Justify.SpaceBetween" Row="false" Class="h-100" Style="min-height: 250px;">
 

@@ -42,6 +42,10 @@ else
             <MudTd>@string.Join(", ", context.BonusSkills.Select(s => s.Name))</MudTd>
             <MudTd>
                 <MudButton Color="Color.Primary" OnClick="() => ShowEditDialog(context.Id)">Edit</MudButton>
+                <MudButton StartIcon="@Icons.Material.Filled.Image"
+                           Color="@(context.LogoName is not null ? Color.Info : Color.Primary)"
+                           Size="Size.Small"
+                           OnClick="() => ShowLogoDialog(context.Id)">Logo</MudButton>
                 <MudButton Color="Color.Error" OnClick="() => ConfirmDeleteCulture(context.Id)">Delete</MudButton>
             </MudTd>
         </RowTemplate>

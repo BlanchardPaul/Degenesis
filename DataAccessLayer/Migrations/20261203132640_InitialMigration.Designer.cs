@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace DataAccessLayer.Migrations;
 
 [DbContext(typeof(ApplicationDbContext))]
-[Migration("20261201173831_InitialMigration")]
-partial class _20261201173831_InitialMigration
+[Migration("20261203132640_InitialMigration")]
+partial class _20261203132640_InitialMigration
 {
     /// <inheritdoc />
     protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -473,6 +473,9 @@ partial class _20261201173831_InitialMigration
                 b.Property<Guid?>("IdGm")
                     .HasColumnType("uniqueidentifier");
 
+                b.Property<string>("LogoName")
+                    .HasColumnType("nvarchar(max)");
+
                 b.Property<string>("Name")
                     .IsRequired()
                     .HasMaxLength(100)
@@ -521,6 +524,9 @@ partial class _20261201173831_InitialMigration
                 b.Property<string>("ImageName")
                     .HasColumnType("nvarchar(max)");
 
+                b.Property<string>("LogoName")
+                    .HasColumnType("nvarchar(max)");
+
                 b.Property<string>("Name")
                     .IsRequired()
                     .HasMaxLength(100)
@@ -548,6 +554,9 @@ partial class _20261201173831_InitialMigration
 
                 b.Property<Guid?>("IdGm")
                     .HasColumnType("uniqueidentifier");
+
+                b.Property<string>("LogoName")
+                    .HasColumnType("nvarchar(max)");
 
                 b.Property<string>("Name")
                     .IsRequired()

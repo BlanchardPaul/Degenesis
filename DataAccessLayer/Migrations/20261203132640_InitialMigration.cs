@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace DataAccessLayer.Migrations;
 
 /// <inheritdoc />
-public partial class _20261201173831_InitialMigration : Migration
+public partial class _20261203132640_InitialMigration : Migration
 {
     /// <inheritdoc />
     protected override void Up(MigrationBuilder migrationBuilder)
@@ -143,7 +143,8 @@ public partial class _20261201173831_InitialMigration : Migration
                 IdGm = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
                 Name = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: false),
                 Description = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                ImageName = table.Column<string>(type: "nvarchar(max)", nullable: true)
+                ImageName = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                LogoName = table.Column<string>(type: "nvarchar(max)", nullable: true)
             },
             constraints: table =>
             {
@@ -157,6 +158,7 @@ public partial class _20261201173831_InitialMigration : Migration
                 Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false, defaultValueSql: "NEWID()"),
                 IdGm = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
                 Name = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: false),
+                LogoName = table.Column<string>(type: "nvarchar(max)", nullable: true),
                 Description = table.Column<string>(type: "nvarchar(1000)", maxLength: 1000, nullable: false)
             },
             constraints: table =>
@@ -357,6 +359,7 @@ public partial class _20261201173831_InitialMigration : Migration
                 Name = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: false),
                 Order = table.Column<int>(type: "int", nullable: false),
                 Description = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                LogoName = table.Column<string>(type: "nvarchar(max)", nullable: true),
                 BonusAttributeId = table.Column<Guid>(type: "uniqueidentifier", nullable: false)
             },
             constraints: table =>

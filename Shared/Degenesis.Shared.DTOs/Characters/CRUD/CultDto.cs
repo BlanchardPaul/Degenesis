@@ -3,6 +3,7 @@
 public class CultDto : CultCreateDto
 {
     public Guid Id { get; set; }
+    public string? LogoName { get; set; }
 }
 
 public class CultCreateDto

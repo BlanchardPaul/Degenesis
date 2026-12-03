@@ -2,6 +2,7 @@
 public class CultureDto : CultureCreateDto
 {
     public Guid Id { get; set; }
+    public string? LogoName { get; set; }
 }
 
 public class CultureCreateDto

@@ -27,6 +27,8 @@ internal sealed class CultureConfiguration : IEntityTypeConfiguration<Culture>
             .IsRequired()
             .HasMaxLength(1000);
 
+        builder.Property(c => c.LogoName);
+
         builder.HasMany(c => c.AvailableCults)
             .WithMany();
 

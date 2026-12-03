@@ -107,6 +107,22 @@ public partial class CultList
         return false;
     }
 
+    private async Task ShowLogoDialog(Guid cultId)
+    {
+        var cult = cults?.FirstOrDefault(c => c.Id == cultId);
+        if (cult is null)
+            return;
+
+        var parameters = new DialogParameters { { "Cult", cult } };
+        var options = new DialogOptions { CloseButton = true, MaxWidth = MaxWidth.Small, FullWidth = true, BackdropClick = false };
+
+        var dialog = await DialogService.ShowAsync<CultLogoModal>("Cult logo", parameters, options);
+        var result = await dialog.Result;
+
+        if (result is not null && !result.Canceled)
+            await LoadCults();
+    }
+
     private async Task ShowImageDialog(Guid cultId)
     {
         var cult = cults?.FirstOrDefault(c => c.Id == cultId);

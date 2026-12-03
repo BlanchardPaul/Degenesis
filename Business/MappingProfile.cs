@@ -225,7 +225,8 @@ public class MappingProfile : Profile
         CreateMap<CultCreateDto, Cult>()
             .ForMember(dest => dest.BonusSkills, opt => opt.Ignore());
         CreateMap<CultDto, Cult>()
-            .ForMember(dest => dest.BonusSkills, opt => opt.Ignore());
+            .ForMember(dest => dest.BonusSkills, opt => opt.Ignore())
+            .ForMember(dest => dest.LogoName, opt => opt.Ignore());
         CreateMap<Cult, CultDto>()
             .ForMember(dest => dest.BonusSkills, opt => opt.MapFrom(src => src.BonusSkills));
 
@@ -234,6 +235,7 @@ public class MappingProfile : Profile
             .ForMember(dest => dest.BonusAttributes, opt => opt.Ignore())
             .ForMember(dest => dest.BonusSkills, opt => opt.Ignore());
         CreateMap<CultureDto, Culture>()
+            .ForMember(dest => dest.LogoName, opt => opt.Ignore())
             .ForMember(dest => dest.AvailableCults, opt => opt.Ignore())
             .ForMember(dest => dest.BonusAttributes, opt => opt.Ignore())
             .ForMember(dest => dest.BonusSkills, opt => opt.Ignore());
