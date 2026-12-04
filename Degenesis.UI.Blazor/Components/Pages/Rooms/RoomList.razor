@@ -22,7 +22,7 @@ else
             @foreach (var room in rooms.Where(r => !r.IsPendingForCurrentUser))
             {
                 <MudItem xs="12" sm="6" md="4">
-                    <MudCard Style="height: 100%;">
+                    <MudCard Outlined="true" Style="height: 100%;">
                         <MudCardHeader Class="py-1" Style="min-height: 40px;">
                             <CardHeaderContent>
                                 <MudText Typo="Typo.h6">@room.Name</MudText>
