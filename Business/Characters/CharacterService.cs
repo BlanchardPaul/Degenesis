@@ -701,12 +701,6 @@ public class CharacterService(ApplicationDbContext context, IMapper mapper, User
                 File.Delete(avatarPath);
         }
 
-        // Here we have to delete the Character Attributes and SavedRolls manually because we can't put an OnDelete.Cascade in the configuration
-        var savedRolls = await _context.CharacterSavedDiceRolls
-            .Where(sr => sr.CharacterId == character.Id)
-            .ToListAsync();
-        _context.CharacterSavedDiceRolls.RemoveRange(savedRolls);
-
         _context.CharacterAttributes.RemoveRange(character.CharacterAttributes);
         _context.Characters.Remove(character);
         await _context.SaveChangesAsync();

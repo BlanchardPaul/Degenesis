@@ -16,7 +16,7 @@ internal class CharacterSavedDiceRollConfiguration : IEntityTypeConfiguration<Ch
         builder.HasOne(csdr => csdr.Character)
             .WithMany(c => c.CharacterSavedDiceRolls)
             .HasForeignKey(csdr => csdr.CharacterId)
-            .OnDelete(DeleteBehavior.Restrict)
+            .OnDelete(DeleteBehavior.Cascade)
             .IsRequired();
 
         builder.HasOne(csdr => csdr.Attribute)

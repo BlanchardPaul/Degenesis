@@ -8,6 +8,7 @@ builder.Services.AddBusinessServices();
 
 var app = builder.Build();
 
+await app.Services.InitializeDatabaseAsync();
 await app.Services.SeedRolesAsync();
 
 // Configure the HTTP request pipeline.

@@ -1,4 +1,5 @@
 ﻿using AutoMapper;
+using DataAccessLayer;
 using Degenesis.Shared.DTOs;
 using Degenesis.Shared.DTOs.Users;
 using Domain.Users;
@@ -25,11 +26,12 @@ public interface IUserService
     Task<Result<object>> UpdatePasswordAsync(UpdatePasswordDto dto);
 }
 
-public class UserService(UserManager<ApplicationUser> userManager, IMapper mapper, IConfiguration configuration) : IUserService
+public class UserService(UserManager<ApplicationUser> userManager, IMapper mapper, IConfiguration configuration, ApplicationDbContext context) : IUserService
 {
     private readonly UserManager<ApplicationUser> _userManager = userManager;
     private readonly IMapper _mapper = mapper;
     private readonly IConfiguration _configuration = configuration;
+    private readonly ApplicationDbContext _context = context;
 
     public async Task<Result<object>> RegisterAsync(UserCreateDto userCreateDto)
     {
@@ -168,10 +170,20 @@ public class UserService(UserManager<ApplicationUser> userManager, IMapper mappe
         if (user is null)
             return new Result<object> { IsError = true, Error = "User not found" };
 
+        await using var transaction = await _context.Database.BeginTransactionAsync();
+        await _context.CharacterAttributes
+            .IgnoreQueryFilters()
+            .Where(characterAttribute => characterAttribute.Character.IdApplicationUser == user.Id)
+            .ExecuteDeleteAsync();
+
         var result = await _userManager.DeleteAsync(user);
         if (!result.Succeeded)
+        {
+            await transaction.RollbackAsync();
             return new Result<object> { IsError = true, Error = string.Join("; ", result.Errors.Select(error => error.Description)) };
+        }
 
+        await transaction.CommitAsync();
         return new Result<object> { Value = null };
     }
 

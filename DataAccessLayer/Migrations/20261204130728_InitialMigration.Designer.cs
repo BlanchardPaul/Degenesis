@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace DataAccessLayer.Migrations;
 
 [DbContext(typeof(ApplicationDbContext))]
-[Migration("20261203132640_InitialMigration")]
-partial class _20261203132640_InitialMigration
+[Migration("20261204130728_InitialMigration")]
+partial class _20261204130728_InitialMigration
 {
     /// <inheritdoc />
     protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -2157,7 +2157,7 @@ partial class _20261203132640_InitialMigration
                 b.HasOne("Domain.Characters.Character", "Character")
                     .WithMany("CharacterSavedDiceRolls")
                     .HasForeignKey("CharacterId")
-                    .OnDelete(DeleteBehavior.Restrict)
+                    .OnDelete(DeleteBehavior.Cascade)
                     .IsRequired();
 
                 b.HasOne("Domain.Characters.Skill", "Skill")

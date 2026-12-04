@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace DataAccessLayer.Migrations;
 
 /// <inheritdoc />
-public partial class _20261203132640_InitialMigration : Migration
+public partial class _20261204130728_InitialMigration : Migration
 {
     /// <inheritdoc />
     protected override void Up(MigrationBuilder migrationBuilder)
@@ -1377,7 +1377,7 @@ public partial class _20261203132640_InitialMigration : Migration
                     column: x => x.CharacterId,
                     principalTable: "Characters",
                     principalColumn: "Id",
-                    onDelete: ReferentialAction.Restrict);
+                    onDelete: ReferentialAction.Cascade);
                 table.ForeignKey(
                     name: "FK_CharacterSavedDiceRolls_Skills_SkillId",
                     column: x => x.SkillId,
