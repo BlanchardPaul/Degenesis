@@ -20,6 +20,8 @@ public partial class Account
     private string? _newPassword;
     private string? _confirmPassword;
     private bool _isRenaming;
+    private bool _isGameMaster;
+    private bool _savedIsGameMaster;
 
     protected override async Task OnAuthenticatedInitializedAsync()
     {
@@ -53,6 +55,8 @@ public partial class Account
         account = result.Value;
         _userName = account!.UserName;
         _email = account.Email;
+        _isGameMaster = auth.User.IsInRole("GameMaster");
+        _savedIsGameMaster = _isGameMaster;
     }
 
     private async Task UpdateUserName()
@@ -88,6 +92,24 @@ public partial class Account
 
         Snackbar.Add("Email updated", Severity.Success);
         account.Email = _email!;
+    }
+
+    private async Task UpdateGameMasterStatus()
+    {
+        var response = await Client!.PutAsJsonAsync("/users/game-master", _isGameMaster);
+
+        var result = await response.Content.ReadFromJsonAsync<Result<string>>();
+        if (!response.IsSuccessStatusCode || result is null || result.IsError || string.IsNullOrEmpty(result.Value))
+        {
+            Snackbar.Add(result?.Error ?? "Unable to update game master preference", Severity.Error);
+            _isGameMaster = _savedIsGameMaster;
+            return;
+        }
+
+        var authStateProvider = (CustomAuthenticationStateProvider)AuthenticationStateProvider;
+        await authStateProvider.SetToken(result.Value);
+        _savedIsGameMaster = _isGameMaster;
+        Snackbar.Add("Game master preference updated", Severity.Success);
     }
 
     private async Task UpdatePassword()

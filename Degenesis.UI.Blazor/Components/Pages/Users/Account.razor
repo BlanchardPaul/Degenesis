@@ -45,6 +45,18 @@ else
 
         <MudDivider Class="mb-4" />
 
+        <MudText Typo="Typo.h6" Class="mb-2">Game master</MudText>
+        <MudSwitch T="bool" @bind-Value="_isGameMaster" Color="Color.Primary" Class="mb-2">
+            I want to be a game master
+        </MudSwitch>
+        <MudButton Variant="Variant.Filled" Color="Color.Primary"
+                   Disabled="@(_isGameMaster == _savedIsGameMaster)"
+                   OnClick="UpdateGameMasterStatus" Class="mb-6">
+            Save preference
+        </MudButton>
+
+        <MudDivider Class="mb-4" />
+
         <MudText Typo="Typo.h6" Class="mb-2">Change password</MudText>
         <MudTextField @bind-Value="_currentPassword"
                       Label="Current password"

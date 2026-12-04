@@ -12,7 +12,9 @@
 <MudSnackbarProvider />
 <MudLayout>
     <MudAppBar Elevation="1">
-        <MudButton OnClick="NavigateToHome" Size="Size.Large">Degenesis</MudButton>
+        <MudButton OnClick="NavigateToHome" Size="Size.Large">
+            <img src="/imgs/DEGENESIS-LOGO.png" alt="Degenesis" style="height: 40px; width: auto; object-fit: contain; display: block;" />
+        </MudButton>
         <MudSpacer />
         @if (_isReady)
         {

@@ -2,6 +2,7 @@
 using Degenesis.Shared.DTOs.Users;
 using Domain.Users;
 using Microsoft.AspNetCore.Mvc;
+using System.Security.Claims;
 
 namespace API.Endpoints.Users;
 
@@ -32,7 +33,18 @@ public static class UserEndpoints
         })
         .RequireAuthorization(policy => policy.RequireRole(Role.Admin));
 
-        group.MapGet("/{userName}",
+        group.MapPut("/game-master", async ([FromBody] bool isGameMaster, ClaimsPrincipal user, IUserService service) =>
+        {
+            var userId = user.FindFirstValue(ClaimTypes.NameIdentifier);
+            if (!Guid.TryParse(userId, out var id))
+                return Results.Unauthorized();
+
+            var result = await service.UpdateGameMasterRoleAsync(id, isGameMaster);
+            return result.IsError ? Results.BadRequest(result) : Results.Ok(result);
+        })
+        .RequireAuthorization();
+
+        group.MapGet("/{userName}", 
             async (string userName, IUserService service) =>
             {
                 var result = await service.GetAccountAsync(userName);

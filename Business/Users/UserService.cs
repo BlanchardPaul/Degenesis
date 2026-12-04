@@ -19,6 +19,7 @@ public interface IUserService
     Task<Result<List<UserDtoForAdmin>>> GetUsersForAdminAsync();
     Task<Result<object>> UpdateRolesForAdminAsync(string userName, IReadOnlyCollection<string> roleNames);
     Task<Result<object>> DeleteUserForAdminAsync(string userName);
+    Task<Result<string>> UpdateGameMasterRoleAsync(Guid userId, bool isGameMaster);
     Task<Result<object>> UpdateUserNameAsync(UpdateUserNameDto dto);
     Task<Result<object>> UpdateEmailAsync(UpdateEmailDto dto);
     Task<Result<object>> UpdatePasswordAsync(UpdatePasswordDto dto);
@@ -72,29 +73,7 @@ public class UserService(UserManager<ApplicationUser> userManager, IMapper mappe
             if (!await _userManager.CheckPasswordAsync(user, userLoginDto.Password))
                 return new Result<string> { IsError = true, Error = "Invalid password" };
 
-            var tokenHandler = new JwtSecurityTokenHandler();
-            var keyConfig = _configuration["Jwt:Key"];
-            if (keyConfig is null)
-                return new Result<string> { IsError = true, Error = "JWT key is not configured" };
-            var key = Encoding.UTF8.GetBytes(keyConfig);
-            var userRoles = await _userManager.GetRolesAsync(user);
-            var claims = new List<Claim>
-            {
-                new(ClaimTypes.Name, user.UserName!),
-                new(ClaimTypes.NameIdentifier, user.Id.ToString())
-            };
-            claims.AddRange(userRoles.Select(role => new Claim(ClaimTypes.Role, role)));
-
-            var tokenDescriptor = new SecurityTokenDescriptor
-            {
-                Subject = new ClaimsIdentity(claims),
-                Expires = DateTime.UtcNow.AddHours(2),
-                SigningCredentials = new SigningCredentials(new SymmetricSecurityKey(key), SecurityAlgorithms.HmacSha256Signature)
-            };
-
-            var token = tokenHandler.CreateToken(tokenDescriptor);
-            var jwtToken = tokenHandler.WriteToken(token);
-            return new Result<string> { Value = jwtToken };
+            return await CreateTokenAsync(user);
         }
         catch(Exception)
         {
@@ -196,6 +175,26 @@ public class UserService(UserManager<ApplicationUser> userManager, IMapper mappe
         return new Result<object> { Value = null };
     }
 
+    public async Task<Result<string>> UpdateGameMasterRoleAsync(Guid userId, bool isGameMaster)
+    {
+        var user = await _userManager.FindByIdAsync(userId.ToString());
+        if (user is null)
+            return new Result<string> { IsError = true, Error = "User not found" };
+
+        var hasGameMasterRole = await _userManager.IsInRoleAsync(user, Role.GameMaster);
+        if (hasGameMasterRole != isGameMaster)
+        {
+            var result = isGameMaster
+                ? await _userManager.AddToRoleAsync(user, Role.GameMaster)
+                : await _userManager.RemoveFromRoleAsync(user, Role.GameMaster);
+
+            if (!result.Succeeded)
+                return new Result<string> { IsError = true, Error = string.Join("; ", result.Errors.Select(error => error.Description)) };
+        }
+
+        return await CreateTokenAsync(user);
+    }
+
     public async Task<Result<object>> UpdateUserNameAsync(UpdateUserNameDto dto)
     {
         try
@@ -263,5 +262,32 @@ public class UserService(UserManager<ApplicationUser> userManager, IMapper mappe
         {
             return new Result<object> { IsError = true, Error = "A server error occurred" };
         }
+    }
+
+    private async Task<Result<string>> CreateTokenAsync(ApplicationUser user)
+    {
+        var keyConfig = _configuration["Jwt:Key"];
+        if (keyConfig is null)
+            return new Result<string> { IsError = true, Error = "JWT key is not configured" };
+
+        var key = Encoding.UTF8.GetBytes(keyConfig);
+        var claims = new List<Claim>
+        {
+            new(ClaimTypes.Name, user.UserName!),
+            new(ClaimTypes.NameIdentifier, user.Id.ToString())
+        };
+        var userRoles = await _userManager.GetRolesAsync(user);
+        claims.AddRange(userRoles.Select(role => new Claim(ClaimTypes.Role, role)));
+
+        var tokenDescriptor = new SecurityTokenDescriptor
+        {
+            Subject = new ClaimsIdentity(claims),
+            Expires = DateTime.UtcNow.AddHours(2),
+            SigningCredentials = new SigningCredentials(new SymmetricSecurityKey(key), SecurityAlgorithms.HmacSha256Signature)
+        };
+
+        var tokenHandler = new JwtSecurityTokenHandler();
+        var token = tokenHandler.CreateToken(tokenDescriptor);
+        return new Result<string> { Value = tokenHandler.WriteToken(token) };
     }
 }
