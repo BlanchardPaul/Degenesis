@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace DataAccessLayer.Migrations;
 
 [DbContext(typeof(ApplicationDbContext))]
-[Migration("20261204130728_InitialMigration")]
-partial class _20261204130728_InitialMigration
+[Migration("20261205155142_InitialMigration")]
+partial class _20261205155142_InitialMigration
 {
     /// <inheritdoc />
     protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -764,6 +764,12 @@ partial class _20261204130728_InitialMigration
                     .HasColumnOrder(1)
                     .HasDefaultValueSql("NEWID()");
 
+                b.Property<bool>("CharacterMustBeFocus")
+                    .HasColumnType("bit");
+
+                b.Property<bool>("CharacterMustBePrimal")
+                    .HasColumnType("bit");
+
                 b.Property<Guid?>("CultId")
                     .HasColumnType("uniqueidentifier");
 
@@ -867,16 +873,11 @@ partial class _20261204130728_InitialMigration
                     .HasMaxLength(100)
                     .HasColumnType("nvarchar(100)");
 
-                b.Property<Guid?>("ParentRankId")
-                    .HasColumnType("uniqueidentifier");
-
                 b.HasKey("Id");
 
                 b.HasIndex("CultId");
 
                 b.HasIndex("IdGm");
-
-                b.HasIndex("ParentRankId");
 
                 b.ToTable("Ranks");
             });
@@ -920,6 +921,31 @@ partial class _20261204130728_InitialMigration
                 b.HasIndex("SkillRequiredId");
 
                 b.ToTable("RankPrerequisites");
+            });
+
+        modelBuilder.Entity("Domain.Characters.RankPrerequisiteGroup", b =>
+            {
+                b.Property<Guid>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("uniqueidentifier")
+                    .HasDefaultValueSql("NEWID()");
+
+                b.Property<Guid?>("IdGm")
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<int>("Order")
+                    .HasColumnType("int");
+
+                b.Property<Guid>("RankId")
+                    .HasColumnType("uniqueidentifier");
+
+                b.HasKey("Id");
+
+                b.HasIndex("IdGm");
+
+                b.HasIndex("RankId");
+
+                b.ToTable("RankPrerequisiteGroups");
             });
 
         modelBuilder.Entity("Domain.Characters.Skill", b =>
@@ -1918,19 +1944,34 @@ partial class _20261204130728_InitialMigration
                 b.ToTable("PotentialPotentialPrerequisite");
             });
 
-        modelBuilder.Entity("RankRankPrerequisite", b =>
+        modelBuilder.Entity("RankParentRanks", b =>
             {
-                b.Property<Guid>("PrerequisitesId")
+                b.Property<Guid>("ChildRankId")
                     .HasColumnType("uniqueidentifier");
 
-                b.Property<Guid>("RankId")
+                b.Property<Guid>("ParentRankId")
                     .HasColumnType("uniqueidentifier");
 
-                b.HasKey("PrerequisitesId", "RankId");
+                b.HasKey("ChildRankId", "ParentRankId");
 
-                b.HasIndex("RankId");
+                b.HasIndex("ParentRankId");
 
-                b.ToTable("RankRankPrerequisite");
+                b.ToTable("RankParentRanks");
+            });
+
+        modelBuilder.Entity("RankPrerequisiteGroupConditions", b =>
+            {
+                b.Property<Guid>("GroupId")
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<Guid>("PrerequisiteId")
+                    .HasColumnType("uniqueidentifier");
+
+                b.HasKey("GroupId", "PrerequisiteId");
+
+                b.HasIndex("PrerequisiteId");
+
+                b.ToTable("RankPrerequisiteGroupConditions");
             });
 
         modelBuilder.Entity("CAttributeCulture", b =>
@@ -2384,14 +2425,7 @@ partial class _20261204130728_InitialMigration
                     .OnDelete(DeleteBehavior.Cascade)
                     .IsRequired();
 
-                b.HasOne("Domain.Characters.Rank", "ParentRank")
-                    .WithMany()
-                    .HasForeignKey("ParentRankId")
-                    .OnDelete(DeleteBehavior.Restrict);
-
                 b.Navigation("Cult");
-
-                b.Navigation("ParentRank");
             });
 
         modelBuilder.Entity("Domain.Characters.RankPrerequisite", b =>
@@ -2416,6 +2450,17 @@ partial class _20261204130728_InitialMigration
                 b.Navigation("BackgroundRequired");
 
                 b.Navigation("SkillRequired");
+            });
+
+        modelBuilder.Entity("Domain.Characters.RankPrerequisiteGroup", b =>
+            {
+                b.HasOne("Domain.Characters.Rank", "Rank")
+                    .WithMany("PrerequisiteGroups")
+                    .HasForeignKey("RankId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+
+                b.Navigation("Rank");
             });
 
         modelBuilder.Entity("Domain.Characters.Skill", b =>
@@ -2705,17 +2750,32 @@ partial class _20261204130728_InitialMigration
                     .IsRequired();
             });
 
-        modelBuilder.Entity("RankRankPrerequisite", b =>
+        modelBuilder.Entity("RankParentRanks", b =>
             {
-                b.HasOne("Domain.Characters.RankPrerequisite", null)
+                b.HasOne("Domain.Characters.Rank", null)
                     .WithMany()
-                    .HasForeignKey("PrerequisitesId")
+                    .HasForeignKey("ChildRankId")
                     .OnDelete(DeleteBehavior.Cascade)
                     .IsRequired();
 
                 b.HasOne("Domain.Characters.Rank", null)
                     .WithMany()
-                    .HasForeignKey("RankId")
+                    .HasForeignKey("ParentRankId")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired();
+            });
+
+        modelBuilder.Entity("RankPrerequisiteGroupConditions", b =>
+            {
+                b.HasOne("Domain.Characters.RankPrerequisiteGroup", null)
+                    .WithMany()
+                    .HasForeignKey("GroupId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+
+                b.HasOne("Domain.Characters.RankPrerequisite", null)
+                    .WithMany()
+                    .HasForeignKey("PrerequisiteId")
                     .OnDelete(DeleteBehavior.Cascade)
                     .IsRequired();
             });
@@ -2748,6 +2808,11 @@ partial class _20261204130728_InitialMigration
                 b.Navigation("CharacterVehicles");
 
                 b.Navigation("CharacterWeapons");
+            });
+
+        modelBuilder.Entity("Domain.Characters.Rank", b =>
+            {
+                b.Navigation("PrerequisiteGroups");
             });
 
         modelBuilder.Entity("Domain.NPCs.BaseNPC", b =>

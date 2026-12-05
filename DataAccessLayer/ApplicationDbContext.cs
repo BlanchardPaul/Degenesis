@@ -102,6 +102,7 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
         ConfigureRuleOwnership<PotentialPrerequisite>(builder);
         ConfigureRuleOwnership<Rank>(builder);
         ConfigureRuleOwnership<RankPrerequisite>(builder);
+        ConfigureRuleOwnership<RankPrerequisiteGroup>(builder);
         ConfigureRuleOwnership<Skill>(builder);
         ConfigureRuleOwnership<Equipment>(builder);
         ConfigureRuleOwnership<EquipmentType>(builder);

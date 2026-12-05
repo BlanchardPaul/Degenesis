@@ -125,6 +125,14 @@ public partial class RankList
         StateHasChanged();
     }
 
+    private static string GetPrerequisiteSummary(RankDto rank) =>
+        string.Join(" AND ", rank.PrerequisiteGroups
+            .Where(group => group.Conditions.Count != 0)
+            .OrderBy(group => group.Order)
+            .Select(group => group.Conditions.Count == 1
+                ? GetPrerequisiteLabel(group.Conditions[0])
+                : $"({string.Join(" OR ", group.Conditions.Select(GetPrerequisiteLabel))})"));
+
     private static string GetPrerequisiteLabel(RankPrerequisiteDto prerequisite)
     {
         if (prerequisite is null)

@@ -38,7 +38,6 @@
                         </MudStack>
                         <MudIconButton Icon="@Icons.Material.Filled.Visibility"
                                        Color="Color.Primary"
-                                       Title="Open character sheet"
                                        Href="@($"/popped-out/{character.Id}/sheet")"
                                        Target="_blank"
                                        @ondragstart:stopPropagation="true" />
@@ -74,7 +73,6 @@
                         </MudStack>
                         <MudIconButton Icon="@Icons.Material.Filled.Visibility"
                                        Color="Color.Primary"
-                                       Title="Open NPC sheet"
                                        Href="@($"/gm-npc/{npc.Id}")"
                                        Target="_blank"
                                        @ondragstart:stopPropagation="true" />

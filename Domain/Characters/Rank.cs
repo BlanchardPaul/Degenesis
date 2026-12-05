@@ -9,10 +9,8 @@ public class Rank : Domain.Users.IGmOwnedRule
     public string Description { get; set; } = string.Empty;
     public string Equipment { get; set; } = string.Empty;
 
-    // List of prerequisites, only one need to be fulfilled to pass the rank.
-    public List<RankPrerequisite> Prerequisites { get; set; } = [];
+    public List<RankPrerequisiteGroup> PrerequisiteGroups { get; set; } = [];
 
-    // Optional parent rank (previous rank in progression)
-    public Guid? ParentRankId { get; set; }
-    public Rank? ParentRank { get; set; }
+    public List<Rank> ParentRanks { get; set; } = [];
+    public List<Rank> ChildRanks { get; set; } = [];
 }

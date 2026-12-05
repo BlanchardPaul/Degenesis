@@ -33,6 +33,11 @@ public partial class CharacterAddPotentialModal
 
     private bool IsPotentialDisabled(PotentialDto potential)
     {
+        if (potential.CharacterMustBePrimal && Character.IsFocusOriented
+            || potential.CharacterMustBeFocus && !Character.IsFocusOriented)
+        {
+            return true;
+        }
 
         foreach (var prereq in potential.Prerequisites ?? Enumerable.Empty<PotentialPrerequisiteDto>())
         {

@@ -4,15 +4,17 @@
 
 @if (PotentialPrerequisites is null)
 {
-    <MudProgressCircular Color="Color.Primary" Size="Size.Large" Indeterminate="true" />
+    <div><MudProgressCircular Color="Color.Primary" Size="Size.Large" Indeterminate="true" /></div>
 }
 else
 {
+    <div>
     <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="ShowCreateDialog">
         Create New Potential Prerequisite
     </MudButton>
 
-    <MudTable Bordered 
+    <MudTable Bordered
+            RowsPerPage="15"
             Items="@PotentialPrerequisites"
             Hover="true"
             Filter="FilterFunc"
@@ -33,18 +35,27 @@ else
                     Skill
                 </MudTableSortLabel>
             </MudTh>
-            <MudTh>Sum</MudTh>
+            <MudTh>
+                <MudTableSortLabel SortBy="new Func<PotentialPrerequisiteDto, object>(x => x.SumRequired ?? 0)">
+                    Sum
+                </MudTableSortLabel>
+            </MudTh>
             <MudTh>
                 <MudTableSortLabel SortBy="new Func<PotentialPrerequisiteDto, object>(x => x.BackgroundRequired?.Name ?? string.Empty)">
                     Background required
                 </MudTableSortLabel>
             </MudTh>
-            <MudTh>Background Level</MudTh>
+            <MudTh>
+                <MudTableSortLabel SortBy="new Func<PotentialPrerequisiteDto, object>(x => x.BackgroundLevelRequired ?? 0)">
+                    Background Level
+                </MudTableSortLabel>
+            </MudTh>
             <MudTh>
                 <MudTableSortLabel SortBy="new Func<PotentialPrerequisiteDto, object>(x => x.RankRequired?.Name ?? string.Empty)">
                     Rank Required
                 </MudTableSortLabel>
             </MudTh>
+
             <MudTh>Actions</MudTh>
         </HeaderContent>
         <RowTemplate>
@@ -59,5 +70,9 @@ else
                 <MudButton OnClick="() => ConfirmDeletePotentialPrerequisite(context.Id)" Color="Color.Error">Delete</MudButton>
             </MudTd>
         </RowTemplate>
+        <PagerContent>
+            <MudTablePager PageSizeOptions="@(new int[] { 15 })" />
+        </PagerContent>
     </MudTable>
+    </div>
 }

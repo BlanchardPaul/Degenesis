@@ -1,0 +1,43 @@
+@page "/character-rank-edit/{CharacterId:guid}"
+@using Degenesis.UI.Blazor.Components.Pages.Characters
+
+<MudContainer MaxWidth="MaxWidth.False" Class="rank-edit-page pa-4">
+    @if (isLoading)
+    {
+        <MudProgressCircular Color="Color.Primary" Size="Size.Large" Indeterminate="true" />
+    }
+    else if (!string.IsNullOrWhiteSpace(loadError))
+    {
+        <MudAlert Severity="Severity.Error">@loadError</MudAlert>
+    }
+    else if (Character is not null)
+    {
+        <MudPaper Class="rank-edit-content pa-4">
+            @if (saved)
+            {
+                <MudAlert Severity="Severity.Success" Class="mb-4">Rank updated successfully.</MudAlert>
+            }
+
+            @if (Ranks.Count == 0)
+            {
+                <MudText Color="Color.Warning">No ranks are available for this cult.</MudText>
+            }
+            else
+            {
+                <RankSelectionCards Ranks="Ranks"
+                                    SelectedRankId="SelectedRankId"
+                                    SelectedRankIdChanged="OnRankSelected"
+                                    IsRankDisabled="IsRankDisabled"
+                                    FullHeight="true" />
+            }
+
+            <MudStack Row Justify="Justify.FlexEnd" Spacing="2" Class="mt-4">
+                <MudButton OnClick="ClosePage" Color="Color.Secondary">Close</MudButton>
+                <MudButton OnClick="SaveRank" Color="Color.Primary" Variant="Variant.Filled"
+                           Disabled="@(Ranks.Count == 0 || isSaving || saved)">
+                    @(isSaving ? "Saving..." : "Save rank")
+                </MudButton>
+            </MudStack>
+        </MudPaper>
+    }
+</MudContainer>

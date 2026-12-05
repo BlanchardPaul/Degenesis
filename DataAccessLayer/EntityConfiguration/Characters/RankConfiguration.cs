@@ -35,12 +35,17 @@ internal sealed class RankConfiguration : IEntityTypeConfiguration<Rank>
             .HasForeignKey(r => r.CultId)
             .IsRequired();
 
-        builder.HasMany(r => r.Prerequisites)
-            .WithMany();
-
-        builder.HasOne(r => r.ParentRank)
-            .WithMany()
-            .HasForeignKey(r => r.ParentRankId)
-            .OnDelete(DeleteBehavior.Restrict);
+        builder.HasMany(r => r.ParentRanks)
+            .WithMany(r => r.ChildRanks)
+            .UsingEntity<Dictionary<string, object>>(
+                "RankParentRanks",
+                right => right.HasOne<Rank>()
+                    .WithMany()
+                    .HasForeignKey("ChildRankId")
+                    .OnDelete(DeleteBehavior.Cascade),
+                left => left.HasOne<Rank>()
+                    .WithMany()
+                    .HasForeignKey("ParentRankId")
+                    .OnDelete(DeleteBehavior.Restrict));
     }
 }

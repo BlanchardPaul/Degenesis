@@ -6,13 +6,15 @@
 
 @if (attributes is null)
 {
-    <MudProgressCircular Color="Color.Primary" Size="Size.Large" Indeterminate="true" />
+    <div><MudProgressCircular Color="Color.Primary" Size="Size.Large" Indeterminate="true" /></div>
 }
 else
 {
+    <div>
     <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="() => ShowCreateDialog()">Create New Attribute</MudButton>
 
-    <MudTable Bordered 
+    <MudTable Bordered
+        RowsPerPage="15"
         Items="@attributes"
         Hover="true"
         Filter="FilterFunc"
@@ -30,9 +32,15 @@ else
                     Name
                 </MudTableSortLabel>
             </MudTh>
-            <MudTh>Abbreviation</MudTh>
-            <MudTh>Description</MudTh>
-            <MudTh>Focus/Primal Oriented</MudTh>
+            <MudTh>
+                <MudTableSortLabel SortBy="new Func<AttributeDto, object>(x => x.Abbreviation)">Abbreviation</MudTableSortLabel>
+            </MudTh>
+            <MudTh>
+                <MudTableSortLabel SortBy="new Func<AttributeDto, object>(x => x.Description)">Description</MudTableSortLabel>
+            </MudTh>
+            <MudTh>
+                <MudTableSortLabel SortBy='@(new Func<AttributeDto, object>(x => x.IsFocusOriented ? "Focus" : "Primal"))'>Focus/Primal Oriented</MudTableSortLabel>
+            </MudTh>
             <MudTh>Actions</MudTh>
         </HeaderContent>
 
@@ -48,5 +56,9 @@ else
                 <MudButton Color="Color.Error" OnClick="() => ConfirmDeleteAttribute(context.Id)">Delete</MudButton>
             </MudTd>
         </RowTemplate>
+        <PagerContent>
+            <MudTablePager PageSizeOptions="@(new int[] { 15 })" />
+        </PagerContent>
     </MudTable>
+    </div>
 }

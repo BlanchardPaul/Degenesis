@@ -310,19 +310,25 @@ public class MappingProfile : Profile
             .ForMember(dest => dest.Cults, opt => opt.MapFrom(src => src.Cults));
 
         CreateMap<RankCreateDto, Rank>()
-            .ForMember(dest => dest.Prerequisites, opt => opt.Ignore())
+            .ForMember(dest => dest.PrerequisiteGroups, opt => opt.Ignore())
             .ForMember(dest => dest.Cult, opt => opt.Ignore())
-            .ForMember(dest => dest.ParentRank, opt => opt.Ignore());
+            .ForMember(dest => dest.ParentRanks, opt => opt.Ignore())
+            .ForMember(dest => dest.ChildRanks, opt => opt.Ignore());
 
         CreateMap<RankDto, Rank>()
             .ForMember(dest => dest.Cult, opt => opt.Ignore())
-            .ForMember(dest => dest.Prerequisites, opt => opt.Ignore())
-            .ForMember(dest => dest.ParentRank, opt => opt.Ignore());
+            .ForMember(dest => dest.PrerequisiteGroups, opt => opt.Ignore())
+            .ForMember(dest => dest.ParentRanks, opt => opt.Ignore())
+            .ForMember(dest => dest.ChildRanks, opt => opt.Ignore());
+
+        CreateMap<RankPrerequisiteGroup, RankPrerequisiteGroupDto>()
+            .ForMember(dest => dest.Conditions, opt => opt.MapFrom(src => src.Conditions));
 
         CreateMap<Rank, RankDto>()
-            .ForMember(dest => dest.Prerequisites, opt => opt.MapFrom(src => src.Prerequisites))
+            .ForMember(dest => dest.PrerequisiteGroups, opt => opt.MapFrom(src => src.PrerequisiteGroups.OrderBy(group => group.Order)))
             .ForMember(dest => dest.Cult, opt => opt.MapFrom(src => src.Cult))
-            .ForMember(dest => dest.ParentRank, opt => opt.MapFrom(src => src.ParentRank))
+            .ForMember(dest => dest.ParentRanks, opt => opt.MapFrom(src => src.ParentRanks))
+            .ForMember(dest => dest.ParentRankIds, opt => opt.MapFrom(src => src.ParentRanks.Select(parent => parent.Id).ToList()))
             .MaxDepth(2);
 
         CreateMap<RankPrerequisiteCreateDto, RankPrerequisite>()

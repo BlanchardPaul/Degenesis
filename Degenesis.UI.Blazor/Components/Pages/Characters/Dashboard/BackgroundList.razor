@@ -4,14 +4,16 @@
 
 @if (backgrounds is null)
 {
-    <MudProgressCircular Color="Color.Primary" Size="Size.Large" Indeterminate="true" />
+    <div><MudProgressCircular Color="Color.Primary" Size="Size.Large" Indeterminate="true" /></div>
 }
 else
 {
+    <div>
     <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="() => ShowCreateDialog()">Create New Background</MudButton>
 
-    <MudTable Bordered 
-        Items="@backgrounds" 
+    <MudTable Bordered
+        RowsPerPage="15"
+        Items="@backgrounds"
         Hover="true"
         Filter="FilterFunc"
         Dense="true">
@@ -28,7 +30,10 @@ else
                     Name
                 </MudTableSortLabel>
             </MudTh>
-            <MudTh>Description</MudTh>
+            <MudTh>
+                <MudTableSortLabel SortBy="new Func<BackgroundDto, object>(x => x.Description)">Description</MudTableSortLabel>
+            </MudTh>
+            <MudTh>Actions</MudTh>
         </HeaderContent>
         <RowTemplate>
             <MudTd DataLabel="Name">@context.Name</MudTd>
@@ -38,5 +43,9 @@ else
                 <MudButton Color="Color.Error" OnClick="() => ConfirmDeleteBackground(context.Id)">Delete</MudButton>
             </MudTd>
         </RowTemplate>
+        <PagerContent>
+            <MudTablePager PageSizeOptions="@(new int[] { 15 })" />
+        </PagerContent>
     </MudTable>
+    </div>
 }

@@ -4,14 +4,16 @@
 
 @if (Burns is null)
 {
-    <MudProgressCircular Color="Color.Primary" Size="Size.Large" Indeterminate="true" />
+    <div><MudProgressCircular Color="Color.Primary" Size="Size.Large" Indeterminate="true" /></div>
 }
 else
 {
+    <div>
     <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="() => ShowCreateDialog()">Create New Burn</MudButton>
 
-    <MudTable Bordered 
-        Items="@Burns" 
+    <MudTable Bordered
+        RowsPerPage="15"
+        Items="@Burns"
         Hover="true" 
         Filter="FilterFunc" 
         Dense="true">
@@ -28,12 +30,13 @@ else
                 Name
                 </MudTableSortLabel>
             </MudTh>
-            <MudTh>Description</MudTh>
-            <MudTh>Chakra</MudTh>
-            <MudTh>Earth Chakra</MudTh>
-            <MudTh>Effect</MudTh>
-            <MudTh>Weak Cost</MudTh>
-            <MudTh>Potent Cost</MudTh>
+            <MudTh><MudTableSortLabel SortBy="@((BurnDto x) => x.Description)">Description</MudTableSortLabel></MudTh>
+            <MudTh><MudTableSortLabel SortBy="@((BurnDto x) => x.Chakra)">Chakra</MudTableSortLabel></MudTh>
+            <MudTh><MudTableSortLabel SortBy="@((BurnDto x) => x.EarthChakra)">Earth Chakra</MudTableSortLabel></MudTh>
+            <MudTh><MudTableSortLabel SortBy="@((BurnDto x) => x.Effect)">Effect</MudTableSortLabel></MudTh>
+            <MudTh><MudTableSortLabel SortBy="@((BurnDto x) => x.WeakCost)">Weak Cost</MudTableSortLabel></MudTh>
+            <MudTh><MudTableSortLabel SortBy="@((BurnDto x) => x.PotentCost)">Potent Cost</MudTableSortLabel></MudTh>
+            <MudTh>Actions</MudTh>
         </HeaderContent>
         <RowTemplate>
             <MudTd DataLabel="Name">@context.Name</MudTd>
@@ -48,5 +51,9 @@ else
                 <MudButton Color="Color.Error" OnClick="() => ConfirmDeleteBurn(context.Id)">Delete</MudButton>
             </MudTd>
         </RowTemplate>
+        <PagerContent>
+            <MudTablePager PageSizeOptions="@(new int[] { 15 })" />
+        </PagerContent>
     </MudTable>
+    </div>
 }

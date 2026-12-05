@@ -123,6 +123,21 @@ public partial class PotentialList
         StateHasChanged();
     }
 
+    private static string GetPrerequisiteSummary(PotentialDto potential)
+    {
+        var requirements = potential.Prerequisites.Select(GetPrerequisiteLabel).ToList();
+        if (potential.CharacterMustBePrimal)
+        {
+            requirements.Add("Character must be Primal");
+        }
+        else if (potential.CharacterMustBeFocus)
+        {
+            requirements.Add("Character must be Focus");
+        }
+
+        return requirements.Count == 0 ? "No Prerequisites" : string.Join(" | ", requirements);
+    }
+
     private static string GetPrerequisiteLabel(PotentialPrerequisiteDto prerequisite)
     {
         if (prerequisite is null)

@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace DataAccessLayer.Migrations;
 
 /// <inheritdoc />
-public partial class _20261204130728_InitialMigration : Migration
+public partial class _20261205155142_InitialMigration : Migration
 {
     /// <inheritdoc />
     protected override void Up(MigrationBuilder migrationBuilder)
@@ -429,6 +429,8 @@ public partial class _20261204130728_InitialMigration : Migration
                 IdGm = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
                 Name = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: false),
                 Description = table.Column<string>(type: "nvarchar(1000)", maxLength: 1000, nullable: false),
+                CharacterMustBePrimal = table.Column<bool>(type: "bit", nullable: false),
+                CharacterMustBeFocus = table.Column<bool>(type: "bit", nullable: false),
                 CultId = table.Column<Guid>(type: "uniqueidentifier", nullable: true)
             },
             constraints: table =>
@@ -450,8 +452,7 @@ public partial class _20261204130728_InitialMigration : Migration
                 CultId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                 Name = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: false),
                 Description = table.Column<string>(type: "nvarchar(1000)", maxLength: 1000, nullable: false),
-                Equipment = table.Column<string>(type: "nvarchar(200)", maxLength: 200, nullable: false),
-                ParentRankId = table.Column<Guid>(type: "uniqueidentifier", nullable: true)
+                Equipment = table.Column<string>(type: "nvarchar(200)", maxLength: 200, nullable: false)
             },
             constraints: table =>
             {
@@ -462,12 +463,6 @@ public partial class _20261204130728_InitialMigration : Migration
                     principalTable: "Cults",
                     principalColumn: "Id",
                     onDelete: ReferentialAction.Cascade);
-                table.ForeignKey(
-                    name: "FK_Ranks_Ranks_ParentRankId",
-                    column: x => x.ParentRankId,
-                    principalTable: "Ranks",
-                    principalColumn: "Id",
-                    onDelete: ReferentialAction.Restrict);
             });
 
         migrationBuilder.CreateTable(
@@ -1029,6 +1024,50 @@ public partial class _20261204130728_InitialMigration : Migration
             });
 
         migrationBuilder.CreateTable(
+            name: "RankParentRanks",
+            columns: table => new
+            {
+                ChildRankId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                ParentRankId = table.Column<Guid>(type: "uniqueidentifier", nullable: false)
+            },
+            constraints: table =>
+            {
+                table.PrimaryKey("PK_RankParentRanks", x => new { x.ChildRankId, x.ParentRankId });
+                table.ForeignKey(
+                    name: "FK_RankParentRanks_Ranks_ChildRankId",
+                    column: x => x.ChildRankId,
+                    principalTable: "Ranks",
+                    principalColumn: "Id",
+                    onDelete: ReferentialAction.Cascade);
+                table.ForeignKey(
+                    name: "FK_RankParentRanks_Ranks_ParentRankId",
+                    column: x => x.ParentRankId,
+                    principalTable: "Ranks",
+                    principalColumn: "Id",
+                    onDelete: ReferentialAction.Restrict);
+            });
+
+        migrationBuilder.CreateTable(
+            name: "RankPrerequisiteGroups",
+            columns: table => new
+            {
+                Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false, defaultValueSql: "NEWID()"),
+                IdGm = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
+                RankId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                Order = table.Column<int>(type: "int", nullable: false)
+            },
+            constraints: table =>
+            {
+                table.PrimaryKey("PK_RankPrerequisiteGroups", x => x.Id);
+                table.ForeignKey(
+                    name: "FK_RankPrerequisiteGroups_Ranks_RankId",
+                    column: x => x.RankId,
+                    principalTable: "Ranks",
+                    principalColumn: "Id",
+                    onDelete: ReferentialAction.Cascade);
+            });
+
+        migrationBuilder.CreateTable(
             name: "CultEquipment",
             columns: table => new
             {
@@ -1120,30 +1159,6 @@ public partial class _20261204130728_InitialMigration : Migration
                     name: "FK_RoomMapTokens_RoomMaps_IdRoomMap",
                     column: x => x.IdRoomMap,
                     principalTable: "RoomMaps",
-                    principalColumn: "Id",
-                    onDelete: ReferentialAction.Cascade);
-            });
-
-        migrationBuilder.CreateTable(
-            name: "RankRankPrerequisite",
-            columns: table => new
-            {
-                PrerequisitesId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                RankId = table.Column<Guid>(type: "uniqueidentifier", nullable: false)
-            },
-            constraints: table =>
-            {
-                table.PrimaryKey("PK_RankRankPrerequisite", x => new { x.PrerequisitesId, x.RankId });
-                table.ForeignKey(
-                    name: "FK_RankRankPrerequisite_RankPrerequisites_PrerequisitesId",
-                    column: x => x.PrerequisitesId,
-                    principalTable: "RankPrerequisites",
-                    principalColumn: "Id",
-                    onDelete: ReferentialAction.Cascade);
-                table.ForeignKey(
-                    name: "FK_RankRankPrerequisite_Ranks_RankId",
-                    column: x => x.RankId,
-                    principalTable: "Ranks",
                     principalColumn: "Id",
                     onDelete: ReferentialAction.Cascade);
             });
@@ -1495,6 +1510,30 @@ public partial class _20261204130728_InitialMigration : Migration
                     onDelete: ReferentialAction.Cascade);
             });
 
+        migrationBuilder.CreateTable(
+            name: "RankPrerequisiteGroupConditions",
+            columns: table => new
+            {
+                GroupId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                PrerequisiteId = table.Column<Guid>(type: "uniqueidentifier", nullable: false)
+            },
+            constraints: table =>
+            {
+                table.PrimaryKey("PK_RankPrerequisiteGroupConditions", x => new { x.GroupId, x.PrerequisiteId });
+                table.ForeignKey(
+                    name: "FK_RankPrerequisiteGroupConditions_RankPrerequisiteGroups_GroupId",
+                    column: x => x.GroupId,
+                    principalTable: "RankPrerequisiteGroups",
+                    principalColumn: "Id",
+                    onDelete: ReferentialAction.Cascade);
+                table.ForeignKey(
+                    name: "FK_RankPrerequisiteGroupConditions_RankPrerequisites_PrerequisiteId",
+                    column: x => x.PrerequisiteId,
+                    principalTable: "RankPrerequisites",
+                    principalColumn: "Id",
+                    onDelete: ReferentialAction.Cascade);
+            });
+
         migrationBuilder.CreateIndex(
             name: "IX_Artifacts_IdGm",
             table: "Artifacts",
@@ -1837,6 +1876,26 @@ public partial class _20261204130728_InitialMigration : Migration
             column: "IdGm");
 
         migrationBuilder.CreateIndex(
+            name: "IX_RankParentRanks_ParentRankId",
+            table: "RankParentRanks",
+            column: "ParentRankId");
+
+        migrationBuilder.CreateIndex(
+            name: "IX_RankPrerequisiteGroupConditions_PrerequisiteId",
+            table: "RankPrerequisiteGroupConditions",
+            column: "PrerequisiteId");
+
+        migrationBuilder.CreateIndex(
+            name: "IX_RankPrerequisiteGroups_IdGm",
+            table: "RankPrerequisiteGroups",
+            column: "IdGm");
+
+        migrationBuilder.CreateIndex(
+            name: "IX_RankPrerequisiteGroups_RankId",
+            table: "RankPrerequisiteGroups",
+            column: "RankId");
+
+        migrationBuilder.CreateIndex(
             name: "IX_RankPrerequisites_AttributeRequiredId",
             table: "RankPrerequisites",
             column: "AttributeRequiredId");
@@ -1857,11 +1916,6 @@ public partial class _20261204130728_InitialMigration : Migration
             column: "SkillRequiredId");
 
         migrationBuilder.CreateIndex(
-            name: "IX_RankRankPrerequisite_RankId",
-            table: "RankRankPrerequisite",
-            column: "RankId");
-
-        migrationBuilder.CreateIndex(
             name: "IX_Ranks_CultId",
             table: "Ranks",
             column: "CultId");
@@ -1870,11 +1924,6 @@ public partial class _20261204130728_InitialMigration : Migration
             name: "IX_Ranks_IdGm",
             table: "Ranks",
             column: "IdGm");
-
-        migrationBuilder.CreateIndex(
-            name: "IX_Ranks_ParentRankId",
-            table: "Ranks",
-            column: "ParentRankId");
 
         migrationBuilder.CreateIndex(
             name: "IX_RoomChatMessages_IdRoom",
@@ -2059,7 +2108,10 @@ public partial class _20261204130728_InitialMigration : Migration
             name: "PotentialPotentialPrerequisite");
 
         migrationBuilder.DropTable(
-            name: "RankRankPrerequisite");
+            name: "RankParentRanks");
+
+        migrationBuilder.DropTable(
+            name: "RankPrerequisiteGroupConditions");
 
         migrationBuilder.DropTable(
             name: "RoomChatMessages");
@@ -2108,6 +2160,9 @@ public partial class _20261204130728_InitialMigration : Migration
 
         migrationBuilder.DropTable(
             name: "Potentials");
+
+        migrationBuilder.DropTable(
+            name: "RankPrerequisiteGroups");
 
         migrationBuilder.DropTable(
             name: "RankPrerequisites");

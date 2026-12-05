@@ -29,7 +29,9 @@ else
                     </MudStack>
                     <MudStack Row>
                         <MudText Typo="Typo.h6"><b>Rank:</b> @Character.Rank?.Name</MudText>
-                        <MudButton Variant="Variant.Outlined" Size="Size.Small" OnClick="OpenEditRankDialog">
+                        <MudButton Variant="Variant.Outlined" Size="Size.Small"
+                                   Href="@GetCharacterRankEditUrl(Character.Id)"
+                                   Target="_blank">
                             Change rank
                         </MudButton>
                     </MudStack>

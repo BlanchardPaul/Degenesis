@@ -15,11 +15,16 @@ public partial class RankModal
     [Parameter] public List<RankDto> Ranks { get; set; } = [];
     public List<RankDto> SortedRanks { get; set; } = [];
     private HashSet<Guid> SelectedPrerequisiteIds { get; set; } = [];
+    private IReadOnlyCollection<Guid> SelectedParentRankIds { get; set; } = [];
+    private int SelectedPrerequisiteGroupIndex { get; set; }
 
     protected override void OnParametersSet()
     {
-        Rank.Prerequisites ??= [];
-        SelectedPrerequisiteIds = [.. Rank.Prerequisites.Select(rp => rp.Id)];
+        Rank.PrerequisiteGroups ??= [];
+        Rank.ParentRankIds ??= [];
+        SelectedPrerequisiteIds = [.. Rank.PrerequisiteGroups.SelectMany(group => group.Conditions).Select(condition => condition.Id)];
+        SelectedParentRankIds = [.. Rank.ParentRankIds];
+        SelectedPrerequisiteGroupIndex = Math.Max(0, Rank.PrerequisiteGroups.Count - 1);
 
         if (Rank.CultId == Guid.Empty && Cults.Count != 0)
         {
@@ -30,22 +35,96 @@ public partial class RankModal
 
     }
 
-    private Task OnPrerequisitesChanged(IEnumerable<Guid> selectedValues)
+    private Task<IEnumerable<RankPrerequisiteDto>> SearchRankPrerequisites(string? searchText, CancellationToken cancellationToken)
     {
-        SelectedPrerequisiteIds = [.. selectedValues];
-        Rank.Prerequisites = [.. RankPrerequisites.Where(rp => SelectedPrerequisiteIds.Contains(rp.Id))];
-        return Task.CompletedTask;
+        IEnumerable<RankPrerequisiteDto> results = RankPrerequisites
+            .Where(prerequisite => !SelectedPrerequisiteIds.Contains(prerequisite.Id));
+
+        if (!string.IsNullOrWhiteSpace(searchText))
+        {
+            results = results.Where(prerequisite =>
+                GetPrerequisiteOptionLabel(prerequisite).Contains(searchText, StringComparison.OrdinalIgnoreCase));
+        }
+
+        return Task.FromResult(results);
+    }
+
+    private async Task OnPrerequisiteSelected(RankPrerequisiteDto? prerequisite)
+    {
+        if (prerequisite is null)
+            return;
+
+        if (Rank.PrerequisiteGroups.Count == 0)
+        {
+            AddPrerequisiteGroup();
+        }
+
+        var groupIndex = Math.Clamp(SelectedPrerequisiteGroupIndex, 0, Rank.PrerequisiteGroups.Count - 1);
+        Rank.PrerequisiteGroups[groupIndex].Conditions.Add(prerequisite);
+        SelectedPrerequisiteIds.Add(prerequisite.Id);
+        await _prerequisiteAutocomplete.ClearAsync();
+    }
+
+    private void AddPrerequisiteGroup()
+    {
+        Rank.PrerequisiteGroups.Add(new RankPrerequisiteGroupDto { Order = Rank.PrerequisiteGroups.Count });
+        SelectedPrerequisiteGroupIndex = Rank.PrerequisiteGroups.Count - 1;
+    }
+
+    private void RemovePrerequisiteGroup(int groupIndex)
+    {
+        var removedGroup = Rank.PrerequisiteGroups[groupIndex];
+        foreach (var condition in removedGroup.Conditions)
+        {
+            SelectedPrerequisiteIds.Remove(condition.Id);
+        }
+
+        Rank.PrerequisiteGroups.RemoveAt(groupIndex);
+        for (var index = 0; index < Rank.PrerequisiteGroups.Count; index++)
+        {
+            Rank.PrerequisiteGroups[index].Order = index;
+        }
+
+        SelectedPrerequisiteGroupIndex = Rank.PrerequisiteGroups.Count == 0
+            ? 0
+            : Math.Min(groupIndex, Rank.PrerequisiteGroups.Count - 1);
+    }
+
+    private void RemovePrerequisite(int groupIndex, Guid prerequisiteId)
+    {
+        Rank.PrerequisiteGroups[groupIndex].Conditions.RemoveAll(condition => condition.Id == prerequisiteId);
+        SelectedPrerequisiteIds.Remove(prerequisiteId);
     }
 
     private void HandleCultChange(Guid selectedCultureId)
     {
         Rank.CultId = selectedCultureId;
         SortedRanks = [.. Ranks.Where(r => r.CultId == selectedCultureId)];
-        Rank.ParentRankId = null;
+        SelectedParentRankIds = [];
+        Rank.ParentRankIds = [];
+        Rank.ParentRanks = [];
     }
+
+    private Task OnParentRanksChanged(IEnumerable<Guid> selectedIds)
+    {
+        var selectedParentIds = (selectedIds ?? []).ToHashSet();
+        SelectedParentRankIds = selectedParentIds;
+        Rank.ParentRankIds = [.. selectedParentIds];
+        Rank.ParentRanks = [.. Ranks.Where(rank => Rank.ParentRankIds.Contains(rank.Id))];
+        return Task.CompletedTask;
+    }
+
+    private string GetParentRankName(Guid rankId) =>
+        SortedRanks.FirstOrDefault(rank => rank.Id == rankId)?.Name ?? string.Empty;
 
     private async Task SaveRank()
     {
+        Rank.PrerequisiteGroups = [.. Rank.PrerequisiteGroups.Where(group => group.Conditions.Count != 0)];
+        for (var index = 0; index < Rank.PrerequisiteGroups.Count; index++)
+        {
+            Rank.PrerequisiteGroups[index].Order = index;
+        }
+
         HttpResponseMessage response;
         if (Rank.Id == Guid.Empty)
             response = await Client!.PostAsJsonAsync("/ranks", Rank);
@@ -66,11 +145,12 @@ public partial class RankModal
 
     private void Cancel() => MudDialog.Cancel();
 
-    private string GetPrerequisiteLabel(Guid id)
+    private MudAutocomplete<RankPrerequisiteDto> _prerequisiteAutocomplete = default!;
+
+    private string GetPrerequisiteOptionLabel(RankPrerequisiteDto? prerequisite)
     {
-        var prerequisite = RankPrerequisites.FirstOrDefault(rp => rp.Id == id);
         if (prerequisite is null)
-            return "Unknown Prerequisite";
+            return string.Empty;
 
         if (prerequisite.IsBackgroundPrerequisite && prerequisite.BackgroundRequired != null)
         {

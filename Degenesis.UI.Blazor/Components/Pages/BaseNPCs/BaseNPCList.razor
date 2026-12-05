@@ -5,16 +5,18 @@
 
 @if (npcs is null)
 {
-    <MudProgressCircular Color="Color.Primary" Size="Size.Large" Indeterminate="true" />
+    <div><MudProgressCircular Color="Color.Primary" Size="Size.Large" Indeterminate="true" /></div>
 }
 else
 {
+    <div>
     <MudButton Variant="Variant.Filled" Color="Color.Primary" Class="mb-4" OnClick="OpenCreateDialog">Create NPC</MudButton>
-        <MudTable Bordered
-                  Items="@npcs"
-                  Hover="true"
-                  Dense="true"
-                  Filter="FilterFunc">
+    <MudTable Bordered
+              RowsPerPage="15"
+              Items="@npcs"
+              Hover="true"
+              Dense="true"
+              Filter="FilterFunc">
         <ToolBarContent>
             <MudText Typo="Typo.h6">NPCs</MudText>
             <MudSpacer />
@@ -27,14 +29,14 @@ else
                     Name
                 </MudTableSortLabel>
             </MudTh>
-            <MudTh>Initiative</MudTh>
-            <MudTh>Specialty</MudTh>
-            <MudTh>Attack</MudTh>
-            <MudTh>Defense</MudTh>
-            <MudTh>Movement</MudTh>
-            <MudTh>Armor</MudTh>
-            <MudTh>Equipment</MudTh>
-            <MudTh>Condition</MudTh>
+            <MudTh><MudTableSortLabel SortBy="@((BaseNPCDto x) => x.Initiative)">Initiative</MudTableSortLabel></MudTh>
+            <MudTh><MudTableSortLabel SortBy="@((BaseNPCDto x) => x.Specialty)">Specialty</MudTableSortLabel></MudTh>
+            <MudTh><MudTableSortLabel SortBy="@((BaseNPCDto x) => x.Attack)">Attack</MudTableSortLabel></MudTh>
+            <MudTh><MudTableSortLabel SortBy="@((BaseNPCDto x) => x.Defense)">Defense</MudTableSortLabel></MudTh>
+            <MudTh><MudTableSortLabel SortBy="@((BaseNPCDto x) => x.Movement)">Movement</MudTableSortLabel></MudTh>
+            <MudTh><MudTableSortLabel SortBy="@((BaseNPCDto x) => x.Armor)">Armor</MudTableSortLabel></MudTh>
+            <MudTh><MudTableSortLabel SortBy="@((BaseNPCDto x) => x.Equipment)">Equipment</MudTableSortLabel></MudTh>
+            <MudTh><MudTableSortLabel SortBy="@((BaseNPCDto x) => x.Condition)">Condition</MudTableSortLabel></MudTh>
             <MudTh>Actions</MudTh>
         </HeaderContent>
         <RowTemplate>
@@ -43,15 +45,19 @@ else
             <MudTd DataLabel="Specialty">@context.Specialty</MudTd>
             <MudTd DataLabel="Attack">@context.Attack</MudTd>
             <MudTd DataLabel="Defense">@context.Defense</MudTd>
-            <MudTd DataLabel="Defense">@context.Movement</MudTd>
-            <MudTd DataLabel="Defense">@context.Armor</MudTd>
-            <MudTd DataLabel="Defense">@context.Equipment</MudTd>
-            <MudTd DataLabel="Defense">@context.Condition</MudTd>
+            <MudTd DataLabel="Movement">@context.Movement</MudTd>
+            <MudTd DataLabel="Armor">@context.Armor</MudTd>
+            <MudTd DataLabel="Equipment">@context.Equipment</MudTd>
+            <MudTd DataLabel="Condition">@context.Condition</MudTd>
             <MudTd>
                 <MudButton Color="Color.Primary" OnClick="() => ShowBasicEditDialog(context.Id)">Edit Basic</MudButton>
                 <MudButton Color="Color.Primary" OnClick="() => ShowStatsEditDialog(context.Id)">Edit Stats</MudButton>
                 <MudButton Color="Color.Error" OnClick="() => ConfirmDeleteNPC(context.Id)">Delete</MudButton>
             </MudTd>
         </RowTemplate>
+        <PagerContent>
+            <MudTablePager PageSizeOptions="@(new int[] { 15 })" />
+        </PagerContent>
     </MudTable>
+    </div>
 }

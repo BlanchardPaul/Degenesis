@@ -16,31 +16,44 @@
         {
             <MudItem xs="12" sm="4">
                 <MudPaper Class="pa-2 mb-4" Elevation="2">
-                    <MudText Typo="Typo.subtitle1" Class="mb-2">@attr.Name</MudText>
-                    <MudNumericField T="int"
-                                     Label="@($"{attr.Name} (max {GetAttributeMax(attr.Id)})")"
-                                     Min="1"
-                                     Max="@GetAttributeMax(attr.Id)"
-                                     Value="BindAttributeValue(attr.Id)"
-                                     ValueChanged="@(v => BindAttributeValueChanged(attr.Id, v))"
-                                     Immediate="true"
-                                     Disabled="@IsAttributeDisabled(attr.Id)"
-                                     Required="true" />
+                    <MudTooltip Inline="false">
+                        <ChildContent>
+                            <MudText Typo="Typo.subtitle1" Class="mb-2">@($"{attr.Name} (max {GetAttributeMax(attr.Id)})")</MudText>
+                            <MudNumericField T="int"
+                                             Min="1"
+                                             Max="@GetAttributeMax(attr.Id)"
+                                             Value="BindAttributeValue(attr.Id)"
+                                             ValueChanged="@(v => BindAttributeValueChanged(attr.Id, v))"
+                                             Immediate="true"
+                                             Disabled="@IsAttributeDisabled(attr.Id)"
+                                             Required="true" />
+                        </ChildContent>
+                        <TooltipContent>
+                            <MudText Class="character-description-tooltip">@attr.Description</MudText>
+                        </TooltipContent>
+                    </MudTooltip>
 
                     <MudDivider Class="my-2" />
 
                     @foreach (var skill in Skills.Where(s => s.CAttributeId == attr.Id))
                     {
-                        <MudNumericField T="int"
-                                         Label="@($"{skill.Name} (max {GetSkillMax(skill.Id)})")"
-                                         Min="0"
-                                         Max="@GetSkillMax(skill.Id)"
-                                         Value="BindSkillValue(skill.Id)"
-                                         ValueChanged="@(v => BindSkillValueChanged(skill.Id, v))"
-                                         Immediate="true"
-                                         Disabled="@IsSkillDisabled(skill.Id)"
-                                         Required="true"
-                                         Class="mb-2" />
+                        <MudTooltip Inline="false">
+                            <ChildContent>
+                                <MudNumericField T="int"
+                                                 Label="@($"{skill.Name} (max {GetSkillMax(skill.Id)})")"
+                                                 Min="0"
+                                                 Max="@GetSkillMax(skill.Id)"
+                                                 Value="BindSkillValue(skill.Id)"
+                                                 ValueChanged="@(v => BindSkillValueChanged(skill.Id, v))"
+                                                 Immediate="true"
+                                                 Disabled="@IsSkillDisabled(skill.Id)"
+                                                 Required="true"
+                                                 Class="mb-2" />
+                            </ChildContent>
+                            <TooltipContent>
+                                <MudText Class="character-description-tooltip">@skill.Description</MudText>
+                            </TooltipContent>
+                        </MudTooltip>
                     }
                 </MudPaper>
             </MudItem>

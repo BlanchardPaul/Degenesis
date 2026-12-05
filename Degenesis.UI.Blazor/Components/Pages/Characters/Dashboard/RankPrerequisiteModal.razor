@@ -19,7 +19,9 @@
         else
         {
             <MudSelect T="Guid?" Label="Attribute Required"
-                       @bind-Value="RankPrerequisite.AttributeRequiredId" Required="true">
+                       Value="RankPrerequisite.AttributeRequiredId"
+                       ValueChanged="OnAttributeChanged"
+                       Required="true">
                 @foreach (var attr in Attributes)
                 {
                     <MudSelectItem T="Guid?" Value="@attr.Id">@attr.Name</MudSelectItem>
@@ -29,7 +31,7 @@
             <MudSelect T="Guid?" Label="Skill Required (Optional)"
                        @bind-Value="RankPrerequisite.SkillRequiredId">
                 <MudSelectItem T="Guid?" Value="null">(None)</MudSelectItem>
-                @foreach (var skill in Skills)
+                @foreach (var skill in AvailableSkills)
                 {
                     <MudSelectItem T="Guid?" Value="@skill.Id">@skill.Name</MudSelectItem>
                 }

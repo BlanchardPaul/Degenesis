@@ -1,0 +1,77 @@
+.rank-selection-tree-scroll {
+    width: 100%;
+    max-height: 70vh;
+    overflow: auto;
+}
+
+.rank-selection-tree-scroll.rank-selection-tree-fill {
+    flex: 1 1 auto;
+    min-height: 0;
+    max-height: none;
+}
+
+.rank-edit-page {
+    box-sizing: border-box;
+    height: calc(100dvh - 10rem);
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.rank-edit-content {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.rank-selection-tree {
+    position: relative;
+    width: max-content;
+    min-width: 100%;
+}
+
+.rank-selection-tree-fill .rank-selection-tree {
+    min-height: 100%;
+}
+
+.rank-selection-tree-edges {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: visible;
+    pointer-events: none;
+}
+
+.rank-selection-tree-edge {
+    fill: none;
+    stroke: var(--mud-palette-text-secondary);
+    stroke-width: 4;
+    opacity: 0.7;
+}
+
+.rank-selection-tree-level {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    gap: 24px;
+    width: max-content;
+    min-width: 100%;
+    min-height: 76px;
+    padding: 24px 0;
+}
+
+.rank-selection-tree-node {
+    display: flex;
+    flex: 0 0 min(420px, calc(100vw - 48px));
+    justify-content: center;
+    width: min(420px, calc(100vw - 48px));
+    max-width: 420px;
+}
+
+.rank-selection-tree-node .mud-toggle-item {
+    width: 100%;
+    height: 100%;
+}

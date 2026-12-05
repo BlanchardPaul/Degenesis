@@ -3,44 +3,57 @@
 </MudStack>
 
 <MudForm @ref="_formStepPotentials">
-    <MudRadioGroup T="Guid" @bind-Value="SelectedPotentialId">
+    <MudToggleGroup T="Guid"
+                    SelectionMode="SelectionMode.SingleSelection"
+                    @bind-Value="SelectedPotentialId"
+                    CheckMark
+                    Outlined="false"
+                    Class="d-flex flex-wrap gap-4 pb-4">
         @foreach (var potential in Potentials)
         {
-            <MudTooltip Placement="Placement.Right">
-                <ChildContent>
-                    <MudRadio T="Guid"
-                              Value="@potential.Id"
-                              Disabled="@IsPotentialDisabled(potential)">
-                        <div>
-                            <MudText Typo="Typo.subtitle2">@potential.Name</MudText>
-                        </div>
-                    </MudRadio>
-                </ChildContent>
-                <TooltipContent>
-                    <MudText Align="Align.Left" Typo="Typo.h6">
-                        Description: <MudText Inline>@potential.Description</MudText>
+            <MudToggleItem Value="@potential.Id"
+                           Disabled="@IsPotentialDisabled(potential)"
+                           Class="potential-card p-4 rounded-lg"
+                           Style="width: min(100%, 420px); border: 1px solid var(--mud-palette-error); outline: 1px solid var(--mud-palette-error); outline-offset: -1px; display: flex; align-items: flex-start; justify-content: flex-start;">
+                <MudStack Spacing="2" AlignItems="AlignItems.Stretch" Style="width: 100%; min-height: 220px; text-align: left;">
+                    <MudText Typo="Typo.h6">Name</MudText>
+                    <MudText Typo="Typo.subtitle1">@potential.Name</MudText>
+
+                    <MudDivider Style="border-color: var(--mud-palette-error);" />
+                    <MudText Typo="Typo.h6">Description</MudText>
+                    <MudText Typo="Typo.body2" Style="white-space: normal; overflow-wrap: anywhere;">
+                        @potential.Description
                     </MudText>
 
-                    @if (potential.Prerequisites.Any())
+                    <MudDivider Style="border-color: var(--mud-palette-error);" />
+                    <MudText Typo="Typo.h6">Prerequisites</MudText>
+                    @if (potential.Prerequisites.Any() || potential.CharacterMustBePrimal || potential.CharacterMustBeFocus)
                     {
-                        <MudDivider />
-                        <MudText Align="Align.Left" Typo="Typo.h6">
-                            Prerequisites:
-                            <MudText Inline>
-                                @string.Join(" | ", potential.Prerequisites.Select(GetPotentialPrerequisiteLabel))
-                            </MudText>
+                        <MudText Typo="Typo.body2" Style="white-space: normal; overflow-wrap: anywhere;">
+                            @string.Join(" | ", potential.Prerequisites.Select(GetPotentialPrerequisiteLabel))
+                            @if (potential.CharacterMustBePrimal)
+                            {
+                                <text>Character must be Primal</text>
+                            }
+                            else if (potential.CharacterMustBeFocus)
+                            {
+                                <text>Character must be Focus</text>
+                            }
                         </MudText>
+                    }
+                    else
+                    {
+                        <MudText Typo="Typo.body2">No prerequisites</MudText>
                     }
 
-                    @if (potential.Cult != null)
+                    @if (potential.Cult is not null)
                     {
-                        <MudDivider />
-                        <MudText Align="Align.Left" Typo="Typo.h6">
-                            Cult: <MudText Inline>@potential.Cult.Name</MudText>
-                        </MudText>
+                        <MudDivider Style="border-color: var(--mud-palette-error);" />
+                        <MudText Typo="Typo.h6">Cult</MudText>
+                        <MudText Typo="Typo.body2">@potential.Cult.Name</MudText>
                     }
-                </TooltipContent>
-            </MudTooltip>
+                </MudStack>
+            </MudToggleItem>
         }
-    </MudRadioGroup>
+    </MudToggleGroup>
 </MudForm>

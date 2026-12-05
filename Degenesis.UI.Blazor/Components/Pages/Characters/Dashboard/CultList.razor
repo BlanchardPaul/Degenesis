@@ -4,12 +4,14 @@
 
 @if (cults is null)
 {
-    <MudProgressCircular Color="Color.Primary" Size="Size.Large" Indeterminate="true" />
+    <div><MudProgressCircular Color="Color.Primary" Size="Size.Large" Indeterminate="true" /></div>
 }
 else
 {
+    <div>
     <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="() => ShowCreateDialog()">Create New Cult</MudButton>
-    <MudTable Bordered 
+    <MudTable Bordered
+        RowsPerPage="15"
         Items="@cults"
         Hover="true"
         Dense="true"
@@ -27,8 +29,8 @@ else
                     Name
                 </MudTableSortLabel>
             </MudTh>
-            <MudTh>Description</MudTh>
-            <MudTh>Bonus Skills</MudTh>
+            <MudTh><MudTableSortLabel SortBy="new Func<CultDto, object>(x => x.Description)">Description</MudTableSortLabel></MudTh>
+            <MudTh><MudTableSortLabel SortBy='@(new Func<CultDto, object>(x => string.Join(", ", x.BonusSkills.Select(skill => skill.Name))))'>Bonus Skills</MudTableSortLabel></MudTh>
             <MudTh>Actions</MudTh>
         </HeaderContent>
         <RowTemplate>
@@ -57,5 +59,9 @@ else
                 <MudButton Color="Color.Error" OnClick="() => ConfirmDeleteCult(context.Id)">Delete</MudButton>
             </MudTd>
         </RowTemplate>
+        <PagerContent>
+            <MudTablePager PageSizeOptions="@(new int[] { 15 })" />
+        </PagerContent>
     </MudTable>
+    </div>
 }

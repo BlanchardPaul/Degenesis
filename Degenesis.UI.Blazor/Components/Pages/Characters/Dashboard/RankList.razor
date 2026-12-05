@@ -4,12 +4,14 @@
 
 @if (Ranks is null)
 {
-    <MudProgressCircular Color="Color.Primary" Size="Size.Large" Indeterminate="true" />
+    <div><MudProgressCircular Color="Color.Primary" Size="Size.Large" Indeterminate="true" /></div>
 }
 else
 {
+    <div>
     <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="ShowCreateDialog">Create New Rank</MudButton>
-    <MudTable Bordered 
+    <MudTable Bordered
+            RowsPerPage="15"
             Items="@Ranks"
             Hover="true"
             Filter="FilterFunc"
@@ -27,11 +29,11 @@ else
                     Name
                 </MudTableSortLabel>
             </MudTh>
-            <MudTh>Description</MudTh>
-            <MudTh>Equipment</MudTh>
-            <MudTh>Cult</MudTh>
-            <MudTh>Prerequisites</MudTh>
-            <MudTh>Parent Rank</MudTh>
+            <MudTh><MudTableSortLabel SortBy="new Func<RankDto, object>(x => x.Description)">Description</MudTableSortLabel></MudTh>
+            <MudTh><MudTableSortLabel SortBy="new Func<RankDto, object>(x => x.Equipment)">Equipment</MudTableSortLabel></MudTh>
+            <MudTh><MudTableSortLabel SortBy="new Func<RankDto, object>(x => x.Cult.Name)">Cult</MudTableSortLabel></MudTh>
+            <MudTh><MudTableSortLabel SortBy="new Func<RankDto, object>(GetPrerequisiteSummary)">Prerequisites</MudTableSortLabel></MudTh>
+            <MudTh><MudTableSortLabel SortBy='@(new Func<RankDto, object>(x => string.Join(" | ", x.ParentRanks.Select(parent => parent.Name))))'>Parent Ranks</MudTableSortLabel></MudTh>
             <MudTh>Actions</MudTh>
         </HeaderContent>
         <RowTemplate>
@@ -40,20 +42,24 @@ else
             <MudTd>@context.Equipment</MudTd>
             <MudTd>@context.Cult.Name</MudTd>
             <MudTd>
-                @if (context.Prerequisites.Any())
+                @if (context.PrerequisiteGroups.Any(group => group.Conditions.Count != 0))
                 {
-                    @string.Join(" | ", context.Prerequisites.Select(GetPrerequisiteLabel))
+                    @GetPrerequisiteSummary(context)
                 }
                 else
                 {
                     <span>No Prerequisites</span>
                 }
             </MudTd>
-            <MudTd>@(context.ParentRank != null ? context.ParentRank.Name : "-")</MudTd>
+            <MudTd>@(context.ParentRanks.Count != 0 ? string.Join(" | ", context.ParentRanks.Select(parent => parent.Name)) : "-")</MudTd>
             <MudTd>
                 <MudButton OnClick="() => ShowEditDialog(context.Id)" Color="Color.Primary">Edit</MudButton>
                 <MudButton OnClick="() => ConfirmDeleteRank(context.Id)" Color="Color.Error">Delete</MudButton>
             </MudTd>
         </RowTemplate>
+        <PagerContent>
+            <MudTablePager PageSizeOptions="@(new int[] { 15 })" />
+        </PagerContent>
     </MudTable>
+    </div>
 }

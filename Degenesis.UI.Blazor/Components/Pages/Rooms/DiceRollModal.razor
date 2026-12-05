@@ -30,7 +30,7 @@
 
         @if (_rollType == RollType.Free)
         {
-            <MudNumericField @bind-Value="_diceCount" Label="# Dice" Min="1" Dense Class="mb-2" />
+            <MudNumericField @bind-Value="_diceCount" Label="# Dice" Min="1" Class="mb-2" />
             <MudSelect T="int" Label="Type" @bind-Value="_diceType" Dense Class="mb-2">
                 <MudSelectItem T="int" Value="4">d4</MudSelectItem>
                 <MudSelectItem T="int" Value="6">d6</MudSelectItem>
@@ -40,7 +40,7 @@
                 <MudSelectItem T="int" Value="20">d20</MudSelectItem>
                 <MudSelectItem T="int" Value="100">d100</MudSelectItem>
             </MudSelect>
-            <MudNumericField @bind-Value="_modifier" Label="Modifier" Dense Class="mb-2" />
+            <MudNumericField @bind-Value="_modifier" Label="Modifier" Class="mb-2" />
         }
         else
         {
@@ -66,8 +66,8 @@
                 </MudSelect>
 
                 <MudStack Row Spacing="1" Class="mb-2">
-                    <MudNumericField @bind-Value="_bonus" Label="Bonus" Min="0" Dense Class="flex-grow-1" />
-                    <MudNumericField @bind-Value="_malus" Label="Malus" Min="0" Dense Class="flex-grow-1" />
+                    <MudNumericField @bind-Value="_bonus" Label="Bonus" Min="0" Class="flex-grow-1" />
+                    <MudNumericField @bind-Value="_malus" Label="Malus" Min="0" Class="flex-grow-1" />
                 </MudStack>
 
                 @if (!IsGM && _selectedAttributeId.HasValue && _selectedSkillId.HasValue)

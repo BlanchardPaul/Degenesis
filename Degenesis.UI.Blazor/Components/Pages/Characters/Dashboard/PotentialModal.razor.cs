@@ -26,6 +26,24 @@ public partial class PotentialModal
         }
     }
 
+    private void OnCharacterMustBePrimalChanged(bool value)
+    {
+        Potential.CharacterMustBePrimal = value;
+        if (value)
+        {
+            Potential.CharacterMustBeFocus = false;
+        }
+    }
+
+    private void OnCharacterMustBeFocusChanged(bool value)
+    {
+        Potential.CharacterMustBeFocus = value;
+        if (value)
+        {
+            Potential.CharacterMustBePrimal = false;
+        }
+    }
+
     private Task OnPrerequisitesChanged(IEnumerable<Guid> selectedValues)
     {
         SelectedPrerequisiteIds = [.. selectedValues];

@@ -4,12 +4,14 @@
 
 @if (Vehicles is null)
 {
-    <MudProgressCircular Color="Color.Primary" Size="Size.Large" Indeterminate="true" />
+    <div><MudProgressCircular Color="Color.Primary" Size="Size.Large" Indeterminate="true" /></div>
 }
 else
 {
+    <div>
     <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="ShowCreateDialog">Create New Vehicle</MudButton>
     <MudTable Bordered Items="@Vehicles"
+              RowsPerPage="15"
               Hover="true"
               Filter="FilterFunc"
               Dense="true">
@@ -25,19 +27,19 @@ else
                     Name
                 </MudTableSortLabel>
             </MudTh>
-            <MudTh>Type</MudTh>
-            <MudTh>Description</MudTh>
-            <MudTh>Max Speed</MudTh>
-            <MudTh>Acc.</MudTh>
-            <MudTh>Brake (in rounds for boats)</MudTh>
-            <MudTh>Armor</MudTh>
-            <MudTh>Body/Flesh</MudTh>
-            <MudTh>Structure/Trauma</MudTh>
-            <MudTh>TechLevel</MudTh>
-            <MudTh>Slots</MudTh>
-            <MudTh>Value</MudTh>
-            <MudTh>Resources</MudTh>
-            <MudTh>Cult</MudTh>
+            <MudTh><MudTableSortLabel SortBy="@((VehicleDto x) => x.VehicleType.Name)">Type</MudTableSortLabel></MudTh>
+            <MudTh><MudTableSortLabel SortBy="@((VehicleDto x) => x.Description)">Description</MudTableSortLabel></MudTh>
+            <MudTh><MudTableSortLabel SortBy="@((VehicleDto x) => x.MaxSpeed)">Max Speed</MudTableSortLabel></MudTh>
+            <MudTh><MudTableSortLabel SortBy="@((VehicleDto x) => x.Acceleration)">Acc.</MudTableSortLabel></MudTh>
+            <MudTh><MudTableSortLabel SortBy="@((VehicleDto x) => x.Brake)">Brake (in rounds for boats)</MudTableSortLabel></MudTh>
+            <MudTh><MudTableSortLabel SortBy="@((VehicleDto x) => x.Armor)">Armor</MudTableSortLabel></MudTh>
+            <MudTh><MudTableSortLabel SortBy="@((VehicleDto x) => x.BodyFlesh)">Body/Flesh</MudTableSortLabel></MudTh>
+            <MudTh><MudTableSortLabel SortBy="@((VehicleDto x) => x.StructureTrauma)">Structure/Trauma</MudTableSortLabel></MudTh>
+            <MudTh><MudTableSortLabel SortBy="@((VehicleDto x) => x.TechLevel)">TechLevel</MudTableSortLabel></MudTh>
+            <MudTh><MudTableSortLabel SortBy="@((VehicleDto x) => x.Slots)">Slots</MudTableSortLabel></MudTh>
+            <MudTh><MudTableSortLabel SortBy="@((VehicleDto x) => x.Value)">Value</MudTableSortLabel></MudTh>
+            <MudTh><MudTableSortLabel SortBy="@((VehicleDto x) => x.Resources)">Resources</MudTableSortLabel></MudTh>
+            <MudTh><MudTableSortLabel SortBy="@((VehicleDto x) => x.Cult?.Name ?? string.Empty)">Cult</MudTableSortLabel></MudTh>
             <MudTh>Actions</MudTh>
         </HeaderContent>
         <RowTemplate>
@@ -60,5 +62,9 @@ else
                 <MudButton OnClick="() => ConfirmDeleteVehicle(context.Id)" Color="Color.Error">Delete</MudButton>
             </MudTd>
         </RowTemplate>
+        <PagerContent>
+            <MudTablePager PageSizeOptions="@(new int[] { 15 })" />
+        </PagerContent>
     </MudTable>
+    </div>
 }

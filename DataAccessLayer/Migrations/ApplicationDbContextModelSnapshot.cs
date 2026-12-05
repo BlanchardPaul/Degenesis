@@ -16,7 +16,7 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261204130728_InitialMigration";
+    public override string LastMigrationId => "20261205155142_InitialMigration";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -766,6 +766,12 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                     .HasColumnOrder(1)
                     .HasDefaultValueSql("NEWID()");
 
+                b.Property<bool>("CharacterMustBeFocus")
+                    .HasColumnType("bit");
+
+                b.Property<bool>("CharacterMustBePrimal")
+                    .HasColumnType("bit");
+
                 b.Property<Guid?>("CultId")
                     .HasColumnType("uniqueidentifier");
 
@@ -869,16 +875,11 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                     .HasMaxLength(100)
                     .HasColumnType("nvarchar(100)");
 
-                b.Property<Guid?>("ParentRankId")
-                    .HasColumnType("uniqueidentifier");
-
                 b.HasKey("Id");
 
                 b.HasIndex("CultId");
 
                 b.HasIndex("IdGm");
-
-                b.HasIndex("ParentRankId");
 
                 b.ToTable("Ranks");
             });
@@ -922,6 +923,31 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                 b.HasIndex("SkillRequiredId");
 
                 b.ToTable("RankPrerequisites");
+            });
+
+        modelBuilder.Entity("Domain.Characters.RankPrerequisiteGroup", b =>
+            {
+                b.Property<Guid>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("uniqueidentifier")
+                    .HasDefaultValueSql("NEWID()");
+
+                b.Property<Guid?>("IdGm")
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<int>("Order")
+                    .HasColumnType("int");
+
+                b.Property<Guid>("RankId")
+                    .HasColumnType("uniqueidentifier");
+
+                b.HasKey("Id");
+
+                b.HasIndex("IdGm");
+
+                b.HasIndex("RankId");
+
+                b.ToTable("RankPrerequisiteGroups");
             });
 
         modelBuilder.Entity("Domain.Characters.Skill", b =>
@@ -1920,19 +1946,34 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                 b.ToTable("PotentialPotentialPrerequisite");
             });
 
-        modelBuilder.Entity("RankRankPrerequisite", b =>
+        modelBuilder.Entity("RankParentRanks", b =>
             {
-                b.Property<Guid>("PrerequisitesId")
+                b.Property<Guid>("ChildRankId")
                     .HasColumnType("uniqueidentifier");
 
-                b.Property<Guid>("RankId")
+                b.Property<Guid>("ParentRankId")
                     .HasColumnType("uniqueidentifier");
 
-                b.HasKey("PrerequisitesId", "RankId");
+                b.HasKey("ChildRankId", "ParentRankId");
 
-                b.HasIndex("RankId");
+                b.HasIndex("ParentRankId");
 
-                b.ToTable("RankRankPrerequisite");
+                b.ToTable("RankParentRanks");
+            });
+
+        modelBuilder.Entity("RankPrerequisiteGroupConditions", b =>
+            {
+                b.Property<Guid>("GroupId")
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<Guid>("PrerequisiteId")
+                    .HasColumnType("uniqueidentifier");
+
+                b.HasKey("GroupId", "PrerequisiteId");
+
+                b.HasIndex("PrerequisiteId");
+
+                b.ToTable("RankPrerequisiteGroupConditions");
             });
 
         modelBuilder.Entity("CAttributeCulture", b =>
@@ -2386,14 +2427,7 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                     .OnDelete(DeleteBehavior.Cascade)
                     .IsRequired();
 
-                b.HasOne("Domain.Characters.Rank", "ParentRank")
-                    .WithMany()
-                    .HasForeignKey("ParentRankId")
-                    .OnDelete(DeleteBehavior.Restrict);
-
                 b.Navigation("Cult");
-
-                b.Navigation("ParentRank");
             });
 
         modelBuilder.Entity("Domain.Characters.RankPrerequisite", b =>
@@ -2418,6 +2452,17 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                 b.Navigation("BackgroundRequired");
 
                 b.Navigation("SkillRequired");
+            });
+
+        modelBuilder.Entity("Domain.Characters.RankPrerequisiteGroup", b =>
+            {
+                b.HasOne("Domain.Characters.Rank", "Rank")
+                    .WithMany("PrerequisiteGroups")
+                    .HasForeignKey("RankId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+
+                b.Navigation("Rank");
             });
 
         modelBuilder.Entity("Domain.Characters.Skill", b =>
@@ -2707,17 +2752,32 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                     .IsRequired();
             });
 
-        modelBuilder.Entity("RankRankPrerequisite", b =>
+        modelBuilder.Entity("RankParentRanks", b =>
             {
-                b.HasOne("Domain.Characters.RankPrerequisite", null)
+                b.HasOne("Domain.Characters.Rank", null)
                     .WithMany()
-                    .HasForeignKey("PrerequisitesId")
+                    .HasForeignKey("ChildRankId")
                     .OnDelete(DeleteBehavior.Cascade)
                     .IsRequired();
 
                 b.HasOne("Domain.Characters.Rank", null)
                     .WithMany()
-                    .HasForeignKey("RankId")
+                    .HasForeignKey("ParentRankId")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired();
+            });
+
+        modelBuilder.Entity("RankPrerequisiteGroupConditions", b =>
+            {
+                b.HasOne("Domain.Characters.RankPrerequisiteGroup", null)
+                    .WithMany()
+                    .HasForeignKey("GroupId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+
+                b.HasOne("Domain.Characters.RankPrerequisite", null)
+                    .WithMany()
+                    .HasForeignKey("PrerequisiteId")
                     .OnDelete(DeleteBehavior.Cascade)
                     .IsRequired();
             });
@@ -2750,6 +2810,11 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                 b.Navigation("CharacterVehicles");
 
                 b.Navigation("CharacterWeapons");
+            });
+
+        modelBuilder.Entity("Domain.Characters.Rank", b =>
+            {
+                b.Navigation("PrerequisiteGroups");
             });
 
         modelBuilder.Entity("Domain.NPCs.BaseNPC", b =>

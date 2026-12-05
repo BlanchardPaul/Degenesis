@@ -27,14 +27,17 @@ public class RankService(ApplicationDbContext context, IMapper mapper) : IRankSe
         {
             var ranks = await _context.Ranks
             .OrderBy(r => r.Name)
-            .Include(r => r.Prerequisites)
-                .ThenInclude(p => p.AttributeRequired)
-            .Include(r => r.Prerequisites)
-                .ThenInclude(p => p.SkillRequired)
-            .Include(r => r.Prerequisites)
-                .ThenInclude(p => p.BackgroundRequired)
+            .Include(r => r.PrerequisiteGroups)
+                .ThenInclude(group => group.Conditions)
+                    .ThenInclude(condition => condition.AttributeRequired)
+            .Include(r => r.PrerequisiteGroups)
+                .ThenInclude(group => group.Conditions)
+                    .ThenInclude(condition => condition.SkillRequired)
+            .Include(r => r.PrerequisiteGroups)
+                .ThenInclude(group => group.Conditions)
+                    .ThenInclude(condition => condition.BackgroundRequired)
             .Include(r => r.Cult)
-            .Include(r => r.ParentRank)
+            .Include(r => r.ParentRanks)
             .OrderBy(r => r.Name)
             .ToListAsync();
 
@@ -51,14 +54,17 @@ public class RankService(ApplicationDbContext context, IMapper mapper) : IRankSe
         try
         {
             var rank = await _context.Ranks
-                .Include(r => r.Prerequisites)
-                    .ThenInclude(p => p.AttributeRequired)
-                .Include(r => r.Prerequisites)
-                    .ThenInclude(p => p.SkillRequired)
-                .Include(r => r.Prerequisites)
-                    .ThenInclude(p => p.BackgroundRequired)
+                .Include(r => r.PrerequisiteGroups)
+                    .ThenInclude(group => group.Conditions)
+                        .ThenInclude(condition => condition.AttributeRequired)
+                .Include(r => r.PrerequisiteGroups)
+                    .ThenInclude(group => group.Conditions)
+                        .ThenInclude(condition => condition.SkillRequired)
+                .Include(r => r.PrerequisiteGroups)
+                    .ThenInclude(group => group.Conditions)
+                        .ThenInclude(condition => condition.BackgroundRequired)
                 .Include(r => r.Cult)
-                .Include(r => r.ParentRank)
+                .Include(r => r.ParentRanks)
                 .FirstOrDefaultAsync(r => r.Id == id) 
                 ?? throw new Exception("Rank not found");
 
@@ -76,13 +82,19 @@ public class RankService(ApplicationDbContext context, IMapper mapper) : IRankSe
         {
             var rank = _mapper.Map<Rank>(rankCreate);
 
-            foreach (var prerequisite in rankCreate.Prerequisites)
+            foreach (var prerequisiteGroup in rankCreate.PrerequisiteGroups.Where(group => group.Conditions.Count != 0))
             {
-                var existingPerequisite = await _context.RankPrerequisites.FindAsync(prerequisite.Id);
-                if (existingPerequisite is null)
-                    return new Result<object> { IsError = true, Error = "Prerequisite not found" };
+                var group = new RankPrerequisiteGroup { Order = prerequisiteGroup.Order };
+                foreach (var condition in prerequisiteGroup.Conditions)
+                {
+                    var existingPrerequisite = await _context.RankPrerequisites.FindAsync(condition.Id);
+                    if (existingPrerequisite is null)
+                        return new Result<object> { IsError = true, Error = "Prerequisite not found" };
 
-                rank.Prerequisites.Add(existingPerequisite);
+                    group.Conditions.Add(existingPrerequisite);
+                }
+
+                rank.PrerequisiteGroups.Add(group);
             }
 
             var cult = await _context.Cults
@@ -90,6 +102,15 @@ public class RankService(ApplicationDbContext context, IMapper mapper) : IRankSe
             if (cult is null)
                 return new Result<object> { IsError = true, Error = "Cult not found" };
             rank.Cult = cult;
+
+            rank.ParentRanks.Clear();
+            foreach (var parentRankId in rankCreate.ParentRankIds)
+            {
+                var parentRank = await _context.Ranks.FindAsync(parentRankId);
+                if (parentRank is null)
+                    return new Result<object> { IsError = true, Error = "Parent rank not found" };
+                rank.ParentRanks.Add(parentRank);
+            }
 
             _context.Ranks.Add(rank);
             await _context.SaveChangesAsync();
@@ -106,21 +127,29 @@ public class RankService(ApplicationDbContext context, IMapper mapper) : IRankSe
         try
         {
             var existingRank = await _context.Ranks
-                .Include(r => r.Prerequisites)
+                .Include(r => r.PrerequisiteGroups)
+                    .ThenInclude(group => group.Conditions)
                 .Include(r => r.Cult)
+                .Include(r => r.ParentRanks)
                 .FirstOrDefaultAsync(r => r.Id == rankDto.Id);
             if (existingRank is null)
                 return new Result<object> { IsError = true, Error = "Rank not found" };
 
             _mapper.Map(rankDto, existingRank);
 
-            existingRank.Prerequisites.Clear();
-            foreach (var prerequisite in rankDto.Prerequisites)
+            existingRank.PrerequisiteGroups.Clear();
+            foreach (var prerequisiteGroup in rankDto.PrerequisiteGroups.Where(group => group.Conditions.Count != 0))
             {
-                var existingPerequisite = await _context.RankPrerequisites.FindAsync(prerequisite.Id);
-                if (existingPerequisite is null)
-                    return new Result<object> { IsError = true, Error = "Prerequisite not found" };
-                existingRank.Prerequisites.Add(existingPerequisite);
+                var group = new RankPrerequisiteGroup { Order = prerequisiteGroup.Order };
+                foreach (var condition in prerequisiteGroup.Conditions)
+                {
+                    var existingPrerequisite = await _context.RankPrerequisites.FindAsync(condition.Id);
+                    if (existingPrerequisite is null)
+                        return new Result<object> { IsError = true, Error = "Prerequisite not found" };
+                    group.Conditions.Add(existingPrerequisite);
+                }
+
+                existingRank.PrerequisiteGroups.Add(group);
             }
 
             var cult = await _context.Cults
@@ -128,6 +157,18 @@ public class RankService(ApplicationDbContext context, IMapper mapper) : IRankSe
             if (cult is null)
                 return new Result<object> { IsError = true, Error = "Cult not found" };
             existingRank.Cult = cult;
+
+            existingRank.ParentRanks.Clear();
+            foreach (var parentRankId in rankDto.ParentRankIds)
+            {
+                if (parentRankId == existingRank.Id)
+                    return new Result<object> { IsError = true, Error = "A rank cannot be its own parent" };
+
+                var parentRank = await _context.Ranks.FindAsync(parentRankId);
+                if (parentRank is null)
+                    return new Result<object> { IsError = true, Error = "Parent rank not found" };
+                existingRank.ParentRanks.Add(parentRank);
+            }
 
             await _context.SaveChangesAsync();
             return new Result<object> { Value = null };
@@ -143,7 +184,7 @@ public class RankService(ApplicationDbContext context, IMapper mapper) : IRankSe
         try
         {
             var rank = await _context.Ranks
-                .Include(r => r.Prerequisites)
+                .Include(r => r.PrerequisiteGroups)
                 .Include(r => r.Cult)
                 .FirstOrDefaultAsync(r => r.Id == id);
             if (rank is null)
@@ -152,7 +193,7 @@ public class RankService(ApplicationDbContext context, IMapper mapper) : IRankSe
             // We also have to remove the dependant ranks
             // Find dependent ranks
             var dependentRanks = await _context.Ranks
-                .Where(r => r.ParentRankId == id)
+                .Where(r => r.ParentRanks.Any(parent => parent.Id == id))
                 .ToListAsync();
 
             // Recursively delete dependents

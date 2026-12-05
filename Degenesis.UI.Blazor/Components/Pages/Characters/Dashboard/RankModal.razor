@@ -1,8 +1,10 @@
-﻿<MudDialog>
+﻿@using Degenesis.Shared.DTOs.Characters.CRUD
+
+<MudDialog>
     <DialogContent>
         <MudTextField Label="Name" @bind-Value="Rank.Name" Required="true" />
         <MudTextField Label="Description" @bind-Value="Rank.Description"/>
-        <MudTextField Label="Equipment" @bind-Value="Rank.Equipment" Required="true" />
+        <MudTextField Label="Equipment" @bind-Value="Rank.Equipment" />
 
         <MudSelect T="Guid" Label="Cult" Value="@Rank.CultId" ValueChanged="HandleCultChange">
             @foreach (var cult in Cults)
@@ -11,20 +13,52 @@
             }
         </MudSelect>
 
-        <MudSelect T="Guid" Label="Prerequisites" MultiSelection="true"
-                   SelectedValues="SelectedPrerequisiteIds"
-                   SelectedValuesChanged="OnPrerequisitesChanged"
-                   ToStringFunc="GetPrerequisiteLabel">
-            @foreach (var prerequisite in RankPrerequisites)
-            {
-                <MudSelectItem T="Guid" Value="@prerequisite.Id">@GetPrerequisiteLabel(prerequisite.Id)</MudSelectItem>
-            }
-        </MudSelect>
-        <MudSelect T="Guid?" Label="Parent Rank (optional)" @bind-Value="Rank.ParentRankId">
-            <MudSelectItem T="Guid?" Value="null">- None -</MudSelectItem>
+        <MudText Typo="Typo.subtitle2" Class="mt-4">All groups are required; within each group, any one condition is sufficient.</MudText>
+        <MudButton Variant="Variant.Outlined" Color="Color.Primary" OnClick="AddPrerequisiteGroup">Add condition group (AND)</MudButton>
+        @if (Rank.PrerequisiteGroups.Count != 0)
+        {
+            <MudSelect T="int" Label="Add condition to group (OR)" @bind-Value="SelectedPrerequisiteGroupIndex">
+                @for (var index = 0; index < Rank.PrerequisiteGroups.Count; index++)
+                {
+                    <MudSelectItem T="int" Value="@index">Group @(index + 1)</MudSelectItem>
+                }
+            </MudSelect>
+            <MudAutocomplete @ref="_prerequisiteAutocomplete"
+                             T="RankPrerequisiteDto"
+                             Label="Search prerequisites"
+                             SearchFunc="SearchRankPrerequisites"
+                             ToStringFunc="GetPrerequisiteOptionLabel"
+                             ValueChanged="OnPrerequisiteSelected"
+                             Clearable="true"
+                             ResetValueOnEmptyText="true" />
+        }
+        @for (var index = 0; index < Rank.PrerequisiteGroups.Count; index++)
+        {
+            var groupIndex = index;
+            var group = Rank.PrerequisiteGroups[groupIndex];
+            <MudPaper Class="pa-3 mt-2">
+                <MudStack Row="true" AlignItems="AlignItems.Center">
+                    <MudText Typo="Typo.subtitle1">Group @(groupIndex + 1) (OR)</MudText>
+                    <MudSpacer />
+                    <MudIconButton Icon="@Icons.Material.Filled.Delete" Color="Color.Error" OnClick="() => RemovePrerequisiteGroup(groupIndex)" />
+                </MudStack>
+                <MudStack Row="true" Wrap="Wrap.Wrap">
+                    @foreach (var condition in group.Conditions)
+                    {
+                        <MudChip T="Guid" Value="@condition.Id" OnClose="@(chip => RemovePrerequisite(groupIndex, condition.Id))">
+                            @GetPrerequisiteOptionLabel(condition)
+                        </MudChip>
+                    }
+                </MudStack>
+            </MudPaper>
+        }
+        <MudSelect T="Guid" Label="Parent Ranks" MultiSelection="true"
+                   SelectedValues="SelectedParentRankIds"
+                   SelectedValuesChanged="OnParentRanksChanged"
+                   ToStringFunc="GetParentRankName">
             @foreach (var rank in SortedRanks.Where(r => r.Id != Rank.Id))
             {
-                <MudSelectItem T="Guid?" Value="@rank.Id">@rank.Name</MudSelectItem>
+                <MudSelectItem T="Guid" Value="@rank.Id">@rank.Name</MudSelectItem>
             }
         </MudSelect>
     </DialogContent>

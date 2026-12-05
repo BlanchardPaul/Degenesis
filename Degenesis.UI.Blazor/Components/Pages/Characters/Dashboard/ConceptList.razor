@@ -4,13 +4,15 @@
 
 @if (concepts is null)
 {
-    <MudProgressCircular Color="Color.Primary" Size="Size.Large" Indeterminate="true" />
+    <div><MudProgressCircular Color="Color.Primary" Size="Size.Large" Indeterminate="true" /></div>
 }
 else
 {
+    <div>
     <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="ShowCreateDialog">Create New Concept</MudButton>
-    <MudTable Bordered 
-        Items="@concepts" 
+    <MudTable Bordered
+        RowsPerPage="15"
+        Items="@concepts"
         Hover="true"
         Filter="FilterFunc"
         Dense="true">
@@ -26,10 +28,10 @@ else
                     Order
                 </MudTableSortLabel>
             </MudTh>
-            <MudTh>Name</MudTh>
-            <MudTh>Description</MudTh>
-            <MudTh>Bonus Attribute</MudTh>
-            <MudTh>Bonus Skills</MudTh>
+            <MudTh><MudTableSortLabel SortBy="new Func<ConceptDto, object>(x => x.Name)">Name</MudTableSortLabel></MudTh>
+            <MudTh><MudTableSortLabel SortBy="new Func<ConceptDto, object>(x => x.Description)">Description</MudTableSortLabel></MudTh>
+            <MudTh><MudTableSortLabel SortBy="new Func<ConceptDto, object>(x => x.BonusAttribute?.Name ?? string.Empty)">Bonus Attribute</MudTableSortLabel></MudTh>
+            <MudTh><MudTableSortLabel SortBy='@(new Func<ConceptDto, object>(x => string.Join(", ", x.BonusSkills.Select(skill => skill.Name))))'>Bonus Skills</MudTableSortLabel></MudTh>
             <MudTh>Actions</MudTh>
         </HeaderContent>
         <RowTemplate>
@@ -56,5 +58,9 @@ else
                 <MudButton Color="Color.Error" OnClick="() => ConfirmDeleteConcept(context.Id)">Delete</MudButton>
             </MudTd>
         </RowTemplate>
+        <PagerContent>
+            <MudTablePager PageSizeOptions="@(new int[] { 15 })" />
+        </PagerContent>
     </MudTable>
+    </div>
 }

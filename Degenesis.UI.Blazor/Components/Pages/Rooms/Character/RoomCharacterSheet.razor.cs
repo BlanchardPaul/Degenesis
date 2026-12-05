@@ -112,21 +112,8 @@ public partial class RoomCharacterSheet
             Snackbar.Add("Character infos updated", Severity.Success);
     }
 
-    private async Task OpenEditRankDialog()
-    {
-        if (Character is null)
-        {
-            Snackbar.Add("No character loaded.", Severity.Warning);
-            return;
-        }
-
-        var parameters = new DialogParameters { { "Character", Character } };
-
-        var options = new DialogOptions { CloseButton = true, MaxWidth = MaxWidth.Medium, FullWidth = true, BackdropClick = false };
-
-        await DialogService.ShowAsync<CharacterEditRankModal>("Select a new rank", parameters, options);
-
-    }
+    private string GetCharacterRankEditUrl(Guid characterId)
+        => $"/character-rank-edit/{characterId}?roomId={Character?.IdRoom}";
 
     private async Task OpenAddPotentialDialog()
     {
@@ -138,7 +125,7 @@ public partial class RoomCharacterSheet
 
         var parameters = new DialogParameters { { "Character", Character } };
 
-        var options = new DialogOptions { CloseButton = true, MaxWidth = MaxWidth.Medium, FullWidth = true, BackdropClick = false };
+        var options = new DialogOptions { CloseButton = true, MaxWidth = MaxWidth.ExtraLarge, FullWidth = true, BackdropClick = false };
 
         await DialogService.ShowAsync<CharacterAddPotentialModal>("Add a potential", parameters, options);
 

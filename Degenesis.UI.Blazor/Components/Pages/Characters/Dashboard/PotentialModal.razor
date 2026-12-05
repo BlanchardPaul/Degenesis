@@ -2,6 +2,8 @@
     <DialogContent>
         <MudTextField Label="Name" @bind-Value="Potential.Name" Required="true" />
         <MudTextField Label="Description" @bind-Value="Potential.Description" />
+        <MudCheckBox T="bool" Label="Character must be Primal" Value="Potential.CharacterMustBePrimal" ValueChanged="OnCharacterMustBePrimalChanged" />
+        <MudCheckBox T="bool" Label="Character must be Focus" Value="Potential.CharacterMustBeFocus" ValueChanged="OnCharacterMustBeFocusChanged" />
 
         <MudSelect T="Guid?" Label="Cult (Optional)" @bind-Value="Potential.CultId">
             <MudSelectItem T="Guid?" Value="null">- None -</MudSelectItem>

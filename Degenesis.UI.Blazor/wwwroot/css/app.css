@@ -68,3 +68,17 @@
 .cult-card-body {
     padding: 8px 12px;
 }
+
+.mud-tooltip:has(.character-description-tooltip) {
+    width: 33vw;
+    max-width: 33vw;
+    text-align: left;
+}
+
+.character-description-tooltip {
+    display: block;
+    max-width: 100%;
+    text-align: left;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}

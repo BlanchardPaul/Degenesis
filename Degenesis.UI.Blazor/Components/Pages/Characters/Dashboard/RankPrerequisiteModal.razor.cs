@@ -14,11 +14,24 @@ public partial class RankPrerequisiteModal
     [Parameter] public List<SkillDto> Skills { get; set; } = [];
     [Parameter] public List<BackgroundDto> Backgrounds { get; set; } = [];
 
+    private IEnumerable<SkillDto> AvailableSkills =>
+        Skills.Where(skill => skill.CAttributeId == RankPrerequisite.AttributeRequiredId);
+
     protected override void OnParametersSet()
     {
-        if (RankPrerequisite.AttributeRequiredId == Guid.Empty && Attributes.Count != 0)
+        if ((!RankPrerequisite.AttributeRequiredId.HasValue || RankPrerequisite.AttributeRequiredId == Guid.Empty)
+            && Attributes.Count != 0)
         {
             RankPrerequisite.AttributeRequiredId = Attributes.First().Id;
+        }
+    }
+
+    private void OnAttributeChanged(Guid? attributeId)
+    {
+        RankPrerequisite.AttributeRequiredId = attributeId;
+        if (!AvailableSkills.Any(skill => skill.Id == RankPrerequisite.SkillRequiredId))
+        {
+            RankPrerequisite.SkillRequiredId = null;
         }
     }
 
