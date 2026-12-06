@@ -1,16 +1,18 @@
 ﻿@page "/register"
 @layout Layout.DefaultLayout
 
-<h3>Register</h3>
+<div class="auth-form-container">
+    <h3>Register</h3>
 
-<EditForm Model="@RegisterModel" OnValidSubmit="HandleRegister">
-    <DataAnnotationsValidator />
+    <EditForm Model="@RegisterModel" OnValidSubmit="HandleRegister">
+        <DataAnnotationsValidator />
 
-    <MudTextField @bind-Value="RegisterModel.UserName" Label="Username" For="@(() => RegisterModel.UserName)" Required="true" />
-    <MudTextField @bind-Value="RegisterModel.Email" Label="Email" For="@(() => RegisterModel.Email)" Required="true" />
-    <MudTextField @bind-Value="RegisterModel.Password" Label="Password" For="@(() => RegisterModel.Password)" Required="true" InputType="InputType.Password" />
-    <MudTextField @bind-Value="RegisterModel.ConfirmPassword" Label="Confirm Password" For="@(() => RegisterModel.ConfirmPassword)" Required="true" InputType="InputType.Password" />
+        <MudTextField @bind-Value="RegisterModel.UserName" Label="Username" For="@(() => RegisterModel.UserName)" Required="true" />
+        <MudTextField @bind-Value="RegisterModel.Email" Label="Email" For="@(() => RegisterModel.Email)" Required="true" />
+        <MudTextField @bind-Value="RegisterModel.Password" Label="Password" For="@(() => RegisterModel.Password)" Required="true" InputType="InputType.Password" />
+        <MudTextField @bind-Value="RegisterModel.ConfirmPassword" Label="Confirm Password" For="@(() => RegisterModel.ConfirmPassword)" Required="true" InputType="InputType.Password" />
 
-    <MudButton ButtonType="ButtonType.Submit" Color="Color.Primary">Register</MudButton>
-    <MudButton OnClick="Cancel" Color="Color.Error">Cancel</MudButton>
-</EditForm>
+        <MudButton ButtonType="ButtonType.Submit" Color="Color.Primary">Register</MudButton>
+        <MudButton OnClick="Cancel" Color="Color.Error">Cancel</MudButton>
+    </EditForm>
+</div>

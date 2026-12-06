@@ -1,4 +1,9 @@
-﻿.chat-bubble {
+﻿.auth-form-container {
+    width: min(100%, 420px);
+    margin-inline: auto;
+}
+
+.chat-bubble {
     max-width: 85%;
     padding: 8px 12px;
     margin: 4px 0;
