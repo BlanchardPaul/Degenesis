@@ -19,11 +19,6 @@ public partial class PotentialModal
     {
         Potential.Prerequisites ??= [];
         SelectedPrerequisiteIds = [.. Potential.Prerequisites.Select(pp => pp.Id)];
-
-        if (!Potential.CultId.HasValue && Cults.Count != 0)
-        {
-            Potential.CultId = Cults.First().Id;
-        }
     }
 
     private void OnCharacterMustBePrimalChanged(bool value)

@@ -1,11 +1,6 @@
 ﻿using Domain.Characters;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using Microsoft.EntityFrameworkCore;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace DataAccessLayer.EntityConfiguration.Characters;
 
@@ -25,7 +20,7 @@ internal sealed class RankConfiguration : IEntityTypeConfiguration<Rank>
 
         builder.Property(r => r.Description)
             .IsRequired()
-            .HasMaxLength(2000);
+            .HasMaxLength(2500);
 
         builder.Property(r => r.Equipment)
             .HasMaxLength(500);

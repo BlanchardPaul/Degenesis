@@ -37,7 +37,8 @@ public partial class CharacterPotentialStep
             return true;
         }
 
-        foreach (var prereq in potential.Prerequisites ?? Enumerable.Empty<PotentialPrerequisiteDto>())
+        var prerequisites = potential.Prerequisites ?? [];
+        foreach (var prereq in prerequisites.Where(prereq => !prereq.IsRankPrerequisite))
         {
             if (prereq.IsBackgroundPrerequisite)
             {
@@ -45,13 +46,6 @@ public partial class CharacterPotentialStep
                 if (bg is null || bg.Level < (prereq.BackgroundLevelRequired ?? 0))
                     return true;
             }
-
-            else if (prereq.IsRankPrerequisite)
-            {
-                if (Character.RankId != prereq.RankRequiredId)
-                    return true;
-            }
-
             else
             {
                 int attrLevel = 0;
@@ -70,7 +64,9 @@ public partial class CharacterPotentialStep
             }
         }
 
-        return false;
+        var rankPrerequisites = prerequisites.Where(prereq => prereq.IsRankPrerequisite).ToList();
+        return rankPrerequisites.Count != 0
+            && !rankPrerequisites.Any(prereq => Character.RankId == prereq.RankRequiredId);
     }
 
     private static string GetPotentialPrerequisiteLabel(PotentialPrerequisiteDto prerequisite)

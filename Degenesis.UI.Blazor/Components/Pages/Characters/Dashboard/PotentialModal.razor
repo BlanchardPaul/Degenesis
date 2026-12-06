@@ -6,7 +6,7 @@
         <MudCheckBox T="bool" Label="Character must be Focus" Value="Potential.CharacterMustBeFocus" ValueChanged="OnCharacterMustBeFocusChanged" />
 
         <MudSelect T="Guid?" Label="Cult (Optional)" @bind-Value="Potential.CultId">
-            <MudSelectItem T="Guid?" Value="null">- None -</MudSelectItem>
+            <MudSelectItem T="Guid?" Value="@((Guid?)null)">EMPTY</MudSelectItem>
             @foreach (var cult in Cults)
             {
                 <MudSelectItem T="Guid?" Value="@cult.Id">@cult.Name</MudSelectItem>

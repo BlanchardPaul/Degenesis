@@ -8,10 +8,11 @@
         <MudRadio Value="@true" Color="Color.Primary">Is Focus Oriented</MudRadio>
         <MudRadio Value="@false" Color="Color.Primary">Is Primal Oriented</MudRadio>
     </MudRadioGroup>
-    <MudDivider />
+    <MudDivider Class="my-6" />
 
-    <MudText Typo="Typo.h6">Culture selection</MudText>
-    <MudToggleGroup T="Guid"
+    <MudExpansionPanels MultiExpansion="true" Elevation="0">
+        <MudExpansionPanel Text="Culture selection" @bind-Expanded="_isCultureExpanded">
+            <MudToggleGroup T="Guid"
                     SelectionMode="SelectionMode.SingleSelection"
                     Value="Character.CultureId"
                     ValueChanged="HandleCultureChange"
@@ -37,7 +38,7 @@
                         </MudText>
                     </MudStack>
 
-                    <MudDivider />
+                    <MudDivider Class="my-4" />
 
                     <MudStack Row="true" Spacing="2" Justify="Justify.SpaceEvenly">
                         <MudText Style="color: white;">
@@ -50,12 +51,11 @@
                 </MudStack>
             </MudToggleItem>
         }
-    </MudToggleGroup>
+        </MudToggleGroup>
+    </MudExpansionPanel>
 
-    <MudDivider />
-
-    <MudText Typo="Typo.h6">Cult selection</MudText>
-    <MudToggleGroup T="Guid"
+    <MudExpansionPanel Text="Cult selection" @bind-Expanded="_isCultExpanded">
+        <MudToggleGroup T="Guid"
                     SelectionMode="SelectionMode.SingleSelection"
                     Value="Character.CultId"
                     ValueChanged="HandleCultChange"
@@ -82,7 +82,7 @@
                     </MudStack>
 
                     <MudStack>
-                        <MudDivider Class="my-2" />
+                        <MudDivider Class="my-4" />
                         <MudText Style="color: white;">
                             Bonus Skills: @string.Join(", ", cult.BonusSkills.Select(bs => bs.Name))
                         </MudText>
@@ -90,12 +90,11 @@
             </MudStack>
         </MudToggleItem>
     }
-    </MudToggleGroup>
+        </MudToggleGroup>
+    </MudExpansionPanel>
 
-    <MudDivider />
-
-    <MudText Typo="Typo.h6">Concept selection</MudText>
-    <MudToggleGroup T="Guid"
+    <MudExpansionPanel Text="Concept selection" @bind-Expanded="_isConceptExpanded">
+        <MudToggleGroup T="Guid"
                     SelectionMode="SelectionMode.SingleSelection"
                     Value="Character.ConceptId"
                     ValueChanged="HandleConceptChange"
@@ -121,7 +120,7 @@
                     </MudStack>
 
                     <MudStack>
-                        <MudDivider Class="my-2" />
+                        <MudDivider Class="my-4" />
                         <MudStack Row="true" Spacing="2" Justify="Justify.SpaceEvenly">
                             <MudText Style="color: white;">
                                 Bonus Attribute: @concept.BonusAttribute.Name
@@ -134,5 +133,7 @@
                 </MudStack>
             </MudToggleItem>
         }
-    </MudToggleGroup>
-</MudForm>
+                </MudToggleGroup>
+            </MudExpansionPanel>
+        </MudExpansionPanels>
+    </MudForm>

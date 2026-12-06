@@ -183,27 +183,39 @@ public class RankService(ApplicationDbContext context, IMapper mapper) : IRankSe
     {
         try
         {
-            var rank = await _context.Ranks
-                .Include(r => r.PrerequisiteGroups)
-                .Include(r => r.Cult)
-                .FirstOrDefaultAsync(r => r.Id == id);
-            if (rank is null)
-                return new Result<object> { IsError = true, Error = "Rank not found" };
+            await using var transaction = await _context.Database.BeginTransactionAsync();
 
-            // We also have to remove the dependant ranks
-            // Find dependent ranks
-            var dependentRanks = await _context.Ranks
-                .Where(r => r.ParentRanks.Any(parent => parent.Id == id))
+            var ranks = await _context.Ranks
+                .Include(r => r.ParentRanks)
                 .ToListAsync();
 
-            // Recursively delete dependents
-            foreach (var dependent in dependentRanks)
+            var rootRank = ranks.FirstOrDefault(r => r.Id == id);
+            if (rootRank is null)
+                return new Result<object> { IsError = true, Error = "Rank not found" };
+
+            var ranksToDelete = new HashSet<Guid> { id };
+            var ranksToVisit = new Queue<Guid>();
+            ranksToVisit.Enqueue(id);
+
+            while (ranksToVisit.Count > 0)
             {
-                await DeleteRankAsync(dependent.Id);
+                var parentId = ranksToVisit.Dequeue();
+                foreach (var dependent in ranks.Where(r => r.ParentRanks.Any(parent => parent.Id == parentId)))
+                {
+                    if (ranksToDelete.Add(dependent.Id))
+                        ranksToVisit.Enqueue(dependent.Id);
+                }
             }
 
-            _context.Ranks.Remove(rank);
+            var entitiesToDelete = ranks.Where(r => ranksToDelete.Contains(r.Id)).ToList();
+
+            foreach (var rank in entitiesToDelete)
+                rank.ParentRanks.Clear();
+
+            _context.Ranks.RemoveRange(entitiesToDelete);
             await _context.SaveChangesAsync();
+            await transaction.CommitAsync();
+
             return new Result<object> { Value = null };
         }
         catch (Exception)

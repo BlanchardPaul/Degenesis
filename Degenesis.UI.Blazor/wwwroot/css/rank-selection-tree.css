@@ -57,7 +57,8 @@
     justify-content: center;
     align-items: stretch;
     gap: 24px;
-    width: max-content;
+    box-sizing: border-box;
+    width: 100%;
     min-width: 100%;
     min-height: 76px;
     padding: 24px 0;
@@ -65,10 +66,10 @@
 
 .rank-selection-tree-node {
     display: flex;
-    flex: 0 0 min(420px, calc(100vw - 48px));
+    flex: 0 0 min(300px, calc(100vw - 48px));
     justify-content: center;
-    width: min(420px, calc(100vw - 48px));
-    max-width: 420px;
+    width: min(300px, calc(100vw - 48px));
+    max-width: 300px;
 }
 
 .rank-selection-tree-node .mud-toggle-item {

@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace DataAccessLayer.Migrations;
 
 [DbContext(typeof(ApplicationDbContext))]
-[Migration("20261205205752_InitialMigration")]
-partial class _20261205205752_InitialMigration
+[Migration("20261206161213_InitialMigration")]
+partial class _20261206161213_InitialMigration
 {
     /// <inheritdoc />
     protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -857,8 +857,8 @@ partial class _20261205205752_InitialMigration
 
                 b.Property<string>("Description")
                     .IsRequired()
-                    .HasMaxLength(2000)
-                    .HasColumnType("nvarchar(2000)");
+                    .HasMaxLength(2500)
+                    .HasColumnType("nvarchar(2500)");
 
                 b.Property<string>("Equipment")
                     .IsRequired()

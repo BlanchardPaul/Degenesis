@@ -24,7 +24,8 @@ internal sealed class PotentialConfiguration : IEntityTypeConfiguration<Potentia
 
         builder.HasOne(p => p.Cult)
             .WithMany()
-            .HasForeignKey(p => p.CultId);
+            .HasForeignKey(p => p.CultId)
+            .IsRequired(false);
 
         builder.HasMany(p => p.Prerequisites)
             .WithMany();

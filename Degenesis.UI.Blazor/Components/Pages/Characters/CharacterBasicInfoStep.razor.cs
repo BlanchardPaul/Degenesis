@@ -7,6 +7,9 @@ namespace Degenesis.UI.Blazor.Components.Pages.Characters;
 public partial class CharacterBasicInfoStep
 {
     private MudForm _formStepBasic = default!;
+    private bool _isCultureExpanded = true;
+    private bool _isCultExpanded;
+    private bool _isConceptExpanded;
 
     [Parameter] public CharacterCreateDto Character { get; set; } = new();
     [Parameter] public List<CultureDto> Cultures { get; set; } = [];
@@ -36,6 +39,7 @@ public partial class CharacterBasicInfoStep
     private async Task HandleCultureChange(Guid selectedCultureId)
     {
         Character.CultureId = selectedCultureId;
+        _isCultExpanded = true;
         await CultureChanged.InvokeAsync(selectedCultureId);
     }
 
@@ -53,6 +57,7 @@ public partial class CharacterBasicInfoStep
     private async Task HandleCultChange(Guid selectedCultId)
     {
         Character.CultId = selectedCultId;
+        _isConceptExpanded = true;
         await CultChanged.InvokeAsync(selectedCultId);
     }
 
