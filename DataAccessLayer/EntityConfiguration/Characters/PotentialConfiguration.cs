@@ -20,7 +20,7 @@ internal sealed class PotentialConfiguration : IEntityTypeConfiguration<Potentia
 
         builder.Property(p => p.Description)
             .IsRequired()
-            .HasMaxLength(1000);
+            .HasMaxLength(2000);
 
         builder.HasOne(p => p.Cult)
             .WithMany()

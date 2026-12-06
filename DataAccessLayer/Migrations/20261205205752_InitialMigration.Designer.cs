@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace DataAccessLayer.Migrations;
 
 [DbContext(typeof(ApplicationDbContext))]
-[Migration("20261205155142_InitialMigration")]
-partial class _20261205155142_InitialMigration
+[Migration("20261205205752_InitialMigration")]
+partial class _20261205205752_InitialMigration
 {
     /// <inheritdoc />
     protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -775,8 +775,8 @@ partial class _20261205155142_InitialMigration
 
                 b.Property<string>("Description")
                     .IsRequired()
-                    .HasMaxLength(1000)
-                    .HasColumnType("nvarchar(1000)");
+                    .HasMaxLength(2000)
+                    .HasColumnType("nvarchar(2000)");
 
                 b.Property<Guid?>("IdGm")
                     .HasColumnType("uniqueidentifier");
@@ -857,13 +857,13 @@ partial class _20261205155142_InitialMigration
 
                 b.Property<string>("Description")
                     .IsRequired()
-                    .HasMaxLength(1000)
-                    .HasColumnType("nvarchar(1000)");
+                    .HasMaxLength(2000)
+                    .HasColumnType("nvarchar(2000)");
 
                 b.Property<string>("Equipment")
                     .IsRequired()
-                    .HasMaxLength(200)
-                    .HasColumnType("nvarchar(200)");
+                    .HasMaxLength(500)
+                    .HasColumnType("nvarchar(500)");
 
                 b.Property<Guid?>("IdGm")
                     .HasColumnType("uniqueidentifier");

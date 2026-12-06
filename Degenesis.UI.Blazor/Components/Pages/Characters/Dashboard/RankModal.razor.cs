@@ -71,6 +71,8 @@ public partial class RankModal
         SelectedPrerequisiteGroupIndex = Rank.PrerequisiteGroups.Count - 1;
     }
 
+    private void SelectPrerequisiteGroup(int groupIndex) => SelectedPrerequisiteGroupIndex = groupIndex;
+
     private void RemovePrerequisiteGroup(int groupIndex)
     {
         var removedGroup = Rank.PrerequisiteGroups[groupIndex];

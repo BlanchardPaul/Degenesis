@@ -1,4 +1,5 @@
 using API.Extensions;
+using API.Middleware;
 using Business.Hubs;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -21,6 +22,7 @@ if (app.Environment.IsDevelopment())
 app.UseStaticFiles();
 app.UseAuthentication();
 app.UseAuthorization();
+app.UseMiddleware<SlidingJwtRefreshMiddleware>();
 app.UseCors("AllowFront");
 app.MapApplicationEndpoints();
 app.UseHttpsRedirection();

@@ -25,10 +25,10 @@ internal sealed class RankConfiguration : IEntityTypeConfiguration<Rank>
 
         builder.Property(r => r.Description)
             .IsRequired()
-            .HasMaxLength(1000);
+            .HasMaxLength(2000);
 
         builder.Property(r => r.Equipment)
-            .HasMaxLength(200);
+            .HasMaxLength(500);
 
         builder.HasOne(r => r.Cult)
             .WithMany()

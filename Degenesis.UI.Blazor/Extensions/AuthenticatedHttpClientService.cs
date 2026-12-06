@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Components;
+using Microsoft.AspNetCore.Components.Authorization;
 using Microsoft.AspNetCore.Components.Server.ProtectedBrowserStorage;
 using System.Net.Http.Headers;
 
@@ -9,12 +10,19 @@ public class AuthenticatedHttpClientService
     private readonly IHttpClientFactory _clientFactory;
     private readonly ProtectedLocalStorage _localStorage;
     private readonly NavigationManager _navigationManager;
+    private readonly CustomAuthenticationStateProvider _authenticationStateProvider;
 
-    public AuthenticatedHttpClientService(IHttpClientFactory clientFactory, ProtectedLocalStorage localStorage, NavigationManager navigationManager)
+    public AuthenticatedHttpClientService(
+        IHttpClientFactory clientFactory,
+        ProtectedLocalStorage localStorage,
+        NavigationManager navigationManager,
+        AuthenticationStateProvider authenticationStateProvider)
     {
         _clientFactory = clientFactory;
         _localStorage = localStorage;
         _navigationManager = navigationManager;
+        _authenticationStateProvider = authenticationStateProvider as CustomAuthenticationStateProvider
+            ?? throw new InvalidOperationException("The custom authentication state provider is not registered.");
     }
 
     // Method to get an authentified HTTP client
@@ -25,8 +33,13 @@ public class AuthenticatedHttpClientService
             var tokenResult = await _localStorage.GetAsync<string>("authToken");
             var token = tokenResult.Success ? tokenResult.Value : null;
 
-            // Create the HTTP client
-            var client = _clientFactory.CreateClient("API");
+            using var apiClient = _clientFactory.CreateClient("API");
+            var client = new HttpClient(new AuthTokenRefreshHandler(
+                _authenticationStateProvider.GetToken,
+                _authenticationStateProvider.UpdateTokenIfNewerAsync))
+            {
+                BaseAddress = apiClient.BaseAddress
+            };
 
             if (!string.IsNullOrEmpty(token))
             {
@@ -39,7 +52,13 @@ public class AuthenticatedHttpClientService
         }
         catch (Exception)
         {
-            var client = _clientFactory.CreateClient("API");
+            using var apiClient = _clientFactory.CreateClient("API");
+            var client = new HttpClient(new AuthTokenRefreshHandler(
+                _authenticationStateProvider.GetToken,
+                _authenticationStateProvider.UpdateTokenIfNewerAsync))
+            {
+                BaseAddress = apiClient.BaseAddress
+            };
             AddDashboardContext(client);
             return client;
         }

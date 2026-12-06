@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace DataAccessLayer.Migrations;
 
 /// <inheritdoc />
-public partial class _20261205155142_InitialMigration : Migration
+public partial class _20261205205752_InitialMigration : Migration
 {
     /// <inheritdoc />
     protected override void Up(MigrationBuilder migrationBuilder)
@@ -428,7 +428,7 @@ public partial class _20261205155142_InitialMigration : Migration
                 Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false, defaultValueSql: "NEWID()"),
                 IdGm = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
                 Name = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: false),
-                Description = table.Column<string>(type: "nvarchar(1000)", maxLength: 1000, nullable: false),
+                Description = table.Column<string>(type: "nvarchar(2000)", maxLength: 2000, nullable: false),
                 CharacterMustBePrimal = table.Column<bool>(type: "bit", nullable: false),
                 CharacterMustBeFocus = table.Column<bool>(type: "bit", nullable: false),
                 CultId = table.Column<Guid>(type: "uniqueidentifier", nullable: true)
@@ -451,8 +451,8 @@ public partial class _20261205155142_InitialMigration : Migration
                 IdGm = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
                 CultId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                 Name = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: false),
-                Description = table.Column<string>(type: "nvarchar(1000)", maxLength: 1000, nullable: false),
-                Equipment = table.Column<string>(type: "nvarchar(200)", maxLength: 200, nullable: false)
+                Description = table.Column<string>(type: "nvarchar(2000)", maxLength: 2000, nullable: false),
+                Equipment = table.Column<string>(type: "nvarchar(500)", maxLength: 500, nullable: false)
             },
             constraints: table =>
             {

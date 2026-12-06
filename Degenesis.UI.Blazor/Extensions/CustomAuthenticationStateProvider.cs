@@ -9,6 +9,7 @@ namespace Degenesis.UI.Blazor.Extensions;
 public class CustomAuthenticationStateProvider : AuthenticationStateProvider
 {
     private readonly ProtectedLocalStorage _protectedLocalStorage;
+    private readonly SemaphoreSlim _tokenUpdateLock = new(1, 1);
 
     public CustomAuthenticationStateProvider(ProtectedLocalStorage protectedLocalStorage)
     {
@@ -19,6 +20,27 @@ public class CustomAuthenticationStateProvider : AuthenticationStateProvider
     {
         var token = await GetToken();
         return await BuildAuthenticationStateAsync(token);
+    }
+
+    public async Task UpdateTokenIfNewerAsync(string token)
+    {
+        await _tokenUpdateLock.WaitAsync();
+        try
+        {
+            var currentTokenResult = await _protectedLocalStorage.GetAsync<string>("authToken");
+            if (currentTokenResult.Success
+                && !string.IsNullOrEmpty(currentTokenResult.Value)
+                && GetTokenExpiry(currentTokenResult.Value) >= GetTokenExpiry(token))
+            {
+                return;
+            }
+
+            await _protectedLocalStorage.SetAsync("authToken", token);
+        }
+        finally
+        {
+            _tokenUpdateLock.Release();
+        }
     }
 
     public async Task SetToken(string token)
@@ -83,6 +105,9 @@ public class CustomAuthenticationStateProvider : AuthenticationStateProvider
             || (exception is InvalidOperationException
                 && exception.Message.Contains("JavaScript interop calls cannot be issued at this time", StringComparison.OrdinalIgnoreCase));
     }
+
+    private static DateTime GetTokenExpiry(string jwt) =>
+        new JwtSecurityTokenHandler().ReadJwtToken(jwt).ValidTo;
 
     private IEnumerable<Claim> ParseClaimsFromJwt(string jwt)
     {

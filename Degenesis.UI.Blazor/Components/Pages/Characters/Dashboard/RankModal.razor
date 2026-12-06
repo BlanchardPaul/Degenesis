@@ -17,12 +17,19 @@
         <MudButton Variant="Variant.Outlined" Color="Color.Primary" OnClick="AddPrerequisiteGroup">Add condition group (AND)</MudButton>
         @if (Rank.PrerequisiteGroups.Count != 0)
         {
-            <MudSelect T="int" Label="Add condition to group (OR)" @bind-Value="SelectedPrerequisiteGroupIndex">
+            <MudStack Row="true" AlignItems="AlignItems.Center" Wrap="Wrap.Wrap" Spacing="1" Class="mt-2">
+                <MudText Typo="Typo.body2" Class="mr-2">Add condition to group (OR):</MudText>
                 @for (var index = 0; index < Rank.PrerequisiteGroups.Count; index++)
                 {
-                    <MudSelectItem T="int" Value="@index">Group @(index + 1)</MudSelectItem>
+                    var groupIndex = index;
+                    <MudButton Variant="@(SelectedPrerequisiteGroupIndex == groupIndex ? Variant.Filled : Variant.Outlined)"
+                               Color="@(SelectedPrerequisiteGroupIndex == groupIndex ? Color.Primary : Color.Default)"
+                               Size="Size.Small"
+                               OnClick="() => SelectPrerequisiteGroup(groupIndex)">
+                        Group @(groupIndex + 1)
+                    </MudButton>
                 }
-            </MudSelect>
+            </MudStack>
             <MudAutocomplete @ref="_prerequisiteAutocomplete"
                              T="RankPrerequisiteDto"
                              Label="Search prerequisites"
