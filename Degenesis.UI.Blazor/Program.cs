@@ -18,17 +18,25 @@ builder.Services.AddAuthentication();
 builder.Services.AddAuthorizationBuilder()
     .AddPolicy("Public", policy => policy.RequireAssertion(context => true));
 
+var apiBaseUrl = builder.Configuration["ApiBaseUrl"];
+if (!Uri.TryCreate(apiBaseUrl, UriKind.Absolute, out var apiUri)
+    || (apiUri.Scheme != Uri.UriSchemeHttp && apiUri.Scheme != Uri.UriSchemeHttps))
+{
+    throw new InvalidOperationException("A valid absolute API URL must be configured in 'ApiBaseUrl'.");
+}
+
+if (!apiUri.AbsoluteUri.EndsWith('/'))
+    apiUri = new Uri(apiUri.AbsoluteUri + "/");
+
 builder.Services.AddHttpClient("API", client =>
 {
-    client.BaseAddress = new Uri(builder.Configuration["ApiBaseUrl"] ?? builder.Configuration["ApiSettings:BaseUrl"] ?? "https://localhost:7274/" );
+    client.BaseAddress = apiUri;
 });
 
 // Pour que les services qui dépendent de HttpClient puissent l'injecter simplement
 builder.Services.AddScoped(sp => sp.GetRequiredService<IHttpClientFactory>().CreateClient("API"));
 
 var app = builder.Build();
-app.MapRazorComponents<App>()
-    .AddInteractiveServerRenderMode();
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
 {

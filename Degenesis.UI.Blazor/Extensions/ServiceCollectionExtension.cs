@@ -4,10 +4,6 @@ public static class ServiceCollectionExtensions
 {
     public static IServiceCollection AddApplicationServices(this IServiceCollection services)
     {
-        services.AddScoped(sp => new HttpClient
-        {
-            BaseAddress = new Uri("https://localhost:7274/")
-        });
         services.AddScoped<AuthenticatedHttpClientService>();
         services.AddScoped<RoomConnectionService>();
         return services;

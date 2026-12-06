@@ -74,8 +74,21 @@ public static class ServiceCollectionExtensions
     {
         services.AddEndpointsApiExplorer();
         builder.Services.AddSwaggerGen();
+
+        var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
+        if (string.IsNullOrWhiteSpace(connectionString))
+            throw new InvalidOperationException("Connection string 'DefaultConnection' is not configured.");
+
+        var jwtKey = builder.Configuration["Jwt:Key"];
+        if (string.IsNullOrWhiteSpace(jwtKey) || Encoding.UTF8.GetByteCount(jwtKey) < 32)
+            throw new InvalidOperationException("JWT signing key must be configured and at least 32 bytes long.");
+
+        var allowedOrigins = builder.Configuration.GetSection("Cors:AllowedOrigins").Get<string[]>();
+        if (allowedOrigins is not { Length: > 0 })
+            throw new InvalidOperationException("At least one CORS origin must be configured in 'Cors:AllowedOrigins'.");
+
         builder.Services.AddDbContext<ApplicationDbContext>(options =>
-            options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+            options.UseSqlServer(connectionString));
         builder.Services.AddIdentity<ApplicationUser, Role>()
             .AddEntityFrameworkStores<ApplicationDbContext>()
             .AddDefaultTokenProviders();
@@ -92,8 +105,7 @@ public static class ServiceCollectionExtensions
                 ValidateAudience = false,
                 ValidateLifetime = true,
                 ValidateIssuerSigningKey = true,
-                IssuerSigningKey = new SymmetricSecurityKey(
-                    Encoding.UTF8.GetBytes(builder.Configuration["Jwt:Key"]!)),
+                IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtKey)),
                 NameClaimType = "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name"
             };
         });
@@ -105,7 +117,7 @@ public static class ServiceCollectionExtensions
         {
             options.AddPolicy("AllowFront", policy =>
             {
-                policy.WithOrigins("https://localhost:7186")
+                policy.WithOrigins(allowedOrigins)
                       .AllowAnyHeader()
                       .AllowAnyMethod()
                       .AllowCredentials();

@@ -2,9 +2,13 @@
 
 namespace Degenesis.UI.Blazor.Extensions;
 
-public class RoomConnectionService(AuthenticatedHttpClientService authHttpClient) : IAsyncDisposable
+public class RoomConnectionService(
+    AuthenticatedHttpClientService authHttpClient,
+    IHttpClientFactory httpClientFactory) : IAsyncDisposable
 {
     private readonly AuthenticatedHttpClientService _authHttpClient = authHttpClient;
+    private readonly Uri _apiBaseAddress = httpClientFactory.CreateClient("API").BaseAddress
+        ?? throw new InvalidOperationException("The API base URL is not configured.");
     private HubConnection? _connection;
     private Guid _currentIdRoom;
     private readonly List<Action<HubConnection>> _connectionReadyCallbacks = [];
@@ -29,7 +33,7 @@ public class RoomConnectionService(AuthenticatedHttpClientService authHttpClient
         _currentIdRoom = roomId;
 
         _connection = new HubConnectionBuilder()
-            .WithUrl("https://localhost:7274/roomchathub", options =>
+            .WithUrl(new Uri(_apiBaseAddress, "roomchathub"), options =>
             {
                 options.AccessTokenProvider = async () =>
                 {

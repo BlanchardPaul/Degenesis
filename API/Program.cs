@@ -13,6 +13,9 @@ await app.Services.InitializeDatabaseAsync();
 await app.Services.SeedRolesAsync();
 
 // Configure the HTTP request pipeline.
+if (app.Environment.IsProduction())
+    app.UseMiddleware<ApiExceptionLoggingMiddleware>();
+
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger(c => { c.OpenApiVersion = Microsoft.OpenApi.OpenApiSpecVersion.OpenApi3_1; });
@@ -20,10 +23,10 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseStaticFiles();
+app.UseCors("AllowFront");
 app.UseAuthentication();
 app.UseAuthorization();
 app.UseMiddleware<SlidingJwtRefreshMiddleware>();
-app.UseCors("AllowFront");
 app.MapApplicationEndpoints();
 app.UseHttpsRedirection();
 app.MapHub<RoomChatHub>("/roomchathub").RequireCors("AllowFront");
