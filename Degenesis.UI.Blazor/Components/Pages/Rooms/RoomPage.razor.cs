@@ -18,7 +18,7 @@ public partial class RoomPage
     private bool _showDiceRollModal = false;
     private RoomDisplayDto? room;
     private string? userName;
-    private bool IsGM => room is not null && userName is not null && room.GMName == userName;
+    private bool IsGM => room?.IsCurrentUserGM == true;
 
     // If user is player only load their character
     private CharacterDisplayDto? Character;
@@ -75,7 +75,7 @@ public partial class RoomPage
             await LoadGmCharacters();
             await LoadGmNpcs();
         }
-        else
+        else if (room.HasCharacter)
             await ReloadCharacter();
     }
 
@@ -88,12 +88,15 @@ public partial class RoomPage
 
     private async Task ReloadCharacter()
     {
-        var response = await Client!.GetFromJsonAsync<Result<CharacterDisplayDto>>($"/characters/{IdRoom}?roomId={IdRoom}")
-            ?? new Result<CharacterDisplayDto> { IsError = true, Error = "Unknown error" };
-        if (response.IsError)
-            Snackbar.Add("Error loading character: " + response.Error);
-        else
-            Character = response.Value;
+        var httpResponse = await Client!.GetAsync($"/characters/{IdRoom}?roomId={IdRoom}");
+        var response = await httpResponse.Content.ReadFromJsonAsync<Result<CharacterDisplayDto>>();
+        if (!httpResponse.IsSuccessStatusCode || response is null || response.IsError)
+        {
+            Snackbar.Add("Error loading character: " + (response?.Error ?? $"HTTP {(int)httpResponse.StatusCode}"), Severity.Error);
+            return;
+        }
+
+        Character = response.Value;
     }
 
     private async Task LoadGmCharacters()

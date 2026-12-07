@@ -14,7 +14,7 @@ namespace Business.Rooms;
 public interface IRoomService
 {
     Task<Result<List<RoomDisplayDto>>> GetAllAsync(string userName);
-    Task<Result<RoomDisplayDto>> GetByIdAsync(Guid id);
+    Task<Result<RoomDisplayDto>> GetByIdAsync(Guid id, string userName);
     Task<Result<object>> CreateAsync(RoomCreateDto roomCreate, string userName);
     Task<Result<object>> UpdateAsync(RoomDto room);
     Task<Result<object>> DeleteRoomAsync(Guid id);
@@ -70,15 +70,24 @@ public class RoomService(ApplicationDbContext context, IMapper mapper, UserManag
         }
     }
 
-    public async Task<Result<RoomDisplayDto>> GetByIdAsync(Guid id)
+    public async Task<Result<RoomDisplayDto>> GetByIdAsync(Guid id, string userName)
     {
         try
         {
+            var user = await _userManager.FindByNameAsync(userName);
+            if (user is null)
+                return new Result<RoomDisplayDto> { IsError = true, Error = "User not found" };
+
             var dbRoom = await _context.Rooms
+                .Include(r => r.Characters)
                 .Include(r => r.UserRooms)
                 .ThenInclude(ur => ur.ApplicationUser)
                 .FirstOrDefaultAsync(r => r.Id == id);
             if (dbRoom is null)
+                return new Result<RoomDisplayDto> { IsError = true, Error = "Room not found" };
+
+            var currentUserRoom = dbRoom.UserRooms.FirstOrDefault(ur => ur.IdApplicationUser == user.Id);
+            if (currentUserRoom is null)
                 return new Result<RoomDisplayDto> { IsError = true, Error = "Room not found" };
 
             var room = new RoomDisplayDto
@@ -89,8 +98,10 @@ public class RoomService(ApplicationDbContext context, IMapper mapper, UserManag
                 SelectedMapId = dbRoom.SelectedMapId,
                 GMName = dbRoom.UserRooms.First(ur => ur.IsGM).ApplicationUser.UserName ?? string.Empty,
                 Players = [.. dbRoom.UserRooms.Where(ur => !ur.IsGM && ur.InvitationAccepted).Select(ur => ur.ApplicationUser.UserName ?? string.Empty)],
-                Pendings = [.. dbRoom.UserRooms.Where(ur => !ur.IsGM && !ur.InvitationAccepted).Select(ur => ur.ApplicationUser.UserName ?? string.Empty)]
-
+                Pendings = [.. dbRoom.UserRooms.Where(ur => !ur.IsGM && !ur.InvitationAccepted).Select(ur => ur.ApplicationUser.UserName ?? string.Empty)],
+                IsPendingForCurrentUser = !currentUserRoom.InvitationAccepted,
+                IsCurrentUserGM = currentUserRoom.IsGM,
+                HasCharacter = dbRoom.Characters.Exists(character => character.IdApplicationUser == user.Id)
             };
             return new Result<RoomDisplayDto> { Value = room };
         }

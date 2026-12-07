@@ -18,9 +18,9 @@ public static class RoomEndpoints
             return result.IsError ? Results.BadRequest(result) : Results.Ok(result);
         });
 
-        group.MapGet("/{id:guid}", async (Guid id, IRoomService service) =>
+        group.MapGet("/{id:guid}", async (Guid id, IRoomService service, ClaimsPrincipal user) =>
         {
-            var result = await service.GetByIdAsync(id);
+            var result = await service.GetByIdAsync(id, user?.Identity?.Name ?? string.Empty);
             return result.IsError ? Results.BadRequest(result) : Results.Ok(result);
         });
 
