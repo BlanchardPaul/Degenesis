@@ -126,6 +126,21 @@ public class RoomService(ApplicationDbContext context, IMapper mapper, UserManag
             ];
 
             _context.Rooms.Add(room);
+
+            var cultIds = await _context.Cults
+                .IgnoreQueryFilters()
+                .Where(cult => cult.IdGm == null || cult.IdGm == creator.Id)
+                .Select(cult => cult.Id)
+                .ToListAsync();
+
+            _context.RoomCultRelationships.AddRange(cultIds.Select(cultId => new RoomCultRelationship
+            {
+                IdCult = cultId,
+                IdRoom = room.Id,
+                IsDiscovered = false,
+                Relationship = 0
+            }));
+
             await _context.SaveChangesAsync();
 
             return new Result<object> { Value = null };
