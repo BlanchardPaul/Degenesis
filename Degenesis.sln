@@ -28,9 +28,9 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Éléments de solution", "�
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "nginx", "nginx", "{3E15015E-6CAE-4CBC-9C66-E6A7391E4CD9}"
 	ProjectSection(SolutionItems) = preProject
-		nginx-main.conf = nginx-main.conf
-		nginx.conf = nginx.conf
-		websocket-map.conf = websocket-map.conf
+		nginx\nginx-main.conf = nginx\nginx-main.conf
+		nginx\nginx.conf = nginx\nginx.conf
+		nginx\websocket-map.conf = nginx\websocket-map.conf
 	EndProjectSection
 EndProject
 Global
