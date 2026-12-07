@@ -304,17 +304,25 @@ else
                         <RowTemplate>
                             <MudTd>
                                 <MudStack Row AlignItems="AlignItems.Center" Justify="Justify.SpaceBetween">
-                                    <MudTooltip Placement="Placement.Right">
-                                        <ChildContent>
-                                            <MudText Typo="Typo.h6">@context.Name</MudText>
-                                        </ChildContent>
-                                        <TooltipContent>
-                                            <MudText Align="Align.Left" Typo="Typo.h6">
-                                               <MudText>@context.Description</MudText>
-                                            </MudText>
-                                        </TooltipContent>
-                                    </MudTooltip>
-
+                                    <MudStack Row AlignItems="AlignItems.Center" Spacing="1">
+                                        <MudText Typo="Typo.h6">@context.Name</MudText>
+                                        <MudIconButton Icon="@Icons.Material.Filled.Info"
+                                                       AriaLabel="Show potential details"
+                                                       Size="Size.Small"
+                                                       Color="Color.Primary"
+                                                       OnClick="() => TogglePotentialDetails(context.PotentialId)" />
+                                        <MudPopover Open="@(_selectedPotentialId == context.PotentialId)"
+                                                    AnchorOrigin="Origin.BottomCenter"
+                                                    TransformOrigin="Origin.TopCenter">
+                                            <MudStack Row AlignItems="AlignItems.Start" Spacing="1" Class="pa-3">
+                                                <MudText Typo="Typo.body2">@context.Description</MudText>
+                                                <MudIconButton Icon="@Icons.Material.Filled.Close"
+                                                               AriaLabel="Close details"
+                                                               Size="Size.Small"
+                                                               OnClick="ClosePotentialDetails" />
+                                            </MudStack>
+                                        </MudPopover>
+                                    </MudStack>
 
                                     <MudStack Row AlignItems="AlignItems.Center" Spacing="1">
                                         <MudStack Row AlignItems="AlignItems.Center" Spacing="1">

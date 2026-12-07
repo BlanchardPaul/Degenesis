@@ -11,6 +11,7 @@ public partial class RoomCharacterSheet
 {
     [Parameter] public CharacterDisplayDto? Character { get; set; }
 
+    private Guid? _selectedPotentialId;
     private string _avatarVersion = Guid.NewGuid().ToString("N");
     private CharacterDisplayDto? _lastAvatarCharacter;
     private string ApiRoot => PublicApiRoot;
@@ -21,6 +22,16 @@ public partial class RoomCharacterSheet
     private string CultLogoBackgroundStyle => GetLogoBackgroundStyle(Character?.Cult?.LogoName, "cult-logos");
     private string CultureLogoBackgroundStyle => GetLogoBackgroundStyle(Character?.Culture?.LogoName, "culture-images");
     private string ConceptLogoBackgroundStyle => GetLogoBackgroundStyle(Character?.Concept?.LogoName, "concept-images");
+
+    private void TogglePotentialDetails(Guid potentialId)
+    {
+        _selectedPotentialId = _selectedPotentialId == potentialId ? null : potentialId;
+    }
+
+    private void ClosePotentialDetails()
+    {
+        _selectedPotentialId = null;
+    }
 
     private string GetLogoBackgroundStyle(string? logoName, string folder)
     {
