@@ -3,6 +3,7 @@ using Degenesis.Shared.DTOs.Users;
 using Degenesis.UI.Blazor.Extensions;
 using MudBlazor;
 using System.Net.Http;
+using System.Text.Json;
 
 namespace Degenesis.UI.Blazor.Components.Pages.Users;
 
@@ -13,7 +14,24 @@ public partial class Login
     private async Task HandleLogin()
     {
         var response = await Client!.PostAsJsonAsync("/users/login", loginModel);
-        var result = await response.Content.ReadFromJsonAsync<Result<string>>();
+        Result<string>? result;
+        try
+        {
+            result = await response.Content.ReadFromJsonAsync<Result<string>>();
+        }
+        catch (JsonException exception)
+        {
+            var requestUri = response.RequestMessage?.RequestUri;
+            Logger.LogError(exception,
+                "Login API returned a non-JSON or invalid response. Status: {StatusCode}; URL: {RequestUri}",
+                (int)response.StatusCode,
+                requestUri);
+            Snackbar.Add(
+                $"The API returned an invalid response (HTTP {(int)response.StatusCode}). Check ApiBaseUrl. URL: {requestUri}",
+                Severity.Error);
+            return;
+        }
+
         if (!response.IsSuccessStatusCode)
         {
             Snackbar.Add(result?.Error ?? "Unknown error", Severity.Error);
