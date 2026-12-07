@@ -1,0 +1,71 @@
+services:
+  db:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      - ACCEPT_EULA=Y
+      - MSSQL_PID=Express
+      - MSSQL_SA_PASSWORD=${SA_PASSWORD}
+    volumes:
+      - sqldata:/var/opt/mssql
+    restart: unless-stopped
+
+  api:
+    build:
+      context: .
+      dockerfile: API/Dockerfile
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Production
+      - ASPNETCORE_URLS=http://+:8080
+      - ConnectionStrings__DefaultConnection=Server=db;Database=Degenesis;User Id=sa;Password=${SA_PASSWORD};TrustServerCertificate=True
+      - Jwt__Key=${JWT_KEY}
+    depends_on:
+      - db
+    volumes:
+      - avatars:/app/wwwroot/character-avatars
+      - npc-avatars:/app/wwwroot/npc-avatars
+      - cult-images:/app/wwwroot/cult-images
+      - concept-images:/app/wwwroot/concept-images
+      - cult-logos:/app/wwwroot/cult-logos
+      - culture-images:/app/wwwroot/culture-images
+      - map-images:/app/wwwroot/map-images
+    restart: unless-stopped
+
+  ui:
+    build:
+      context: .
+      dockerfile: Degenesis.UI.Blazor/Dockerfile
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Production
+      - ASPNETCORE_URLS=http://+:8080
+      - ApiBaseUrl=http://api:8080/
+    depends_on:
+      - api
+    restart: unless-stopped
+
+  nginx:
+    image: nginx:alpine
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./nginx/websocket-map.conf:/etc/nginx/conf.d/websocket-map.conf:ro
+      - ./nginx/nginx-main.conf:/etc/nginx/nginx.conf:ro
+      - certbot-etc:/etc/letsencrypt:ro
+      - certbot-www:/var/www/certbot:ro
+    depends_on:
+      - api
+      - ui
+    restart: unless-stopped
+
+volumes:
+  sqldata:
+  avatars:
+  npc-avatars:
+  cult-images:
+  concept-images:
+  cult-logos:
+  culture-images:
+  map-images:
+  certbot-etc:
+  certbot-www:
