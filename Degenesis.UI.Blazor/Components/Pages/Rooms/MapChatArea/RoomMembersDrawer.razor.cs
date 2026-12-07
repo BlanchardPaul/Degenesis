@@ -10,14 +10,11 @@ public partial class RoomMembersDrawer
     [Parameter] public List<NPCDto> GmNpcs { get; set; } = [];
     [Parameter] public EventCallback<RoomMapToken> OnTokenDragStart { get; set; }
     [Parameter] public EventCallback OnClose { get; set; }
-    [Inject] private IHttpClientFactory HttpClientFactory { get; set; } = default!;
 
     private string _avatarVersion = Guid.NewGuid().ToString("N");
     private List<CharacterDisplayForGMListDto>? _avatarCharacters;
     private List<NPCDto>? _avatarNpcs;
-    private string ApiRoot => HttpClientFactory.CreateClient("API").BaseAddress is not { } baseAddress
-        ? string.Empty
-        : new Uri(baseAddress, "..").GetLeftPart(UriPartial.Authority);
+    private string ApiRoot => PublicApiRoot;
 
     protected override void OnParametersSet()
     {

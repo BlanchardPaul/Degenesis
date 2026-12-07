@@ -38,6 +38,7 @@ services:
       - ASPNETCORE_ENVIRONMENT=Production
       - ASPNETCORE_URLS=http://+:8080
       - ApiBaseUrl=http://api:8080/
+      - PublicApiBaseUrl=https://api.play-degenesis.com/
     depends_on:
       - api
     restart: unless-stopped

@@ -14,7 +14,7 @@ public partial class CharacterAvatarModal
     private IBrowserFile? _imageFile;
     private string? _previewUrl;
 
-    private string ApiRoot => new Uri(Client!.BaseAddress!, "..").GetLeftPart(UriPartial.Authority);
+    private string ApiRoot => PublicApiRoot;
     private string _cacheBuster = Guid.NewGuid().ToString("N");
 
     private string? CurrentAvatarUrl => Character.AvatarName is null

@@ -13,7 +13,7 @@ public partial class RoomCharacterSheet
 
     private string _avatarVersion = Guid.NewGuid().ToString("N");
     private CharacterDisplayDto? _lastAvatarCharacter;
-    private string ApiRoot => new Uri(Client!.BaseAddress!, "..").GetLeftPart(UriPartial.Authority);
+    private string ApiRoot => PublicApiRoot;
     private string? CharacterAvatarUrl => Character?.AvatarName is null || Client?.BaseAddress is null
         ? null
         : $"{ApiRoot}/character-avatars/{Character.AvatarName}?v={_avatarVersion}";

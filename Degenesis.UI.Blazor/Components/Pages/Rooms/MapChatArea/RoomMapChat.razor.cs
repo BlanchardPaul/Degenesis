@@ -84,9 +84,7 @@ public partial class RoomMapChat : IAsyncDisposable
     private string ContextMenuStyle => $"position: fixed; left: {SvgNumber(_contextMenuClientX)}px; top: {SvgNumber(_contextMenuClientY)}px; z-index: 20; min-width: 120px;";
     private static string GetDrawingPoints(IEnumerable<RoomMapPointDto> points)
         => string.Join(" ", points.Select(point => $"{SvgNumber(point.X)},{SvgNumber(point.Y)}"));
-    private string MapImageApiRoot => Client?.BaseAddress is null
-        ? string.Empty
-        : new Uri(Client.BaseAddress, "..").GetLeftPart(UriPartial.Authority);
+    private string MapImageApiRoot => PublicApiRoot;
 
     private List<RoomChatMessageDto> Messages = [];
 

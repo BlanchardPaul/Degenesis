@@ -28,6 +28,14 @@ if (!Uri.TryCreate(apiBaseUrl, UriKind.Absolute, out var apiUri)
 if (!apiUri.AbsoluteUri.EndsWith('/'))
     apiUri = new Uri(apiUri.AbsoluteUri + "/");
 
+var publicApiBaseUrl = builder.Configuration["PublicApiBaseUrl"] ?? apiUri.AbsoluteUri;
+if (!Uri.TryCreate(publicApiBaseUrl, UriKind.Absolute, out var publicApiUri)
+    || (publicApiUri.Scheme != Uri.UriSchemeHttp && publicApiUri.Scheme != Uri.UriSchemeHttps))
+{
+    throw new InvalidOperationException("A valid absolute API URL must be configured in 'PublicApiBaseUrl'.");
+}
+
+builder.Services.AddSingleton(new PublicApiAddress(publicApiUri));
 builder.Services.AddHttpClient("API", client =>
 {
     client.BaseAddress = apiUri;

@@ -18,9 +18,7 @@ public partial class GmRoomMapList
     private bool _isUploading;
     private int _fileUploadKey;
     private string _imageVersion = Guid.NewGuid().ToString("N");
-    private string ApiRoot => Client?.BaseAddress is null
-        ? string.Empty
-        : new Uri(Client.BaseAddress, "..").GetLeftPart(UriPartial.Authority);
+    private string ApiRoot => PublicApiRoot;
 
     protected override async Task OnAuthenticatedInitializedAsync()
     {

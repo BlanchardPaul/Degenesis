@@ -19,7 +19,7 @@ public partial class NpcEditPage
     private HubConnection? hubConnection;
     private Guid npcRoomId;
     private string _avatarVersion = Guid.NewGuid().ToString("N");
-    private string ApiRoot => new Uri(Client!.BaseAddress!, "..").GetLeftPart(UriPartial.Authority);
+    private string ApiRoot => PublicApiRoot;
     private string? NpcAvatarUrl => NPC?.AvatarName is null || Client?.BaseAddress is null
         ? null
         : $"{ApiRoot}/npc-avatars/{NPC.AvatarName}?v={_avatarVersion}";

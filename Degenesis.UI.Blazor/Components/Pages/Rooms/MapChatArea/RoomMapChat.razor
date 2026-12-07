@@ -160,10 +160,13 @@ else
 
                 }
 
-                <MudIconButton Icon="@(isMapsDrawerOpen ? Icons.Material.Filled.KeyboardArrowUp : Icons.Material.Filled.Map)"
-                               Color="Color.Primary"
-                               OnClick="ToggleMapsDrawer"
-                               Style="position: absolute; top: 8px; left: 50%; transform: translateX(-50%); z-index: 1;" />
+                @if (IsGM)
+                {
+                    <MudIconButton Icon="@(isMapsDrawerOpen ? Icons.Material.Filled.KeyboardArrowUp : Icons.Material.Filled.Map)"
+                                   Color="Color.Primary"
+                                   OnClick="ToggleMapsDrawer"
+                                   Style="position: absolute; top: 8px; left: 50%; transform: translateX(-50%); z-index: 1;" />
+                }
 
                 @if (isMapsDrawerOpen)
                 {

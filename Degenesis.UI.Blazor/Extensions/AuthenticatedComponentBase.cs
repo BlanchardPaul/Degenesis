@@ -10,6 +10,11 @@ public abstract class AuthenticatedComponentBase : ComponentBase
     [Inject]
     protected NavigationManager NavigationManager { get; set; } = null!;
 
+    [Inject]
+    protected PublicApiAddress PublicApiAddress { get; set; } = null!;
+
+    protected string PublicApiRoot => PublicApiAddress.Root;
+
     protected HttpClient? Client { get; private set; }
 
     protected string GetDashboardTableUrl(string endpoint)

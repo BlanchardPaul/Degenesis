@@ -19,9 +19,7 @@ public partial class RoomGmNpcList
     private string SearchString { get; set; } = "";
     private List<NPCDto>? _avatarNpcs;
     private string _avatarVersion = Guid.NewGuid().ToString("N");
-    private string ApiRoot => Client?.BaseAddress is null
-        ? string.Empty
-        : new Uri(Client.BaseAddress, "..").GetLeftPart(UriPartial.Authority);
+    private string ApiRoot => PublicApiRoot;
 
     protected override void OnParametersSet()
     {

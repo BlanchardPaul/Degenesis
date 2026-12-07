@@ -49,8 +49,7 @@ public partial class CharacterBasicInfoStep
         if (culture.LogoName is null || Client?.BaseAddress is null)
             return layoutStyle;
 
-        var apiRoot = new Uri(Client.BaseAddress, "..").GetLeftPart(UriPartial.Authority);
-        var imageUrl = $"{apiRoot}/culture-images/{Uri.EscapeDataString(culture.LogoName)}";
+        var imageUrl = $"{PublicApiRoot}/culture-images/{Uri.EscapeDataString(culture.LogoName)}";
         return $"{layoutStyle} background-image:url('{imageUrl}'); background-repeat:no-repeat; background-position:center; background-size:150px 150px;";
     }
 
@@ -67,8 +66,7 @@ public partial class CharacterBasicInfoStep
         if (cult.LogoName is null || Client?.BaseAddress is null)
             return layoutStyle;
 
-        var apiRoot = new Uri(Client.BaseAddress, "..").GetLeftPart(UriPartial.Authority);
-        var logoUrl = $"{apiRoot}/cult-logos/{Uri.EscapeDataString(cult.LogoName)}";
+        var logoUrl = $"{PublicApiRoot}/cult-logos/{Uri.EscapeDataString(cult.LogoName)}";
         return $"{layoutStyle} background-image:url('{logoUrl}'); background-repeat:no-repeat; background-position:center; background-size:150px 150px;";
     }
 
@@ -84,8 +82,7 @@ public partial class CharacterBasicInfoStep
         if (concept.LogoName is null || Client?.BaseAddress is null)
             return layoutStyle;
 
-        var apiRoot = new Uri(Client.BaseAddress, "..").GetLeftPart(UriPartial.Authority);
-        var imageUrl = $"{apiRoot}/concept-images/{Uri.EscapeDataString(concept.LogoName)}";
+        var imageUrl = $"{PublicApiRoot}/concept-images/{Uri.EscapeDataString(concept.LogoName)}";
         return $"{layoutStyle} background-image:url('{imageUrl}'); background-repeat:no-repeat; background-position:center; background-size:150px 150px;";
     }
 }

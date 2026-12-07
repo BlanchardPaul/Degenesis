@@ -14,7 +14,7 @@ public partial class RoomCultRelationshipPage
     [Inject] private AuthenticationStateProvider AuthProvider { get; set; } = default!;
     [Parameter] public Guid IdRoom { get; set; }
     [Parameter] public bool IsGM { get; set; } = false;
-    private string ApiRoot => new Uri(Client!.BaseAddress!, "..").GetLeftPart(UriPartial.Authority);
+    private string ApiRoot => PublicApiRoot;
     private HubConnection? hubConnection;
     private List<CultRelationshipDto>? CultRelationships;
 
