@@ -139,10 +139,16 @@ public partial class CharacterStatsStep
         var total = GetTotalSkillsUsed();
         var current = GetSkillLevel(skillId);
 
-        if (skillId == FocusSkillId && !IsFocusOrientied)
+        if (skillId == FocusSkillId && (!IsFocusOrientied || GetSkillLevel(PrimalSkillId) > 0))
             return true;
 
-        if (skillId == PrimalSkillId && IsFocusOrientied)
+        if (skillId == PrimalSkillId && (IsFocusOrientied || GetSkillLevel(FocusSkillId) > 0))
+            return true;
+
+        if (skillId == FaithSkillId && GetSkillLevel(WillpowerSkillId) > 0)
+            return true;
+
+        if (skillId == WillpowerSkillId && GetSkillLevel(FaithSkillId) > 0)
             return true;
 
         return total >= MaxSkillPoints && current <= 0;
@@ -151,6 +157,18 @@ public partial class CharacterStatsStep
     private void OnSkillValueChanged(Guid skillId, int newValue)
     {
         SetSkillLevel(skillId, newValue);
+
+        if (newValue > 0)
+        {
+            if (skillId == FaithSkillId)
+                SetSkillLevel(WillpowerSkillId, 0);
+            else if (skillId == WillpowerSkillId)
+                SetSkillLevel(FaithSkillId, 0);
+            else if (skillId == FocusSkillId)
+                SetSkillLevel(PrimalSkillId, 0);
+            else if (skillId == PrimalSkillId)
+                SetSkillLevel(FocusSkillId, 0);
+        }
     }
 
     private void ComputeCharacterDerivedStats()

@@ -43,7 +43,7 @@ public partial class RoomCharacterSheet
 
     private bool IsSkillDisabled(CharacterSkillDisplayDto characterSkill)
     {
-        if(Character is null)
+        if (Character is null)
             return false;
 
         if (characterSkill.Name == "PRIMAL" && Character.IsFocusOriented)
@@ -52,14 +52,19 @@ public partial class RoomCharacterSheet
         if (characterSkill.Name == "FOCUS" && !Character.IsFocusOriented)
             return true;
 
-        if (characterSkill.Name == "FAITH" && Character.Skills.First(s => s.Name == "WILLPOWER").Level > 0)
-            return true;
-
-        if (characterSkill.Name == "WILLPOWER" && Character.Skills.First(s => s.Name == "FAITH").Level > 0)
-            return true;
-
-        return false;
+        var opposingSkillName = GetOpposingSkillName(characterSkill.Name);
+        return opposingSkillName is not null &&
+               Character.Skills.First(s => s.Name == opposingSkillName).Level > 0;
     }
+
+    private static string? GetOpposingSkillName(string skillName) => skillName switch
+    {
+        "FAITH" => "WILLPOWER",
+        "WILLPOWER" => "FAITH",
+        "FOCUS" => "PRIMAL",
+        "PRIMAL" => "FOCUS",
+        _ => null
+    };
 
     private async Task OpenAvatarDialog()
     {
@@ -326,6 +331,20 @@ public partial class RoomCharacterSheet
         skill.Level = newValue;
 
         await UpdateCharacterSkill(skill);
+
+        if (newValue > 0)
+        {
+            var opposingSkillName = GetOpposingSkillName(skill.Name);
+            var opposingSkill = opposingSkillName is null
+                ? null
+                : Character.Skills.First(s => s.Name == opposingSkillName);
+
+            if (opposingSkill is not null && opposingSkill.Level > 0)
+            {
+                opposingSkill.Level = 0;
+                await UpdateCharacterSkill(opposingSkill);
+            }
+        }
     }
 
     private async Task UpdateCharacterAttribute(CharacterAttributeDisplayDto attribute)
