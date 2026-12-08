@@ -1,13 +1,13 @@
-﻿<MudPopover Open="true" AnchorOrigin="Origin.CenterRight" TransformOrigin="Origin.CenterRight">
-    <MudPaper Class="pa-4 ma-2" Outlined>
-        <MudStack>
-            <MudStack Row="true" Justify="Justify.SpaceBetween">
+﻿<MudPopover Open="true" AnchorOrigin="Origin.CenterRight" TransformOrigin="Origin.CenterRight" RelativeWidth="@DropdownWidth.Relative">
+    <MudPaper Class="pa-4 ma-2 inventory-detail-popover" Outlined>
+        <div class="inventory-detail-popover-grid">
+            <MudStack Row="true" Justify="Justify.SpaceBetween" Class="inventory-detail-popover-header">
                 <MudText HtmlTag="u" Typo="Typo.h6">@Burn.Name</MudText>
                 <MudIconButton Icon="@Icons.Material.Filled.Close" Color="Color.Primary" OnClick="Close" Class="ml-auto" />
             </MudStack>
 
 
-            <div>
+            <div class="inventory-detail-popover-wide">
                 <MudText HtmlTag="u" Typo="Typo.caption">Description</MudText>
                 <MudText Typo="Typo.body2">@(string.IsNullOrEmpty(Burn.Description) ? "-" : Burn.Description)</MudText>
             </div>
@@ -37,6 +37,6 @@
                 <MudText Typo="Typo.body2">@Burn.PotentCost</MudText>
             </div>
 
-        </MudStack>
+        </div>
     </MudPaper>
 </MudPopover>

@@ -1,7 +1,7 @@
-﻿<MudPopover Open="true" AnchorOrigin="Origin.CenterRight" TransformOrigin="Origin.CenterRight">
-    <MudPaper Class="pa-4 ma-2" Outlined>
-        <MudStack>
-            <MudStack Row="true" Justify="Justify.SpaceBetween">
+﻿<MudPopover Open="true" AnchorOrigin="Origin.CenterRight" TransformOrigin="Origin.CenterRight" RelativeWidth="@DropdownWidth.Relative">
+    <MudPaper Class="pa-4 ma-2 inventory-detail-popover" Style="width:50vw; max-width:calc(100vw - 2rem); max-height:80vh; overflow-y:auto;" Outlined>
+        <div class="inventory-detail-popover-grid">
+            <MudStack Row="true" Justify="Justify.SpaceBetween" Class="inventory-detail-popover-header">
                 <MudText HtmlTag="u" Typo="Typo.h6">@Equipment.Name</MudText>
                 <MudIconButton Icon="@Icons.Material.Filled.Close" Color="Color.Primary" OnClick="Close" Class="ml-auto" />
             </MudStack>
@@ -11,7 +11,7 @@
                 <MudText Typo="Typo.body2">@Equipment.EquipmentType.Name</MudText>
             </div>
 
-            <div>
+            <div class="inventory-detail-popover-wide">
                 <MudText HtmlTag="u" Typo="Typo.caption">Description</MudText>
                 <MudText Typo="Typo.body2">@(string.IsNullOrEmpty(Equipment.Description) ? "-" : Equipment.Description)</MudText>
             </div>
@@ -59,6 +59,6 @@
                     }
                 </MudText>
             </div>
-        </MudStack>
+        </div>
     </MudPaper>
 </MudPopover>

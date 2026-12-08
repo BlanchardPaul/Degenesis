@@ -87,3 +87,41 @@
     white-space: normal;
     overflow-wrap: anywhere;
 }
+
+.inventory-detail-popover {
+    width: 50vw;
+    max-width: calc(100vw - 2rem);
+    max-height: 80vh;
+    overflow-y: auto;
+}
+
+.inventory-detail-popover .mud-typography-caption {
+    font-size: 1.25rem;
+    font-weight: 500;
+    line-height: 1.6;
+    letter-spacing: 0.0075em;
+}
+
+.inventory-detail-popover .mud-typography-body2 {
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.5;
+    letter-spacing: 0.00938em;
+}
+
+.inventory-detail-popover-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 0.75rem 1rem;
+}
+
+.inventory-detail-popover-header,
+.inventory-detail-popover-wide {
+    grid-column: 1 / -1;
+}
+
+@media (max-width: 600px) {
+    .inventory-detail-popover-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

@@ -11,7 +11,8 @@
             <MudTable Bordered Items="@Equipments"
                       Hover="true"
                       Filter="FilterFunc"
-                      Dense="true">
+                      Dense="true"
+                      RowsPerPage="15">
                 <ToolBarContent>
                     <MudTextField @bind-Value="SearchString" Placeholder="Search" Adornment="Adornment.Start" AdornmentIcon="@Icons.Material.Filled.Search" IconSize="Size.Medium" Class="mt-0"></MudTextField>
                 </ToolBarContent>
@@ -22,14 +23,15 @@
                             Name
                         </MudTableSortLabel>
                     </MudTh>
-                    <MudTh>Equipment Type</MudTh>
-                    <MudTh>Description</MudTh>
-                    <MudTh>Effect</MudTh>
-                    <MudTh>Encumbrance</MudTh>
-                    <MudTh>TechLevel</MudTh>
-                    <MudTh>Value</MudTh>
-                    <MudTh>Resources</MudTh>
-                    <MudTh>Cults</MudTh>
+                    <MudTh><MudTableSortLabel SortBy="@((EquipmentDto x) => x.EquipmentType.Name)">Equipment Type</MudTableSortLabel></MudTh>
+                    <MudTh><MudTableSortLabel SortBy="@((EquipmentDto x) => x.Description)">Description</MudTableSortLabel></MudTh>
+                    <MudTh><MudTableSortLabel SortBy="@((EquipmentDto x) => x.Effect)">Effect</MudTableSortLabel></MudTh>
+                    <MudTh><MudTableSortLabel SortBy="@((EquipmentDto x) => x.Encumbrance)">Encumbrance</MudTableSortLabel></MudTh>
+                    <MudTh><MudTableSortLabel SortBy="@((EquipmentDto x) => x.TechLevel)">TechLevel</MudTableSortLabel></MudTh>
+                    <MudTh><MudTableSortLabel SortBy="@((EquipmentDto x) => x.Value)">Value</MudTableSortLabel></MudTh>
+                    <MudTh><MudTableSortLabel SortBy="@((EquipmentDto x) => x.Resources)">Resources</MudTableSortLabel></MudTh>
+                    <MudTh><MudTableSortLabel SortBy='@(new Func<EquipmentDto, object>(x => string.Join(", ", x.Cults.Select(cult => cult.Name))))'>Cults</MudTableSortLabel></MudTh>
+                    <MudTh></MudTh>
                 </HeaderContent>
                 <RowTemplate>
                     <MudTd>@context.Name</MudTd>
@@ -40,25 +42,26 @@
                     <MudTd>@(context.TechLevel == 0 ? "-" : context.TechLevel)</MudTd>
                     <MudTd>@(string.IsNullOrEmpty(context.Value) ? "-" : context.Value)</MudTd>
                     <MudTd>@(string.IsNullOrEmpty(context.Resources) ? "-" : context.Resources)</MudTd>
-                    <MudTd>
-                        <MudTd DataLabel="Cults">
-                            @if (context.Cults != null && context.Cults.Any())
-                            {
-                                @string.Join(", ", context.Cults.Select(bs => bs.Name))
-                            }
-                            else
-                            {
-                                <span> - </span>
-                            }
-                        </MudTd>
+                    <MudTd DataLabel="Cults">
+                        @if (context.Cults != null && context.Cults.Any())
+                        {
+                            @string.Join(", ", context.Cults.Select(bs => bs.Name))
+                        }
+                        else
+                        {
+                            <span> - </span>
+                        }
                     </MudTd>
                     <MudTd>
                         <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="() => AddCharacterEquipment(context.Id)">Add to Character</MudButton>
                     </MudTd>
                 </RowTemplate>
+                <PagerContent>
+                    <MudTablePager PageSizeOptions="@(new int[] { 15 })" />
+                </PagerContent>
             </MudTable>
         }
-    </DialogContent>
+        </DialogContent>
     <DialogActions>
         <MudButton OnClick="Cancel" Color="Color.Secondary">Cancel</MudButton>
     </DialogActions>

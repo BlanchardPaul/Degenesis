@@ -8,10 +8,11 @@
         }
         else
         {
-            <MudTable Bordered Items="@Artifacts" 
+            <MudTable Bordered Items="@Artifacts"
                       Hover="true"
                       Filter="FilterFunc"
-                      Dense="true">
+                      Dense="true"
+                      RowsPerPage="15">
                 <ToolBarContent>
                     <MudTextField @bind-Value="SearchString" Placeholder="Search" Adornment="Adornment.Start" AdornmentIcon="@Icons.Material.Filled.Search" IconSize="Size.Medium" Class="mt-0"></MudTextField>
                 </ToolBarContent>
@@ -22,7 +23,8 @@
                             Name
                         </MudTableSortLabel>
                     </MudTh>
-                    <MudTh>Description</MudTh>
+                    <MudTh><MudTableSortLabel SortBy="@((ArtifactDto x) => x.Description)">Description</MudTableSortLabel></MudTh>
+                    <MudTh></MudTh>
                 </HeaderContent>
                 <RowTemplate>
                     <MudTd DataLabel="Name">@context.Name</MudTd>
@@ -31,9 +33,12 @@
                         <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="() => AddCharacterArtifact(context.Id)">Add to Character</MudButton>
                     </MudTd>
                 </RowTemplate>
+                <PagerContent>
+                    <MudTablePager PageSizeOptions="@(new int[] { 15 })" />
+                </PagerContent>
             </MudTable>
         }
-    </DialogContent>
+        </DialogContent>
     <DialogActions>
         <MudButton OnClick="Cancel" Color="Color.Secondary">Cancel</MudButton>
     </DialogActions>

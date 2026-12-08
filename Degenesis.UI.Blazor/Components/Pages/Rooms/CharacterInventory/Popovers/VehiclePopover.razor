@@ -1,7 +1,7 @@
-﻿<MudPopover Open="true" AnchorOrigin="Origin.CenterRight" TransformOrigin="Origin.CenterRight">
-    <MudPaper Class="pa-4 ma-2" Outlined>
-        <MudStack>
-            <MudStack Row="true" Justify="Justify.SpaceBetween">
+﻿<MudPopover Open="true" AnchorOrigin="Origin.CenterRight" TransformOrigin="Origin.CenterRight" RelativeWidth="@DropdownWidth.Relative">
+    <MudPaper Class="pa-4 ma-2 inventory-detail-popover" Outlined>
+        <div class="inventory-detail-popover-grid">
+            <MudStack Row="true" Justify="Justify.SpaceBetween" Class="inventory-detail-popover-header">
                 <MudText HtmlTag="u" Typo="Typo.h6">@Vehicle.Name</MudText>
                 <MudIconButton Icon="@Icons.Material.Filled.Close" Color="Color.Primary" OnClick="Close" Class="ml-auto" />
             </MudStack>
@@ -11,7 +11,7 @@
                 <MudText Typo="Typo.body2">@Vehicle.VehicleType.Name</MudText>
             </div>
 
-            <div>
+            <div class="inventory-detail-popover-wide">
                 <MudText HtmlTag="u" Typo="Typo.caption">Description</MudText>
                 <MudText Typo="Typo.body2">@(string.IsNullOrEmpty(Vehicle.Description) ? "-" : Vehicle.Description)</MudText>
             </div>
@@ -70,6 +70,6 @@
                 <MudText HtmlTag="u" Typo="Typo.caption">Cults</MudText>
                 <MudText Typo="Typo.body2">@(Vehicle.Cult is null ? "-" : Vehicle.Cult.Name)</MudText>
             </div>
-        </MudStack>
+        </div>
     </MudPaper>
 </MudPopover>

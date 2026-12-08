@@ -46,7 +46,7 @@ else
         <RowTemplate>
             <MudTd>@context.Name</MudTd>
             <MudTd>@(string.IsNullOrEmpty(context.Description) ? "-" : context.Description)</MudTd>
-            <MudTd>@context.WeaponType.Name</MudTd>
+            <MudTd title="@context.WeaponType.Description">@context.WeaponType.Name</MudTd>
             <MudTd>@(string.IsNullOrEmpty(context.Caliber) ? "-" : context.Caliber)</MudTd>
             <MudTd>@(string.IsNullOrEmpty(context.Handling) ? "-" : context.Handling)</MudTd>
             <MudTd>@(string.IsNullOrEmpty(context.Distance) ? "-" : context.Distance)</MudTd>

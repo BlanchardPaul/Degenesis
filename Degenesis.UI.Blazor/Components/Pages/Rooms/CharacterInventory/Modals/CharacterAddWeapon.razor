@@ -11,7 +11,8 @@
             <MudTable Bordered Items="@Weapons"
                       Hover="true"
                       Filter="FilterFunc"
-                      Dense="true">
+                      Dense="true"
+                      RowsPerPage="15">
                 <ToolBarContent>
                     <MudTextField @bind-Value="SearchString" Placeholder="Search" Adornment="Adornment.Start" AdornmentIcon="@Icons.Material.Filled.Search" IconSize="Size.Medium" Class="mt-0"></MudTextField>
                 </ToolBarContent>
@@ -22,25 +23,26 @@
                             Name
                         </MudTableSortLabel>
                     </MudTh>
-                    <MudTh>Description</MudTh>
-                    <MudTh>Type</MudTh>
-                    <MudTh>Caliber</MudTh>
-                    <MudTh>Handling</MudTh>
-                    <MudTh>Distance</MudTh>
-                    <MudTh>Damage</MudTh>
-                    <MudTh>Magazine</MudTh>
-                    <MudTh>Encumbrance</MudTh>
-                    <MudTh>Tech</MudTh>
-                    <MudTh>Slots</MudTh>
-                    <MudTh>Value</MudTh>
-                    <MudTh>Resources</MudTh>
-                    <MudTh>Qualities</MudTh>
-                    <MudTh>Cults</MudTh>
+                    <MudTh><MudTableSortLabel SortBy="@((WeaponDto x) => x.Description)">Description</MudTableSortLabel></MudTh>
+                    <MudTh><MudTableSortLabel SortBy="@((WeaponDto x) => x.WeaponType.Name)">Type</MudTableSortLabel></MudTh>
+                    <MudTh><MudTableSortLabel SortBy="@((WeaponDto x) => x.Caliber)">Caliber</MudTableSortLabel></MudTh>
+                    <MudTh><MudTableSortLabel SortBy="@((WeaponDto x) => x.Handling)">Handling</MudTableSortLabel></MudTh>
+                    <MudTh><MudTableSortLabel SortBy="@((WeaponDto x) => x.Distance)">Distance</MudTableSortLabel></MudTh>
+                    <MudTh><MudTableSortLabel SortBy="@((WeaponDto x) => FormatDamage(x))">Damage</MudTableSortLabel></MudTh>
+                    <MudTh><MudTableSortLabel SortBy="@((WeaponDto x) => x.Magazine)">Magazine</MudTableSortLabel></MudTh>
+                    <MudTh><MudTableSortLabel SortBy="@((WeaponDto x) => x.Encumbrance)">Encumbrance</MudTableSortLabel></MudTh>
+                    <MudTh><MudTableSortLabel SortBy="@((WeaponDto x) => x.TechLevel)">Tech</MudTableSortLabel></MudTh>
+                    <MudTh><MudTableSortLabel SortBy="@((WeaponDto x) => x.Slots)">Slots</MudTableSortLabel></MudTh>
+                    <MudTh><MudTableSortLabel SortBy="@((WeaponDto x) => x.Value)">Value</MudTableSortLabel></MudTh>
+                    <MudTh><MudTableSortLabel SortBy="@((WeaponDto x) => x.Resources)">Resources</MudTableSortLabel></MudTh>
+                    <MudTh><MudTableSortLabel SortBy="@((WeaponDto x) => x.Qualities)">Qualities</MudTableSortLabel></MudTh>
+                    <MudTh><MudTableSortLabel SortBy='@(new Func<WeaponDto, object>(x => string.Join(", ", x.Cults.Select(cult => cult.Name))))'>Cults</MudTableSortLabel></MudTh>
+                    <MudTh></MudTh>
                 </HeaderContent>
                 <RowTemplate>
                     <MudTd>@context.Name</MudTd>
                     <MudTd>@(string.IsNullOrEmpty(context.Description) ? "-" : context.Description)</MudTd>
-                    <MudTd>@context.WeaponType.Name</MudTd>
+                    <MudTd title="@context.WeaponType.Description">@context.WeaponType.Name</MudTd>
                     <MudTd>@(string.IsNullOrEmpty(context.Caliber) ? "-" : context.Caliber)</MudTd>
                     <MudTd>@(string.IsNullOrEmpty(context.Handling) ? "-" : context.Handling)</MudTd>
                     <MudTd>@(string.IsNullOrEmpty(context.Distance) ? "-" : context.Distance)</MudTd>
@@ -57,9 +59,12 @@
                         <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="() => AddCharacterWeapon(context.Id)">Add to Character</MudButton>
                     </MudTd>
                 </RowTemplate>
+                <PagerContent>
+                    <MudTablePager PageSizeOptions="@(new int[] { 15 })" />
+                </PagerContent>
             </MudTable>
         }
-    </DialogContent>
+        </DialogContent>
     <DialogActions>
         <MudButton OnClick="Cancel" Color="Color.Secondary">Cancel</MudButton>
     </DialogActions>

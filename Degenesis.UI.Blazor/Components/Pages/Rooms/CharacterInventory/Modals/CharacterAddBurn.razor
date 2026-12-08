@@ -8,10 +8,11 @@
         }
         else
         {
-            <MudTable Bordered Items="@Burns" 
+            <MudTable Bordered Items="@Burns"
                       Hover="true"
                       Filter="FilterFunc"
-                      Dense="true">
+                      Dense="true"
+                      RowsPerPage="15">
                 <ToolBarContent>
                     <MudTextField @bind-Value="SearchString" Placeholder="Search" Adornment="Adornment.Start" AdornmentIcon="@Icons.Material.Filled.Search" IconSize="Size.Medium" Class="mt-0"></MudTextField>
                 </ToolBarContent>
@@ -22,12 +23,13 @@
                             Name
                         </MudTableSortLabel>
                     </MudTh>
-                    <MudTh>Description</MudTh>
-                    <MudTh>Chakra</MudTh>
-                    <MudTh>Earth Chakra</MudTh>
-                    <MudTh>Effect</MudTh>
-                    <MudTh>Weak Cost</MudTh>
-                    <MudTh>Potent Cost</MudTh>
+                    <MudTh><MudTableSortLabel SortBy="@((BurnDto x) => x.Description)">Description</MudTableSortLabel></MudTh>
+                    <MudTh><MudTableSortLabel SortBy="@((BurnDto x) => x.Chakra)">Chakra</MudTableSortLabel></MudTh>
+                    <MudTh><MudTableSortLabel SortBy="@((BurnDto x) => x.EarthChakra)">Earth Chakra</MudTableSortLabel></MudTh>
+                    <MudTh><MudTableSortLabel SortBy="@((BurnDto x) => x.Effect)">Effect</MudTableSortLabel></MudTh>
+                    <MudTh><MudTableSortLabel SortBy="@((BurnDto x) => x.WeakCost)">Weak Cost</MudTableSortLabel></MudTh>
+                    <MudTh><MudTableSortLabel SortBy="@((BurnDto x) => x.PotentCost)">Potent Cost</MudTableSortLabel></MudTh>
+                    <MudTh></MudTh>
                 </HeaderContent>
                 <RowTemplate>
                     <MudTd DataLabel="Name">@context.Name</MudTd>
@@ -41,9 +43,12 @@
                         <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="() => AddCharacterBurn(context.Id)">Add to Character</MudButton>
                     </MudTd>
                 </RowTemplate>
+                <PagerContent>
+                    <MudTablePager PageSizeOptions="@(new int[] { 15 })" />
+                </PagerContent>
             </MudTable>
         }
-    </DialogContent>
+        </DialogContent>
     <DialogActions>
         <MudButton OnClick="Cancel" Color="Color.Secondary">Cancel</MudButton>
     </DialogActions>

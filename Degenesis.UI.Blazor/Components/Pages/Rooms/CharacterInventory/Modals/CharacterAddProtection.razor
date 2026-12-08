@@ -11,7 +11,8 @@
             <MudTable Bordered Items="@Protections"
                       Hover="true"
                       Filter="FilterFunc"
-                      Dense="true">
+                      Dense="true"
+                      RowsPerPage="15">
                 <ToolBarContent>
                     <MudTextField @bind-Value="SearchString" Placeholder="Search" Adornment="Adornment.Start" AdornmentIcon="@Icons.Material.Filled.Search" IconSize="Size.Medium" Class="mt-0"></MudTextField>
                 </ToolBarContent>
@@ -22,17 +23,18 @@
                             Name
                         </MudTableSortLabel>
                     </MudTh>
-                    <MudTh>Description</MudTh>
-                    <MudTh>Armor</MudTh>
-                    <MudTh>Defense</MudTh>
-                    <MudTh>Attack</MudTh>
-                    <MudTh>Qualities</MudTh>
-                    <MudTh>Slots</MudTh>
-                    <MudTh>Encumbrance</MudTh>
-                    <MudTh>TechLevel</MudTh>
-                    <MudTh>Value</MudTh>
-                    <MudTh>Resources</MudTh>
-                    <MudTh>Cults</MudTh>
+                    <MudTh><MudTableSortLabel SortBy="@((ProtectionDto x) => x.Description)">Description</MudTableSortLabel></MudTh>
+                    <MudTh><MudTableSortLabel SortBy="@((ProtectionDto x) => x.Armor ?? 0)">Armor</MudTableSortLabel></MudTh>
+                    <MudTh><MudTableSortLabel SortBy="@((ProtectionDto x) => x.Defense)">Defense</MudTableSortLabel></MudTh>
+                    <MudTh><MudTableSortLabel SortBy="@((ProtectionDto x) => x.Attack)">Attack</MudTableSortLabel></MudTh>
+                    <MudTh><MudTableSortLabel SortBy="@((ProtectionDto x) => x.Qualities)">Qualities</MudTableSortLabel></MudTh>
+                    <MudTh><MudTableSortLabel SortBy="@((ProtectionDto x) => x.Slots)">Slots</MudTableSortLabel></MudTh>
+                    <MudTh><MudTableSortLabel SortBy="@((ProtectionDto x) => x.Encumbrance)">Encumbrance</MudTableSortLabel></MudTh>
+                    <MudTh><MudTableSortLabel SortBy="@((ProtectionDto x) => x.TechLevel)">TechLevel</MudTableSortLabel></MudTh>
+                    <MudTh><MudTableSortLabel SortBy="@((ProtectionDto x) => x.Value)">Value</MudTableSortLabel></MudTh>
+                    <MudTh><MudTableSortLabel SortBy="@((ProtectionDto x) => x.Resources)">Resources</MudTableSortLabel></MudTh>
+                    <MudTh><MudTableSortLabel SortBy='@(new Func<ProtectionDto, object>(x => string.Join(", ", x.Cults.Select(cult => cult.Name))))'>Cults</MudTableSortLabel></MudTh>
+                    <MudTh></MudTh>
                 </HeaderContent>
                 <RowTemplate>
                     <MudTd>@context.Name</MudTd>
@@ -60,9 +62,12 @@
                         <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="() => AddCharacterProtection(context.Id)">Add to Character</MudButton>
                     </MudTd>
                 </RowTemplate>
+                <PagerContent>
+                    <MudTablePager PageSizeOptions="@(new int[] { 15 })" />
+                </PagerContent>
             </MudTable>
         }
-    </DialogContent>
+        </DialogContent>
     <DialogActions>
         <MudButton OnClick="Cancel" Color="Color.Secondary">Cancel</MudButton>
     </DialogActions>
