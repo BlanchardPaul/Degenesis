@@ -146,21 +146,5 @@ public partial class PotentialPrerequisiteList
     }
 
     private bool FilterFunc(PotentialPrerequisiteDto potentialPrerequisite)
-    {
-        if (string.IsNullOrWhiteSpace(SearchString))
-            return true;
-        if (potentialPrerequisite.AttributeRequired is not null)
-            if (potentialPrerequisite.AttributeRequired.Name.Contains(SearchString, StringComparison.OrdinalIgnoreCase))
-                return true;
-        if (potentialPrerequisite.SkillRequired is not null)
-            if (potentialPrerequisite.SkillRequired.Name.Contains(SearchString, StringComparison.OrdinalIgnoreCase))
-                return true;
-        if (potentialPrerequisite.BackgroundRequired is not null)
-            if (potentialPrerequisite.BackgroundRequired.Name.Contains(SearchString, StringComparison.OrdinalIgnoreCase))
-                return true;
-        if (potentialPrerequisite.RankRequired is not null)
-            if (potentialPrerequisite.RankRequired.Name.Contains(SearchString, StringComparison.OrdinalIgnoreCase))
-                return true;
-        return false;
-    }
+        => MatchesSearch(potentialPrerequisite, SearchString);
 }

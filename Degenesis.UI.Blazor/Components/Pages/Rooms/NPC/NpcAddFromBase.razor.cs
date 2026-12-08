@@ -44,6 +44,5 @@ public partial class NpcAddFromBase
     private void Cancel() => MudDialog.Cancel();
 
     private bool FilterFunc(BaseNPCDto baseNpc)
-        => string.IsNullOrWhiteSpace(SearchString)
-           || baseNpc.Name.Contains(SearchString, StringComparison.OrdinalIgnoreCase);
+        => MatchesSearch(baseNpc, SearchString);
 }

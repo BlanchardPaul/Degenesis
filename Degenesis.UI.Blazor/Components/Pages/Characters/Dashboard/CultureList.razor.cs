@@ -149,11 +149,5 @@ public partial class CultureList
     }
 
     private bool FilterFunc(CultureDto culture)
-    {
-        if (string.IsNullOrWhiteSpace(SearchString))
-            return true;
-        if (culture.Name.Contains(SearchString, StringComparison.OrdinalIgnoreCase))
-            return true;
-        return false;
-    }
+        => MatchesSearch(culture, SearchString);
 }

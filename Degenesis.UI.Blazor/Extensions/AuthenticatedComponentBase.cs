@@ -1,4 +1,7 @@
-﻿using Microsoft.AspNetCore.Components;
+﻿using System.Collections;
+using System.Globalization;
+using System.Reflection;
+using Microsoft.AspNetCore.Components;
 
 namespace Degenesis.UI.Blazor.Extensions;
 
@@ -14,6 +17,74 @@ public abstract class AuthenticatedComponentBase : ComponentBase
     protected PublicApiAddress PublicApiAddress { get; set; } = null!;
 
     protected string PublicApiRoot => PublicApiAddress.Root;
+
+    protected static bool MatchesSearch<T>(T item, string? searchTerm)
+    {
+        if (string.IsNullOrWhiteSpace(searchTerm))
+            return true;
+
+        return MatchesSearchValue(item, searchTerm.Trim(), new HashSet<object>(ReferenceEqualityComparer.Instance), 0);
+    }
+
+    private static bool MatchesSearchValue(object? value, string searchTerm, HashSet<object> visited, int depth)
+    {
+        if (value is null || depth > 5)
+            return false;
+
+        if (value is string text)
+            return text.Contains(searchTerm, StringComparison.OrdinalIgnoreCase);
+
+        var type = value.GetType();
+        if (IsSearchableValue(type))
+        {
+            var displayValue = value is IFormattable formattable
+                ? formattable.ToString(null, CultureInfo.CurrentCulture)
+                : value.ToString();
+            return displayValue?.Contains(searchTerm, StringComparison.OrdinalIgnoreCase) == true;
+        }
+
+        if (!type.IsValueType && !visited.Add(value))
+            return false;
+
+        if (value is IEnumerable values)
+        {
+            foreach (var item in values)
+            {
+                if (MatchesSearchValue(item, searchTerm, visited, depth + 1))
+                    return true;
+            }
+
+            return false;
+        }
+
+        foreach (var property in type.GetProperties(BindingFlags.Instance | BindingFlags.Public))
+        {
+            if (!property.CanRead || property.GetIndexParameters().Length != 0 || IsIdentifier(property.Name))
+                continue;
+
+            if (MatchesSearchValue(property.GetValue(value), searchTerm, visited, depth + 1))
+                return true;
+        }
+
+        return false;
+    }
+
+    private static bool IsSearchableValue(Type type)
+    {
+        type = Nullable.GetUnderlyingType(type) ?? type;
+        return type.IsPrimitive
+            || type.IsEnum
+            || type == typeof(decimal)
+            || type == typeof(DateTime)
+            || type == typeof(DateTimeOffset)
+            || type == typeof(TimeSpan)
+            || type == typeof(DateOnly)
+            || type == typeof(TimeOnly);
+    }
+
+    private static bool IsIdentifier(string propertyName)
+        => propertyName.Equals("Id", StringComparison.OrdinalIgnoreCase)
+            || propertyName.EndsWith("Id", StringComparison.OrdinalIgnoreCase);
 
     protected HttpClient? Client { get; private set; }
 

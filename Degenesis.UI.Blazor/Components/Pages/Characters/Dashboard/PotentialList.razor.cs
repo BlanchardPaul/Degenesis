@@ -157,11 +157,5 @@ public partial class PotentialList
     }
 
     private bool FilterFunc(PotentialDto potential)
-    {
-        if (string.IsNullOrWhiteSpace(SearchString))
-            return true;
-        if (potential.Name.Contains(SearchString, StringComparison.OrdinalIgnoreCase))
-            return true;
-        return false;
-    }
+        => MatchesSearch(potential, SearchString);
 }

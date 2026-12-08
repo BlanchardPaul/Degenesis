@@ -93,11 +93,5 @@ public partial class AttributeList
     }
 
     private bool FilterFunc(AttributeDto attribute)
-    {
-        if (string.IsNullOrWhiteSpace(SearchString))
-            return true;
-        if (attribute.Name.Contains(SearchString, StringComparison.OrdinalIgnoreCase))
-            return true;
-        return false;
-    }
+        => MatchesSearch(attribute, SearchString);
 }

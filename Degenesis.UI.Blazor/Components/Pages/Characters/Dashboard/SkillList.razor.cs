@@ -100,11 +100,5 @@ public partial class SkillList
     }
 
     private bool FilterFunc(SkillDto skill)
-    {
-        if (string.IsNullOrWhiteSpace(SearchString))
-            return true;
-        if (skill.Name.Contains(SearchString, StringComparison.OrdinalIgnoreCase))
-            return true;
-        return false;
-    }
+        => MatchesSearch(skill, SearchString);
 }

@@ -92,11 +92,5 @@ public partial class BackgroundList
     }
 
     private bool FilterFunc(BackgroundDto background)
-    {
-        if (string.IsNullOrWhiteSpace(SearchString))
-            return true;
-        if (background.Name.Contains(SearchString, StringComparison.OrdinalIgnoreCase))
-            return true;
-        return false;
-    }
+        => MatchesSearch(background, SearchString);
 }

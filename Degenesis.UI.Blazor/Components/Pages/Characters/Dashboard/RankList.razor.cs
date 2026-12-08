@@ -151,11 +151,5 @@ public partial class RankList
     }
 
     private bool FilterFunc(RankDto rank)
-    {
-        if (string.IsNullOrWhiteSpace(SearchString))
-            return true;
-        if (rank.Name.Contains(SearchString, StringComparison.OrdinalIgnoreCase))
-            return true;
-        return false;
-    }
+        => MatchesSearch(rank, SearchString);
 }

@@ -52,11 +52,5 @@ public partial class CharacterAddArtifact
     private void Cancel() => MudDialog.Cancel();
 
     private bool FilterFunc(ArtifactDto artifact)
-    {
-        if (string.IsNullOrWhiteSpace(SearchString))
-            return true;
-        if (artifact.Name.Contains(SearchString, StringComparison.OrdinalIgnoreCase))
-            return true;
-        return false;
-    }
+        => MatchesSearch(artifact, SearchString);
 }

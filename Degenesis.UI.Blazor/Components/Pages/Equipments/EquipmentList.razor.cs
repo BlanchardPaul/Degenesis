@@ -125,11 +125,5 @@ public partial class EquipmentList
     }
 
     private bool FilterFunc(EquipmentDto equipment)
-    {
-        if (string.IsNullOrWhiteSpace(SearchString))
-            return true;
-        if (equipment.Name.Contains(SearchString, StringComparison.OrdinalIgnoreCase))
-            return true;
-        return false;
-    }
+        => MatchesSearch(equipment, SearchString);
 }

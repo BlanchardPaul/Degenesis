@@ -80,11 +80,5 @@ public partial class CharacterAddWeapon
     private void Cancel() => MudDialog.Cancel();
 
     private bool FilterFunc(WeaponDto weapon)
-    {
-        if (string.IsNullOrWhiteSpace(SearchString))
-            return true;
-        if (weapon.Name.Contains(SearchString, StringComparison.OrdinalIgnoreCase))
-            return true;
-        return false;
-    }
+        => MatchesSearch(weapon, SearchString);
 }

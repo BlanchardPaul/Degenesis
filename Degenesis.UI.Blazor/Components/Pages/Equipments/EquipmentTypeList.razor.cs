@@ -99,11 +99,5 @@ public partial class EquipmentTypeList
     }
 
     private bool FilterFunc(EquipmentTypeDto equipmentType)
-    {
-        if (string.IsNullOrWhiteSpace(SearchString))
-            return true;
-        if (equipmentType.Name.Contains(SearchString, StringComparison.OrdinalIgnoreCase) == true)
-            return true;
-        return false;
-    }
+        => MatchesSearch(equipmentType, SearchString);
 }

@@ -139,11 +139,5 @@ public partial class ConceptList
     }
 
     private bool FilterFunc(ConceptDto concept)
-    {
-        if (string.IsNullOrWhiteSpace(SearchString))
-            return true;
-        if (concept.Name.Contains(SearchString, StringComparison.OrdinalIgnoreCase))
-            return true;
-        return false;
-    }
+        => MatchesSearch(concept, SearchString);
 }

@@ -52,11 +52,5 @@ public partial class CharacterAddProtection
     private void Cancel() => MudDialog.Cancel();
 
     private bool FilterFunc(ProtectionDto protection)
-    {
-        if (string.IsNullOrWhiteSpace(SearchString))
-            return true;
-        if (protection.Name.Contains(SearchString, StringComparison.OrdinalIgnoreCase))
-            return true;
-        return false;
-    }
+        => MatchesSearch(protection, SearchString);
 }

@@ -99,11 +99,5 @@ public partial class VehicleTypeList
     }
 
     private bool FilterFunc(VehicleTypeDto vehicleType)
-    {
-        if (string.IsNullOrWhiteSpace(SearchString))
-            return true;
-        if (vehicleType.Name.Contains(SearchString, StringComparison.OrdinalIgnoreCase))
-            return true;
-        return false;
-    }
+        => MatchesSearch(vehicleType, SearchString);
 }

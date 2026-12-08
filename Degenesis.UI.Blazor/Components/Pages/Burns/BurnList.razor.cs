@@ -93,11 +93,5 @@ public partial class BurnList : AuthenticatedComponentBase
     }
 
     private bool FilterFunc(BurnDto burn)
-    {
-        if (string.IsNullOrWhiteSpace(SearchString))
-            return true;
-        if (burn.Name.Contains(SearchString, StringComparison.OrdinalIgnoreCase))
-            return true;
-        return false;
-    }
+        => MatchesSearch(burn, SearchString);
 }

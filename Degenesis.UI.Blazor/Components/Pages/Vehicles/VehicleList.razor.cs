@@ -123,11 +123,5 @@ public partial class VehicleList
     }
 
     private bool FilterFunc(VehicleDto vehicle)
-    {
-        if (string.IsNullOrWhiteSpace(SearchString))
-            return true;
-        if (vehicle.Name.Contains(SearchString, StringComparison.OrdinalIgnoreCase))
-            return true;
-        return false;
-    }
+        => MatchesSearch(vehicle, SearchString);
 }

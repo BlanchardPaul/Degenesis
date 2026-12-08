@@ -135,18 +135,5 @@ public partial class RankPrerequisiteList
     }
 
     private bool FilterFunc(RankPrerequisiteDto rankPrerequisite)
-    {
-        if (string.IsNullOrWhiteSpace(SearchString))
-            return true;
-        if (rankPrerequisite.AttributeRequired is not null)
-            if (rankPrerequisite.AttributeRequired.Name.Contains(SearchString, StringComparison.OrdinalIgnoreCase))
-                return true;
-        if (rankPrerequisite.SkillRequired is not null)
-            if (rankPrerequisite.SkillRequired.Name.Contains(SearchString, StringComparison.OrdinalIgnoreCase))
-                return true;
-        if (rankPrerequisite.BackgroundRequired is not null)
-            if (rankPrerequisite.BackgroundRequired.Name.Contains(SearchString, StringComparison.OrdinalIgnoreCase))
-                return true;
-        return false;
-    }
+        => MatchesSearch(rankPrerequisite, SearchString);
 }

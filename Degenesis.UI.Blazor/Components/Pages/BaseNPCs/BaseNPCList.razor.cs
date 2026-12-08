@@ -118,11 +118,5 @@ public partial class BaseNPCList : AuthenticatedComponentBase
     }
 
     private bool FilterFunc(BaseNPCDto npc)
-    {
-        if (string.IsNullOrWhiteSpace(SearchString))
-            return true;
-        if (npc.Name.Contains(SearchString, StringComparison.OrdinalIgnoreCase))
-            return true;
-        return false;
-    }
+        => MatchesSearch(npc, SearchString);
 }

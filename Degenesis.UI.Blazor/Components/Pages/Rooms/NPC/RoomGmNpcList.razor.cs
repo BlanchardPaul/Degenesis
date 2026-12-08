@@ -98,8 +98,7 @@ public partial class RoomGmNpcList
     }
 
     private bool FilterFunc(NPCDto npc)
-    => string.IsNullOrWhiteSpace(SearchString)
-       || npc.Name.Contains(SearchString, StringComparison.OrdinalIgnoreCase);
+        => MatchesSearch(npc, SearchString);
     private static string GetGmNpcUrl(Guid npcId)
     => $"/gm-npc/{npcId}";
 

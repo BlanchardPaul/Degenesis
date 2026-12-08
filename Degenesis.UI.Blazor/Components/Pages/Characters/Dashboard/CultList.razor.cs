@@ -99,13 +99,7 @@ public partial class CultList
     }
 
     private bool FilterFunc(CultDto cult)
-    {
-        if (string.IsNullOrWhiteSpace(SearchString))
-            return true;
-        if (cult.Name.Contains(SearchString, StringComparison.OrdinalIgnoreCase))
-            return true;
-        return false;
-    }
+        => MatchesSearch(cult, SearchString);
 
     private async Task ShowLogoDialog(Guid cultId)
     {

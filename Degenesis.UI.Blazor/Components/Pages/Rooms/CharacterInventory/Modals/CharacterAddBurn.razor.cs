@@ -52,11 +52,5 @@ public partial class CharacterAddBurn
     private void Cancel() => MudDialog.Cancel();
 
     private bool FilterFunc(BurnDto burn)
-    {
-        if (string.IsNullOrWhiteSpace(SearchString))
-            return true;
-        if (burn.Name.Contains(SearchString, StringComparison.OrdinalIgnoreCase))
-            return true;
-        return false;
-    }
+        => MatchesSearch(burn, SearchString);
 }

@@ -97,11 +97,5 @@ public partial class WeaponTypeList
     }
 
     private bool FilterFunc(WeaponTypeDto weaponType)
-    {
-        if (string.IsNullOrWhiteSpace(SearchString))
-            return true;
-        if (weaponType.Name.Contains(SearchString, StringComparison.OrdinalIgnoreCase))
-            return true;
-        return false;
-    }
+        => MatchesSearch(weaponType, SearchString);
 }
