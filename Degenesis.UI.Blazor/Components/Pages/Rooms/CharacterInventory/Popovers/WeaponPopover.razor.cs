@@ -22,7 +22,7 @@ public partial class WeaponPopover
 
         if (weapon.Attribute is not null || weapon.Skill is not null)
         {
-            damageString += $" + (";
+            damageString += weapon.Damage > 0 ? " + (" : "(";
             if (weapon.Attribute is not null) damageString += $"{weapon.Attribute.Abbreviation}";
             if (weapon.Skill is not null)
             {
