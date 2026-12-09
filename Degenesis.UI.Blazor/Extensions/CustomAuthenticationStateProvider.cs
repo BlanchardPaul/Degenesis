@@ -3,17 +3,23 @@ using Microsoft.AspNetCore.Components.Server.ProtectedBrowserStorage;
 using Microsoft.JSInterop;
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
+using System.Security.Cryptography;
+using Microsoft.IdentityModel.Tokens;
 
 namespace Degenesis.UI.Blazor.Extensions;
 
 public class CustomAuthenticationStateProvider : AuthenticationStateProvider
 {
     private readonly ProtectedLocalStorage _protectedLocalStorage;
+    private readonly ILogger<CustomAuthenticationStateProvider> _logger;
     private readonly SemaphoreSlim _tokenUpdateLock = new(1, 1);
 
-    public CustomAuthenticationStateProvider(ProtectedLocalStorage protectedLocalStorage)
+    public CustomAuthenticationStateProvider(
+        ProtectedLocalStorage protectedLocalStorage,
+        ILogger<CustomAuthenticationStateProvider> logger)
     {
         _protectedLocalStorage = protectedLocalStorage;
+        _logger = logger;
     }
 
     public override async Task<AuthenticationState> GetAuthenticationStateAsync()
@@ -27,10 +33,9 @@ public class CustomAuthenticationStateProvider : AuthenticationStateProvider
         await _tokenUpdateLock.WaitAsync();
         try
         {
-            var currentTokenResult = await _protectedLocalStorage.GetAsync<string>("authToken");
-            if (currentTokenResult.Success
-                && !string.IsNullOrEmpty(currentTokenResult.Value)
-                && GetTokenExpiry(currentTokenResult.Value) >= GetTokenExpiry(token))
+            var currentToken = await GetToken();
+            if (!string.IsNullOrEmpty(currentToken)
+                && GetTokenExpiry(currentToken) >= GetTokenExpiry(token))
             {
                 return;
             }
@@ -91,7 +96,29 @@ public class CustomAuthenticationStateProvider : AuthenticationStateProvider
         try
         {
             var tokenResult = await _protectedLocalStorage.GetAsync<string>("authToken");
-            return tokenResult.Success ? tokenResult.Value : null;
+            var token = tokenResult.Success ? tokenResult.Value : null;
+            if (string.IsNullOrEmpty(token))
+                return null;
+
+            if (GetTokenExpiry(token) <= DateTime.UtcNow)
+            {
+                await _protectedLocalStorage.DeleteAsync("authToken");
+                return null;
+            }
+
+            return token;
+        }
+        catch (CryptographicException exception)
+        {
+            _logger.LogWarning(exception, "Stored authentication token cannot be decrypted; removing it and requiring sign-in.");
+            await _protectedLocalStorage.DeleteAsync("authToken");
+            return null;
+        }
+        catch (SecurityTokenException exception)
+        {
+            _logger.LogWarning(exception, "Stored authentication token is invalid; removing it and requiring sign-in.");
+            await _protectedLocalStorage.DeleteAsync("authToken");
+            return null;
         }
         catch (Exception ex) when (IsPrerenderInteropException(ex))
         {

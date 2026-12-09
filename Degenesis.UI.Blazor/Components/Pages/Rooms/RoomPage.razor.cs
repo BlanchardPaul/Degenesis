@@ -37,6 +37,11 @@ public partial class RoomPage
         };
 
         await UpdateUserNameAsync();
+        if (string.IsNullOrEmpty(userName))
+        {
+            NavigationManager.NavigateTo("/login");
+            return;
+        }
 
         var roomResult = await Client!.GetFromJsonAsync<Result<RoomDisplayDto>>($"/rooms/{IdRoom}")
             ?? new Result<RoomDisplayDto> { IsError = true, Error = "Unknown error", Value = null };
