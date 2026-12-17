@@ -12,45 +12,68 @@
     <EditForm Model="@loginModel" OnValidSubmit="HandleLogin">
         <DataAnnotationsValidator />
 
-        <MudTextField @bind-Value="loginModel.UserName" For="@(() => loginModel.UserName)" Label="Username" />
-        <MudTextField @bind-Value="loginModel.Password" For="@(() => loginModel.Password)" Label="Password" InputType="InputType.Password" />
+        <MudTextField @bind-Value="loginModel.UserName"
+                      For="@(() => loginModel.UserName)"
+                      Label="Username" />
 
-        <MudButton ButtonType="ButtonType.Submit" Color="Color.Primary">Login</MudButton>
-        <MudButton Color="Color.Error" OnClick="NavigateToRegister">Register</MudButton>
+        <MudTextField @bind-Value="loginModel.Password"
+                      For="@(() => loginModel.Password)"
+                      Label="Password"
+                      InputType="InputType.Password" />
+
+        <MudButton ButtonType="ButtonType.Submit"
+                   Color="Color.Primary">
+            Login
+        </MudButton>
+
+        <MudButton Color="Color.Error"
+                   OnClick="NavigateToRegister">
+            Register
+        </MudButton>
     </EditForm>
 </div>
 
 <MudGrid Class="mt-8" Spacing="4" Justify="Justify.Center">
 
     <MudItem xs="12" sm="6">
-        <MudStack AlignItems="AlignItems.Center" Justify="Justify.Center">
-            <img src="/imgs/UserManual.png" alt="Omniscient"
-                 style="max-width: 600px; width: 100%; height: auto; display: block; border-radius: 8px;" />
+        <MudStack Class="manual-card"
+                  AlignItems="AlignItems.Center"
+                  Justify="Justify.SpaceBetween">
+
+            <img src="/imgs/UserManual.png"
+                 alt="Omniscient"
+                 class="manual-image" />
 
             <MudButton OnClick="NavigateToManual"
                        Class="mt-4"
                        Style="font-size: 1.6rem; letter-spacing: 0.4rem; color: #e0e0e0; text-transform: uppercase;">
                 User Manual
             </MudButton>
+
         </MudStack>
     </MudItem>
 
     <MudItem xs="12" sm="6">
-        <MudStack AlignItems="AlignItems.Center" Justify="Justify.Center">
-            <img src="/imgs/DegenesisOfficialws.png" alt="Degenesis"
-                 style="max-width: 600px; width: 100%; height: auto; display: block; border-radius: 8px;" />
+        <MudStack Class="manual-card"
+                  AlignItems="AlignItems.Center"
+                  Justify="Justify.SpaceBetween">
+
+            <img src="/imgs/DegenesisOfficialws.png"
+                 alt="Degenesis"
+                 class="manual-image" />
 
             <MudButton OnClick="NavigateToDegenesisOfficialWebsite"
                        Class="mt-4"
                        Style="font-size: 1.6rem; letter-spacing: 0.4rem; color: #e0e0e0; text-transform: uppercase;">
                 Degenesis Official Website
             </MudButton>
+
         </MudStack>
     </MudItem>
 
 </MudGrid>
 
-<MudPaper Class="intellectual-property-notice mt-12 pa-6"
+<MudPaper Class="intellectual-property-notice mt-12 mb-6 pa-6"
           Elevation="0"
           Outlined="true">
 
@@ -85,6 +108,21 @@
 </MudPaper>
 
 <style>
+    .manual-card {
+        height: 100%;
+        min-height: 360px;
+        padding: 8px;
+    }
+
+    .manual-image {
+        width: 100%;
+        max-width: 600px;
+        height: 300px;
+        object-fit: contain;
+        display: block;
+        border-radius: 8px;
+    }
+
     .intellectual-property-notice {
         max-width: 800px;
         margin-left: auto;
@@ -93,5 +131,16 @@
         opacity: 0.75;
         border-color: #33323e !important;
         background-color: transparent;
+    }
+
+    @@media (max-width: 600px) {
+        .manual-card {
+            min-height: auto;
+            padding-bottom: 20px;
+        }
+
+        .manual-image {
+            height: 240px;
+        }
     }
 </style>
