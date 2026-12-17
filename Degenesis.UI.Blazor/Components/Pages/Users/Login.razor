@@ -20,23 +20,35 @@
     </EditForm>
 </div>
 
-<div class="manual-teaser d-flex flex-column align-center justify-center mt-8">
-    <img src="/imgs/UserManual.png" alt="Omniscient"
-         style="max-width: 600px; width: 100%; height: auto; display: block; border-radius: 8px;" />
-    <MudButton OnClick="NavigateToManual" Class="mt-4"
-               Style="font-size: 1.6rem; letter-spacing: 0.4rem; color: #e0e0e0; text-transform: uppercase;">
-        User Manual
-    </MudButton>
-</div>
+<MudGrid Class="mt-8" Spacing="4" Justify="Justify.Center">
 
-<div class="manual-teaser d-flex flex-column align-center justify-center mt-8">
-    <img src="/imgs/DegenesisOfficialws.png" alt="Degenesis"
-         style="max-width: 600px; width: 100%; height: auto; display: block; border-radius: 8px;" />
-    <MudButton OnClick="NavigateToDegenesisOfficialWebsite" Class="mt-4"
-               Style="font-size: 1.6rem; letter-spacing: 0.4rem; color: #e0e0e0; text-transform: uppercase;">
-        Degenesis Official Website
-    </MudButton>
-</div>
+    <MudItem xs="12" sm="6">
+        <MudStack AlignItems="AlignItems.Center" Justify="Justify.Center">
+            <img src="/imgs/UserManual.png" alt="Omniscient"
+                 style="max-width: 600px; width: 100%; height: auto; display: block; border-radius: 8px;" />
+
+            <MudButton OnClick="NavigateToManual"
+                       Class="mt-4"
+                       Style="font-size: 1.6rem; letter-spacing: 0.4rem; color: #e0e0e0; text-transform: uppercase;">
+                User Manual
+            </MudButton>
+        </MudStack>
+    </MudItem>
+
+    <MudItem xs="12" sm="6">
+        <MudStack AlignItems="AlignItems.Center" Justify="Justify.Center">
+            <img src="/imgs/DegenesisOfficialws.png" alt="Degenesis"
+                 style="max-width: 600px; width: 100%; height: auto; display: block; border-radius: 8px;" />
+
+            <MudButton OnClick="NavigateToDegenesisOfficialWebsite"
+                       Class="mt-4"
+                       Style="font-size: 1.6rem; letter-spacing: 0.4rem; color: #e0e0e0; text-transform: uppercase;">
+                Degenesis Official Website
+            </MudButton>
+        </MudStack>
+    </MudItem>
+
+</MudGrid>
 
 <MudPaper Class="intellectual-property-notice mt-12 pa-6"
           Elevation="0"
