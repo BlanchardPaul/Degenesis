@@ -9,7 +9,6 @@ using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
-using SkiaSharp;
 
 namespace Business.NPCs;
 public interface INPCService
@@ -17,6 +16,7 @@ public interface INPCService
     Task<Result<List<NPCDto>>> GetAllByIdRoomAsync(Guid roomId);
     Task<Result<NPCDto>> GetByIdAsync(Guid npcId);
     Task<Result<object>> CreateAsync(Guid baseNPCId, Guid roomId);
+    Task<Result<object>> CreateFromScratchAsync(Guid roomId, NPCDto npcDto);
     Task<Result<object>> UpdateAsync(NPCDto npcDto);
     Task<Result<object>> SetAvatarAsync(Guid npcId, IFormFile file, string userName);
     Task<Result<object>> RemoveAvatarAsync(Guid npcId, string userName);
@@ -79,6 +79,7 @@ public class NPCService(ApplicationDbContext context, IMapper mapper, IRoomBroad
         }
     }
 
+    // Create a new NPC based on a BaseNPC and assign it to a room
     public async Task<Result<object>> CreateAsync(Guid baseNPCId, Guid roomId)
     {
         try
@@ -129,6 +130,59 @@ public class NPCService(ApplicationDbContext context, IMapper mapper, IRoomBroad
         catch (Exception)
         {
             return new Result<object> { IsError = true, Error = "A server error occurred" };
+        }
+    }
+
+    // Create a new NPC from scratch and assign it to a room
+    public async Task<Result<object>> CreateFromScratchAsync(Guid roomId, NPCDto npcDto)
+    {
+        try
+        {
+            var room = await _context.Rooms.FindAsync(roomId);
+            if (room is null)
+                return new Result<object> { IsError = true, Error = "Room not found" };
+
+            var npc = _mapper.Map<NPC>(npcDto);
+
+            npc.Id = Guid.NewGuid();
+            npc.IdRoom = roomId;
+            npc.Room = room;
+
+            var attributes = _context.Attributes;
+
+            foreach (var attribute in attributes)
+            {
+                npc.NPCAttributes.Add(new NPCAttribute
+                {
+                    AttributeId = attribute.Id,
+                    Attribute = attribute,
+                    NPCId = npc.Id
+                });
+            }
+
+            var skills = _context.Skills;
+            foreach (var skill in skills)
+            {
+                npc.NPCSkills.Add(new NPCSkill
+                {
+                    SkillId = skill.Id,
+                    Skill = skill,
+                    NPCId = npc.Id
+                });
+            }
+
+            _context.NPCs.Add(npc);
+            await _context.SaveChangesAsync();
+
+            return new Result<object> { Value = null };
+        }
+        catch
+        {
+            return new Result<object>
+            {
+                IsError = true,
+                Error = "A server error occurred"
+            };
         }
     }
 

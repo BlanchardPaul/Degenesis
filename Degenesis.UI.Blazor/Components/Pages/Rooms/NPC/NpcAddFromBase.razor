@@ -13,6 +13,8 @@
                       Filter="FilterFunc"
                       Dense="true">
                 <ToolBarContent>
+                    <MudButton Variant="Variant.Filled" Color="Color.Primary" Class="mr-4"
+                               OnClick="() => OpenAddNPCFromScratch()">Create an npc from scracth</MudButton>
                     <MudTextField @bind-Value="SearchString"
                                   Placeholder="Search"
                                   Adornment="Adornment.Start"

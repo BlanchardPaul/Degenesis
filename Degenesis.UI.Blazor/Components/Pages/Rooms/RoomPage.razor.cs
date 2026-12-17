@@ -80,7 +80,7 @@ public partial class RoomPage
             await LoadGmCharacters();
             await LoadGmNpcs();
         }
-        else if (room.HasCharacter)
+        else if (room!.HasCharacter)
             await ReloadCharacter();
     }
 

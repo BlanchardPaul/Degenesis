@@ -28,6 +28,12 @@ public static class NPCEndpoints
             return result.IsError ? Results.BadRequest(result) : Results.Created();
         });
 
+        group.MapPost("/room/{roomId:guid}", async ( Guid roomId, NPCDto npcDto, INPCService npcService) =>
+        {
+            var result = await npcService.CreateFromScratchAsync(roomId, npcDto);
+            return result.IsError ? Results.BadRequest(result) : Results.Created();
+        });
+
         group.MapPut("/", async (NPCDto npcDto, INPCService npcService) =>
         {
             var result = await npcService.UpdateAsync(npcDto);

@@ -109,7 +109,7 @@ public partial class RankModal
     private void HandleCultChange(Guid selectedCultureId)
     {
         Rank.CultId = selectedCultureId;
-        SortedRanks = [.. Ranks.Where(r => r.CultId == selectedCultureId)];
+        SortedRanks = [.. Ranks!.Where(r => r.CultId == selectedCultureId)];
         SelectedParentRankIds = [];
         Rank.ParentRankIds = [];
         Rank.ParentRanks = [];
@@ -120,7 +120,7 @@ public partial class RankModal
         var selectedParentIds = (selectedIds ?? []).ToHashSet();
         SelectedParentRankIds = selectedParentIds;
         Rank.ParentRankIds = [.. selectedParentIds];
-        Rank.ParentRanks = [.. Ranks.Where(rank => Rank.ParentRankIds.Contains(rank.Id))];
+        Rank.ParentRanks = [.. Ranks!.Where(rank => Rank.ParentRankIds.Contains(rank.Id))];
         return Task.CompletedTask;
     }
 

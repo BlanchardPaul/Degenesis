@@ -41,6 +41,32 @@ public partial class NpcAddFromBase
         MudDialog.Close(DialogResult.Ok(true));
     }
 
+    private async Task OpenAddNPCFromScratch()
+    {
+        var parameters = new DialogParameters<NpcCreateModal>
+        {
+            { x => x.IdRoom, IdRoom }
+        };
+
+        var options = new DialogOptions
+        {
+            CloseButton = true,
+            MaxWidth = MaxWidth.Medium,
+            FullWidth = true,
+            BackdropClick = false
+        };
+
+        var dialog = await DialogService.ShowAsync<NpcCreateModal>(
+            "Create NPC",
+            parameters,
+            options);
+
+        var result = await dialog.Result;
+
+        if (result is { Canceled: false })
+            MudDialog.Close(DialogResult.Ok(true));
+    }
+
     private void Cancel() => MudDialog.Cancel();
 
     private bool FilterFunc(BaseNPCDto baseNpc)

@@ -41,7 +41,7 @@ public partial class CharacterRankEditPage
         Character = characterResult.Value;
         SelectedRankId = Character.Rank?.Id ?? Guid.Empty;
 
-        var ranksResult = await Client.GetFromJsonAsync<Result<List<RankDto>>>($"/ranks?roomId={RoomId}");
+        var ranksResult = await Client!.GetFromJsonAsync<Result<List<RankDto>>>($"/ranks?roomId={RoomId}");
         if (ranksResult is null || ranksResult.IsError)
         {
             loadError = ranksResult?.Error ?? "Unable to load ranks.";
