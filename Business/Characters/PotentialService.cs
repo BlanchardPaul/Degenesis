@@ -25,8 +25,7 @@ public class PotentialService(ApplicationDbContext context, IMapper mapper) : IP
     {
         try
         {
-            var potentials = await _context.Potentials
-                .OrderBy(p => p.Name)
+            var query = _context.Potentials
                 .Include(p => p.Prerequisites)
                     .ThenInclude(pr => pr.AttributeRequired)
                 .Include(p => p.Prerequisites)
@@ -38,7 +37,9 @@ public class PotentialService(ApplicationDbContext context, IMapper mapper) : IP
                 .Include(p => p.Prerequisites)
                 .Include(p => p.Cult)
                 .OrderBy(p => p.Name)
-                .ToListAsync();
+                .AsQueryable();
+            if (_context.IsGmDashboard) query = query.Where(p => p.IdGm == _context.CurrentUserId);
+            var potentials = await query.ToListAsync();
 
             return new Result<List<PotentialDto>> { Value = _mapper.Map<List<PotentialDto>>(potentials) };
         }

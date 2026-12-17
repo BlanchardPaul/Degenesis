@@ -1,0 +1,34 @@
+﻿@page "/manual-rooms"
+@using Microsoft.AspNetCore.Authorization
+@layout Layout.ManualLayout
+@attribute [AllowAnonymous]
+<h3>User Manual - Rooms</h3>
+
+<MudText Typo="Typo.h5" Class="mt-4">1. Access your rooms</MudText>
+<MudText Typo="Typo.body1">Once logged in, you can access your rooms through the top right navigation menu.</MudText>
+<MudText Typo="Typo.body1">The top part show the rooms you created or you have joined as a player 
+    while the bottom part show the rooms for wich you have an invitation you need to accept or decline</MudText>
+
+<MudText Typo="Typo.h5" Class="mt-4">2. Create a room and invite players</MudText>
+<MudText Typo="Typo.body1">To create a room simply click the CREATE ROOM button on the top left corner.</MudText>
+<MudText Typo="Typo.body1">The room requires a name and you can add a description too. Then click Save.</MudText>
+<MudText Typo="Typo.body1">The rooms you have created have 4 buttons : EDIT, JOIN, INVITE PLAYER, DELETE</MudText>
+<MudText Typo="Typo.body1">EDIT lets you change the name and description of the room.</MudText>
+<MudText Typo="Typo.body1">JOIN lets you access the game interface as the GM.</MudText>
+<MudText Typo="Typo.body1">INVITE PLAYER opens a modal with a unique text field. Enter the name of a player you want to invite and click send. WARNING : it is case sensitive.</MudText>
+<MudText Typo="Typo.body1">DELETE lets you delete the room, it will also delete any characters, NPCs and maps existing in that room.</MudText>
+
+<MudText Typo="Typo.h5" Class="mt-4">3. Accept invitation and character creation</MudText>
+<MudText Typo="Typo.body1">Once you have been invited to a room, you will see the invitation in the bottom part of the navigation menu. Click on the Accept button to join the room.</MudText>
+<MudText Typo="Typo.body1">The rooms you have been invited to have 2 buttons : LEAVE ROOM, CREATE CHARACTER</MudText>
+<MudText Typo="Typo.body1">Once you have created your character 2 new buttons will appear instead of the CREATE CHARACTER : JOIN, DELETE CHARACTER</MudText>
+<MudText Typo="Typo.body1">LEAVE ROOM will delete your character if you had one and remove your access to the room</MudText>
+<MudText Typo="Typo.body1">CREATE CHARACTER will bring you to the character creation interface with 6 steps to validate. At the end of each step click the VALIDATE button and then NEXT</MudText>
+<MudText Typo="Typo.body1"> step 1 : fill in the basic informations for your character (name, age, ...), choose if the character is focus or primal, a culture, a cult and a concept. Availables Cults depend of the chosen Culture</MudText>
+<MudText Typo="Typo.body1"> step 2 : set 10 attributes points and 28 skill points. The previous step will determine the maximum you can allow in each attribute or skill. You can see the max ego, spore infestation, fleshwounds and trauma updated as you fill in the form.</MudText>
+<MudText Typo="Typo.body1"> step 3 : set 4 background points. Max 3 in one field</MudText>
+<MudText Typo="Typo.body1"> step 4 : chose a rank from the ranks tree, most ranks need your character to pass attributes/skills/backgrounds threshold so you won't have a lot unlocked yet.</MudText>
+<MudText Typo="Typo.body1"> step 5 : you can chose one potential to start with.</MudText>
+<MudText Typo="Typo.body1"> step 6 : your character is ready, click the COMPLETE button.</MudText>
+<MudText Typo="Typo.body1">JOIN lets you access the game interface as a player.</MudText>
+<MudText Typo="Typo.body1">DELETE CHARACTER deletes your character but doesn't remove you from the room, you can now create a new character.</MudText>

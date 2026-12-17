@@ -1,6 +1,5 @@
 ﻿using Business.Characters;
 using Degenesis.Shared.DTOs.Characters.CRUD;
-using Microsoft.AspNetCore.Http;
 
 namespace API.Endpoints.Characters;
 public static class CultureEndpoints

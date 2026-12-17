@@ -25,13 +25,15 @@ public class WeaponService(ApplicationDbContext context, IMapper mapper) : IWeap
     {
         try
         {
-            var weapons = await _context.Weapons
+            var query = _context.Weapons
                 .Include(w => w.WeaponType)
                 .Include(w => w.Attribute)
                 .Include(w => w.Skill)
                 .Include(w => w.Cults)
                 .OrderBy(w => w.Name)
-                .ToListAsync();
+                .AsQueryable();
+            if (_context.IsGmDashboard) query = query.Where(w => w.IdGm == _context.CurrentUserId);
+            var weapons = await query.ToListAsync();
             return new Result<List<WeaponDto>> { Value = _mapper.Map<List<WeaponDto>>(weapons) };
         }
         catch (Exception)

@@ -25,13 +25,16 @@ public class BaseNPCService(ApplicationDbContext context, IMapper mapper) : IBas
     {
         try
         {
-            var baseNpcs = await _context.BaseNPCs
+            var query = _context.BaseNPCs
                 .Include(n => n.BaseNPCAttributes)
                     .ThenInclude(na => na.Attribute)
                 .Include(n => n.BaseNPCSkills)
                     .ThenInclude(ns => ns.Skill)
                 .OrderBy(n => n.Name)
-                .ToListAsync();
+                .AsQueryable();
+            if (_context.IsGmDashboard)
+                query = query.Where(n => n.IdGm == _context.CurrentUserId);
+            var baseNpcs = await query.ToListAsync();
             return new Result<List<BaseNPCDto>> { Value = _mapper.Map<List<BaseNPCDto>>(baseNpcs) };
         }
         catch (Exception)

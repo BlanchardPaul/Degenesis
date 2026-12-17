@@ -55,7 +55,7 @@
         <AuthorizeView Roles="Admin">
             <Authorized>
                 <MudDrawer @bind-Open="_drawerOpen" Elevation="2" ClipMode="DrawerClipMode.Always">
-                    <NavMenu />
+                    <DashboardNavMenu />
                 </MudDrawer>
             </Authorized>
         </AuthorizeView>
@@ -65,7 +65,7 @@
         <AuthorizeView Roles="Admin,GameMaster">
             <Authorized>
                 <MudDrawer @bind-Open="_drawerOpen" Elevation="2" ClipMode="DrawerClipMode.Always">
-                    <NavMenu />
+                    <DashboardNavMenu />
                 </MudDrawer>
             </Authorized>
         </AuthorizeView>

@@ -1,0 +1,27 @@
+﻿@page "/manual-charactersheet"
+@using Microsoft.AspNetCore.Authorization
+@layout Layout.ManualLayout
+@attribute [AllowAnonymous]
+
+<h3>User Manual - Character Sheet</h3>
+
+<MudText Typo="Typo.h5" Class="mt-4">1. Overview</MudText>
+<MudText Typo="Typo.body1">The character sheet is displayed the same way for the GM and the player : any change made on one side is immediately reflected on the other.</MudText>
+
+<MudText Typo="Typo.h5" Class="mt-4">2. Identity section</MudText>
+<MudText Typo="Typo.body1">The first section contains the avatar, the general information, the ranks, the XP and the money.</MudText>
+<MudText Typo="Typo.body1">To set an avatar image, click on the circle containing the avatar.</MudText>
+
+<MudText Typo="Typo.h5" Class="mt-4">3. Cult, Culture and Concept</MudText>
+<MudText Typo="Typo.body1">The second section shows the Cult, the Culture and the Concept of the character. These values come from the character creation and cannot be modified afterwards.</MudText>
+
+<MudText Typo="Typo.h5" Class="mt-4">4. Attributes and skills</MudText>
+<MudText Typo="Typo.body1">The third section contains the attributes and the skills.</MudText>
+<MudText Typo="Typo.body1">Increasing or decreasing these stats changes the character's XP accordingly. If there is not enough XP available, it is not possible to level up a stat.</MudText>
+
+<MudText Typo="Typo.h5" Class="mt-4">5. Backgrounds, conditions and potentials</MudText>
+<MudText Typo="Typo.body1">The fourth section contains the backgrounds, the condition monitors (Ego, Spore Infestation, Flesh Wounds, Trauma) and the potentials.</MudText>
+<MudText Typo="Typo.body1">The XP costs to add or upgrade a potential are computed automatically, just like for attributes and skills.</MudText>
+
+<MudText Typo="Typo.h5" Class="mt-4">5. Notes</MudText>
+<MudText Typo="Typo.body1">This is a free text section</MudText>

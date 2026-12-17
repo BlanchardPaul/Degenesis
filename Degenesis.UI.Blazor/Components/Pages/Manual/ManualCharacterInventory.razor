@@ -1,0 +1,17 @@
+﻿@page "/manual-characterinventory"
+@using Microsoft.AspNetCore.Authorization
+@layout Layout.ManualLayout
+@attribute [AllowAnonymous]
+
+<h3>User Manual - Character Inventory</h3>
+
+<MudText Typo="Typo.h5" Class="mt-4">1. Overview</MudText>
+<MudText Typo="Typo.body1">The inventory is displayed the same way for the GM and the player : any change made on one side is immediately reflected on the other, like the character sheet.</MudText>
+
+<MudText Typo="Typo.h5" Class="mt-4">2. One section per item type</MudText>
+<MudText Typo="Typo.body1">The inventory is organized in one section per type of item (weapons, armor, equipment...).</MudText>
+<MudText Typo="Typo.body1">Clicking ADD opens a table listing all the items of that category, with a search field above the table to filter them.</MudText>
+
+<MudText Typo="Typo.h5" Class="mt-4">3. Reading the inventory page</MudText>
+<MudText Typo="Typo.body1">To save space and keep the page readable, the inventory page does not display every detail of an item.</MudText>
+<MudText Typo="Typo.body1">For a detailed view of an item, click on the magnifying glass icon next to it.</MudText>

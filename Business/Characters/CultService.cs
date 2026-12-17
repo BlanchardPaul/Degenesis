@@ -13,7 +13,7 @@ namespace Business.Characters;
 public interface ICultService
 {
     Task<Result<CultDto>> GetCultByIdAsync(Guid id);
-    Task<Result<List<CultDto>>> GetAllCultsAsync();
+    Task<Result<List<CultDto>>> GetAllCultsAsync(bool hideUniversalRule = false);
     Task<Result<object>> CreateCultAsync(CultCreateDto cultCreate);
     Task<Result<object>> UpdateCultAsync(CultDto cult);
     Task<Result<object>> SetCultImageAsync(Guid cultId, IFormFile file);
@@ -57,13 +57,16 @@ public class CultService(ApplicationDbContext context, IMapper mapper,
         }
     }
 
-    public async Task<Result<List<CultDto>>> GetAllCultsAsync()
+    public async Task<Result<List<CultDto>>> GetAllCultsAsync(bool hideUniversalRule = false)
     {
         try
         {
-            var cults = await _context.Cults
+            var query = _context.Cults
                 .Include(c => c.BonusSkills)
-                .ToListAsync();
+                .OrderBy(c => c.Name)
+                .AsQueryable();
+            if (_context.IsGmDashboard && hideUniversalRule) query = query.Where(c => c.IdGm == _context.CurrentUserId);
+            var cults = await query.ToListAsync();
             return new Result<List<CultDto>> { Value = _mapper.Map<List<CultDto>>(cults) };
         }
         catch (Exception)
@@ -87,10 +90,14 @@ public class CultService(ApplicationDbContext context, IMapper mapper,
             }
 
             // Propagate to existing rooms for the playergroup relationships
-            var roomIds = await _context.Rooms.Select(r => r.Id).ToListAsync();
+            var roomIds = await _context.Rooms.Where(r => r.UserRooms.Any(ur =>
+                ur.IsGM && ur.IdApplicationUser == _context.CurrentUserId))
+                .Select(r => r.Id)
+                .ToListAsync();
             _context.RoomCultRelationships.AddRange(roomIds.Select(roomId => new RoomCultRelationship
             {
                 IdCult = cult.Id,
+                Cult = cult,
                 IdRoom = roomId,
                 IsDiscovered = false,
                 Relationship = 0

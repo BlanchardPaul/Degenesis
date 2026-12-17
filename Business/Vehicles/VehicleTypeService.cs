@@ -25,7 +25,10 @@ public class VehicleTypeService(ApplicationDbContext context, IMapper mapper) : 
     {
         try
         {
-            var vehicleTypes = await _context.VehicleTypes.OrderBy(v => v.Name).ToListAsync();
+            var query = _context.VehicleTypes.OrderBy(v => v.Name).AsQueryable();
+            if(_context.IsGmDashboard)
+                query = query.Where(v => v.IdGm == _context.CurrentUserId);
+            var vehicleTypes = await query.ToListAsync();
             return new Result<List<VehicleTypeDto>> { Value = _mapper.Map<List<VehicleTypeDto>>(vehicleTypes) };
         }
         catch (Exception)

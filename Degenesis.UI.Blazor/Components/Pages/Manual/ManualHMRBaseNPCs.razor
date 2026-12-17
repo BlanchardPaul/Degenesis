@@ -1,0 +1,66 @@
+﻿@page "/manual-base-npcs"
+@using Microsoft.AspNetCore.Authorization
+@layout Layout.ManualLayout
+@attribute [AllowAnonymous]
+
+<MudText Typo="Typo.h3">User Manual - Base NPCs</MudText>
+
+<MudText Typo="Typo.h5" Class="mt-4">1. Overview</MudText>
+<MudText Typo="Typo.body1">
+    Base NPCs are templates used to define Non-Player Characters.
+    They contain general information, combat characteristics, equipment,
+    and notes that can be used when managing NPCs during a game.
+</MudText>
+
+<MudText Typo="Typo.h5" Class="mt-4">2. Name and General Information</MudText>
+<MudText Typo="Typo.body1">
+    The Name field defines the NPC's name.
+    The following fields can be used to describe the NPC's characteristics:
+</MudText>
+<MudText Typo="Typo.body1">
+    <b>Initiative:</b> Defines the NPC's initiative.
+</MudText>
+<MudText Typo="Typo.body1">
+    <b>Specialty:</b> Describes the NPC's specialty.
+</MudText>
+
+<MudText Typo="Typo.h5" Class="mt-4">3. Combat Characteristics</MudText>
+<MudText Typo="Typo.body1">
+    These fields describe the NPC's combat capabilities:
+</MudText>
+<MudText Typo="Typo.body1">
+    <b>Attack:</b> Defines the NPC's attack characteristics.
+</MudText>
+<MudText Typo="Typo.body1">
+    <b>Defense:</b> Defines the NPC's defensive characteristics.
+</MudText>
+<MudText Typo="Typo.body1">
+    <b>Movement:</b> Describes the NPC's movement capabilities.
+</MudText>
+<MudText Typo="Typo.body1">
+    <b>Armor:</b> Specifies the NPC's armor.
+</MudText>
+
+<MudText Typo="Typo.h5" Class="mt-4">4. Equipment, Condition and Notes</MudText>
+<MudText Typo="Typo.body1">
+    <b>Equipment:</b> Describes the equipment carried or used by the NPC.
+</MudText>
+<MudText Typo="Typo.body1">
+    <b>Condition:</b> Provides information about the NPC's current condition.
+</MudText>
+<MudText Typo="Typo.body1">
+    <b>Notes:</b> Allows you to record any additional information about the NPC.
+</MudText>
+
+
+<MudText Typo="Typo.h5" Class="mt-4">6. NPC Attributes and Skills - DETAILS</MudText>
+<MudText Typo="Typo.body1">
+    After creating a Base NPC, you can access its detailed statistics
+    using the DETAILS button.
+    This opens a separate dialog where you can configure the NPC's Attributes and Skills.
+</MudText>
+<MudText Typo="Typo.body1">
+    Attributes and Skills are displayed together.
+    Each Attribute is shown with its associated Skills underneath it.
+    Skills are grouped according to their corresponding Attribute.
+</MudText>

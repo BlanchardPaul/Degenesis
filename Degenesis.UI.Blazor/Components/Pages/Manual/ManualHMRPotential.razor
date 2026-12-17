@@ -1,0 +1,11 @@
+﻿@page "/manual-potentials"
+@using Microsoft.AspNetCore.Authorization
+@layout Layout.ManualLayout
+@attribute [AllowAnonymous]
+
+<h3>User Manual - Home made potentials</h3>
+
+<MudText Typo="Typo.h5" Class="mt-4">Make you own potentials</MudText>
+<MudText Typo="Typo.body1">The "Character must be Primal" ans "Character must be Focus" are mutually exclusive but both can be left unchecked. If checked, the potential becomes available only for characters with the right archetype</MudText>
+<MudText Typo="Typo.body1">The "Cult (optionnal)" field limits the potential to one Cult, the potential won't appear in potential selection of characters not of this cult.</MudText>
+<MudText Typo="Typo.body1">The "Prerequisites" field allow you to render a potential available to characters only if they meet criterias you have selected. It can be Attribute+Skill or a Background above a value or the character must have a certain Rank</MudText>

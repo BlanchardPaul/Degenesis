@@ -1,0 +1,73 @@
+﻿@page "/manual-vehicles"
+@using Microsoft.AspNetCore.Authorization
+@layout Layout.ManualLayout
+@attribute [AllowAnonymous]
+
+<MudText Typo="Typo.h3">User Manual - Vehicles</MudText>
+
+<MudText Typo="Typo.h5" Class="mt-4">1. Overview</MudText>
+<MudText Typo="Typo.body1">
+    Vehicles represent the different means of transportation available in the game.
+    Each Vehicle has its own performance, defensive characteristics, technical level,
+    and associated Vehicle Type.
+</MudText>
+
+<MudText Typo="Typo.h5" Class="mt-4">2. Name and Description</MudText>
+<MudText Typo="Typo.body1">
+    The Name field defines the name of the Vehicle and is required.
+    The Description field provides additional information about the Vehicle.
+</MudText>
+
+<MudText Typo="Typo.h5" Class="mt-4">3. Performance</MudText>
+<MudText Typo="Typo.body1">
+    The following fields define the Vehicle's performance:
+</MudText>
+<MudText Typo="Typo.body1">
+    <b>Max Speed:</b> Defines the maximum speed the Vehicle can reach.
+</MudText>
+<MudText Typo="Typo.body1">
+    <b>Acceleration:</b> Indicates the Vehicle's acceleration. For boats and ships, this value may be in Rounds.
+</MudText>
+<MudText Typo="Typo.body1">
+    <b>Brake:</b> Defines the Vehicle's braking capability. For boats and ships, this value may be in Rounds.
+</MudText>
+
+<MudText Typo="Typo.h5" Class="mt-4">4. Defensive and Structural Properties</MudText>
+<MudText Typo="Typo.body1">
+    These fields describe the Vehicle's protection and structural condition:
+</MudText>
+<MudText Typo="Typo.body1">
+    <b>Armor:</b> Defines the Vehicle's armor value.
+</MudText>
+<MudText Typo="Typo.body1">
+    <b>Body/Flesh:</b> Defines the Vehicle's Body/Flesh value.
+</MudText>
+<MudText Typo="Typo.body1">
+    <b>Structure/Trauma:</b> Defines the Vehicle's Structure/Trauma value.
+</MudText>
+
+<MudText Typo="Typo.h5" Class="mt-4">5. Additional Properties</MudText>
+<MudText Typo="Typo.body1">
+    <b>Tech Level:</b> Indicates the technological level of the Vehicle.
+</MudText>
+<MudText Typo="Typo.body1">
+    <b>Slots:</b> Indicates the number of slots the Vehicle has for attachments.
+</MudText>
+<MudText Typo="Typo.body1">
+    <b>Value:</b> Defines the Vehicle's value.
+</MudText>
+<MudText Typo="Typo.body1">
+    <b>Resources:</b> Represent the resources level required to have access to the equipment when it belongs to a specific Cult.
+</MudText>
+
+<MudText Typo="Typo.h5" Class="mt-4">6. Vehicle Type</MudText>
+<MudText Typo="Typo.body1">
+    The Vehicle Type field associates the Vehicle with an existing Vehicle Type.
+</MudText>
+
+<MudText Typo="Typo.h5" Class="mt-4">7. Cult</MudText>
+<MudText Typo="Typo.body1">
+    The Cult field allows you to associate the Vehicle with a Cult.
+    This field is optional: you can select a Cult or choose None if the Vehicle
+    is not associated with any particular Cult.
+</MudText>

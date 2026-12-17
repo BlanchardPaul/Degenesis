@@ -24,11 +24,13 @@ public class EquipmentService(ApplicationDbContext context, IMapper mapper) : IE
     {
         try
         {
-            var equipments = await _context.Equipments
+            var query = _context.Equipments
                 .Include(e => e.EquipmentType)
                 .Include(e => e.Cults)
                 .OrderBy(e => e.Name)
-                .ToListAsync();
+                .AsQueryable();
+            if (_context.IsGmDashboard) query = query.Where(e => e.IdGm == _context.CurrentUserId);
+            var equipments = await query.ToListAsync();
             return new Result<List<EquipmentDto>> { Value = _mapper.Map<List<EquipmentDto>>(equipments) };
         }
         catch (Exception)

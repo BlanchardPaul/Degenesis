@@ -1,0 +1,20 @@
+﻿@page "/manual-weapon-types"
+@using Microsoft.AspNetCore.Authorization
+@layout Layout.ManualLayout
+@attribute [AllowAnonymous]
+
+<MudText Typo="Typo.h3">User Manual - Weapon Types</MudText>
+
+<MudText Typo="Typo.h5" Class="mt-4">1. Overview</MudText>
+<MudText Typo="Typo.body1">
+    Weapon Types are used to categorize Weapons.
+    Each Weapon is associated with a Weapon Type, allowing Weapons
+    to be grouped according to their category.
+</MudText>
+
+<MudText Typo="Typo.h5" Class="mt-4">2. Name and Description</MudText>
+<MudText Typo="Typo.body1">
+    The Name field defines the name of the Weapon Type and is required.
+    When hovering the mouse over the Weapon Type field in inventories, a tooltip displays the Description of the selected Weapon Type.
+    Useful for putting the action rolls corresponding to the Weapon Type (example : AGI+Projectiles for Handguns).
+</MudText>

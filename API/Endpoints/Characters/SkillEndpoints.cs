@@ -10,9 +10,9 @@ public static class SkillEndpoints
     {
         var group = app.MapGroup("/skills").WithTags("Skills").RequireAuthorization();
 
-        group.MapGet("/", async (ISkillService service) =>
+        group.MapGet("/", async (ISkillService service, bool hideUniversalRule = false) =>
         {
-            var result = await service.GetAllSkillsAsync();
+            var result = await service.GetAllSkillsAsync(hideUniversalRule);
             return result.IsError ? Results.BadRequest(result) : Results.Ok(result);
         });
 

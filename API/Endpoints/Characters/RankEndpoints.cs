@@ -10,9 +10,9 @@ public static class RankEndpoints
     {
         var group = app.MapGroup("/ranks").WithTags("Ranks").RequireAuthorization();
 
-        group.MapGet("/", async (IRankService service) =>
+        group.MapGet("/", async (IRankService service, bool hideUniversalRule = false) =>
         {
-            var result = await service.GetAllRanksAsync();
+            var result = await service.GetAllRanksAsync(hideUniversalRule);
             return result.IsError ? Results.BadRequest(result) : Results.Ok(result);
         });
 

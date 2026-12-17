@@ -1,0 +1,20 @@
+﻿@page "/manual-vehicle-types"
+@using Microsoft.AspNetCore.Authorization
+@layout Layout.ManualLayout
+@attribute [AllowAnonymous]
+
+<MudText Typo="Typo.h3">User Manual - Vehicle Types</MudText>
+
+<MudText Typo="Typo.h5" Class="mt-4">1. Overview</MudText>
+<MudText Typo="Typo.body1">
+    Vehicle Types are used to categorize Vehicles.
+    Each Vehicle is associated with a Vehicle Type, allowing Vehicles
+    to be grouped according to their category.
+</MudText>
+
+<MudText Typo="Typo.h5" Class="mt-4">2. Name and Description</MudText>
+<MudText Typo="Typo.body1">
+    The Name field defines the name of the Vehicle Type and is required.
+    The Description field provides additional information about the category
+    and can be used to explain which kinds of Vehicles belong to it.
+</MudText>

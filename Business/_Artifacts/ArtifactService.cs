@@ -24,7 +24,9 @@ public class ArtifactService(ApplicationDbContext context, IMapper mapper) : IAr
     {
         try
         {
-            var artifacts = await _context.Artifacts.OrderBy(a => a.Name).ToListAsync();
+            var query = _context.Artifacts.OrderBy(a => a.Name).AsQueryable();
+            if (_context.IsGmDashboard) query = query.Where(a => a.IdGm == _context.CurrentUserId);
+            var artifacts = await query.ToListAsync();
             return new Result<List<ArtifactDto>> { Value = _mapper.Map<List<ArtifactDto>>(artifacts) };
         }
         catch (Exception)

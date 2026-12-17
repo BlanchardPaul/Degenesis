@@ -1,0 +1,38 @@
+﻿@page "/manual-skills"
+@using Microsoft.AspNetCore.Authorization
+@layout Layout.ManualLayout
+@attribute [AllowAnonymous]
+
+<MudText Typo="Typo.h3">User Manual - Skills</MudText>
+
+<MudText Typo="Typo.h5" Class="mt-4">1. Overview</MudText>
+<MudText Typo="Typo.body1">
+    Skills represent the different abilities a character can develop.
+    Each Skill is associated with an Attribute, which determines the Attribute
+    it belongs to.
+</MudText>
+
+<MudText Typo="Typo.h5" Class="mt-4">2. Name and Description</MudText>
+<MudText Typo="Typo.body1">
+    The Name field defines the name of the Skill.
+    The Description field provides additional information about what the Skill
+    represents and how it is used within the game.
+</MudText>
+
+<MudText Typo="Typo.h5" Class="mt-4">3. Abbreviation</MudText>
+<MudText Typo="Typo.body1">
+    The Abbreviation field defines a shortened version of the Skill's name.
+    This can be used wherever a more compact label is needed.
+</MudText>
+
+<MudText Typo="Typo.h5" Class="mt-4">4. Attribute</MudText>
+<MudText Typo="Typo.body1">
+    The Attribute field determines which Attribute the Skill belongs to.
+    You must select an Attribute for each Skill.
+</MudText>
+
+<MudText Typo="Typo.body1">
+    This association is important when creating prerequisites:
+    when a prerequisite combines an Attribute and a Skill,
+    only Skills belonging to the selected Attribute are available.
+</MudText>

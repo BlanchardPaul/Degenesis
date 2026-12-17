@@ -1,0 +1,88 @@
+﻿@page "/manual-weapons"
+@using Microsoft.AspNetCore.Authorization
+@layout Layout.ManualLayout
+@attribute [AllowAnonymous]
+
+<MudText Typo="Typo.h3">User Manual - Weapons</MudText>
+
+<MudText Typo="Typo.h5" Class="mt-4">1. Overview</MudText>
+<MudText Typo="Typo.body1">
+    Weapons represent the different offensive equipment available to characters.
+    Each Weapon defines its combat characteristics, associated Attributes or Skills,
+    and other properties such as its technological level and encumbrance.
+</MudText>
+
+<MudText Typo="Typo.h5" Class="mt-4">2. Name and Description</MudText>
+<MudText Typo="Typo.body1">
+    The Name field defines the name of the Weapon and is required.
+    The Description field provides additional information about the Weapon.
+</MudText>
+
+<MudText Typo="Typo.h5" Class="mt-4">3. Combat Characteristics</MudText>
+<MudText Typo="Typo.body1">
+    The following fields describe the Weapon's combat characteristics:
+</MudText>
+<MudText Typo="Typo.body1">
+    <b>Caliber:</b> Specifies the Weapon's caliber.
+</MudText>
+<MudText Typo="Typo.body1">
+    <b>Handling:</b> Defines the Weapon's handling characteristics (bonus/malus to action roll).
+</MudText>
+<MudText Typo="Typo.body1">
+    <b>Distance:</b> Indicates the Weapon's range.
+</MudText>
+<MudText Typo="Typo.body1">
+    <b>Damage:</b> Defines the damage dealt by the Weapon.
+</MudText>
+<MudText Typo="Typo.body1">
+    <b>Magazine:</b> Indicates the Weapon's magazine capacity.
+</MudText>
+
+<MudText Typo="Typo.h5" Class="mt-4">4. Attribute and Skill</MudText>
+<MudText Typo="Typo.body1">
+    If the weapon's damages depend on a specific Attribute and/or Skill, the Attribute and Skill fields allow you to associate the Weapon with an
+    Attribute and/or Skill.
+    Both fields are optional and can be set to None.
+</MudText>
+<MudText Typo="Typo.body1">
+    <b>Character attribute modifier:</b> Defines an optional numeric modifier
+    associated with the character's Attribute and/or Skill when using this Weapon.
+</MudText>
+
+<MudText Typo="Typo.body1">
+    <b>Example 1:</b> A scimitar deals 6+(Force Attribute/2) damage. Enter 6 in the damage field, select Force in the Skill Field and 2 in the Character attribute modifier field.
+    <b>Example 2:</b> A Crossbow deals 10 damage. Enter 10 in the damage field and leave the Skill and Character attribute modifier fields empty.
+</MudText>
+
+<MudText Typo="Typo.h5" Class="mt-4">5. Additional Properties</MudText>
+<MudText Typo="Typo.body1">
+    <b>Encumbrance:</b> Defines how much the Weapon contributes to a character's encumbrance.
+</MudText>
+<MudText Typo="Typo.body1">
+    <b>Tech Level:</b> Indicates the technological level of the Weapon.
+</MudText>
+<MudText Typo="Typo.body1">
+    <b>Slots:</b> Indicates the number of slots the Weapon has for attachments.
+</MudText>
+<MudText Typo="Typo.body1">
+    <b>Value:</b> Defines the Weapon's value.
+</MudText>
+<MudText Typo="Typo.body1">
+    <b>Resources:</b> Represent the resources level required to have access to the equipment when it belongs to a specific Cult.
+</MudText>
+<MudText Typo="Typo.body1">
+    <b>Qualities:</b> Lists the qualities associated with the Weapon.
+</MudText>
+
+<MudText Typo="Typo.h5" Class="mt-4">6. Weapon Type</MudText>
+<MudText Typo="Typo.body1">
+    The Weapon Type field associates the Weapon with an existing Weapon Type.
+    When hovering the mouse over the Weapon Type field in inventories, a tooltip displays the description of the selected Weapon Type.
+    Useful for putting the action rolls corresponding to the Weapon Type (example : AGI+Projectiles for Handguns).
+</MudText>
+
+<MudText Typo="Typo.h5" Class="mt-4">7. Cults</MudText>
+<MudText Typo="Typo.body1">
+    The Cults field allows you to associate one or more Cults with the Weapon.
+    You can select multiple Cults from the list.
+</MudText>

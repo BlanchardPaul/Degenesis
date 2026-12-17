@@ -9,9 +9,9 @@ public static class AttributeEndpoints
     {
         var group = app.MapGroup("/attributes").WithTags("Attributes").RequireAuthorization();
 
-        group.MapGet("/", async (IAttributeService service) =>
+        group.MapGet("/", async (IAttributeService service, bool hideUniversalRule = false) =>
         {
-            var result = await service.GetAllAttributesAsync();
+            var result = await service.GetAllAttributesAsync(hideUniversalRule);
             return result.IsError ? Results.BadRequest(result) : Results.Ok(result);
         });
 

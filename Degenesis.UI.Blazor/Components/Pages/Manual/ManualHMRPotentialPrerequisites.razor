@@ -1,0 +1,40 @@
+﻿@page "/manual-potential-prerequisites"
+@using Microsoft.AspNetCore.Authorization
+@layout Layout.ManualLayout
+@attribute [AllowAnonymous]
+
+<MudText Typo="Typo.h3">User Manual - Potential Prerequisites</MudText>
+
+<MudText Typo="Typo.h5" Class="mt-4">1. Overview</MudText>
+<MudText Typo="Typo.body1">
+    Potential prerequisites define the conditions a character must meet before being allowed to select a potential.
+    They can be based on attributes and skills, backgrounds, or an existing rank.
+</MudText>
+
+<MudText Typo="Typo.h5" Class="mt-4">2. Attribute and Skill Prerequisite (Default)</MudText>
+<MudText Typo="Typo.body1">
+    By default, a prerequisite is based on the sum of an attribute and a skill.
+    The character must have a combined value greater than or equal to the required value to unlock the potential.
+</MudText>
+<MudText Typo="Typo.body1">
+    For example, if the prerequisite requires an Attribute + Skill value of 8,
+    a character with an attribute of 5 and a skill of 3 will meet the requirement.
+</MudText>
+
+<MudText Typo="Typo.h5" Class="mt-4">3. Background Prerequisite</MudText>
+<MudText Typo="Typo.body1">
+    Check the "Is Background Prerequisite" checkbox to use a background instead of an attribute and skill.
+</MudText>
+<MudText Typo="Typo.body1">
+    In this case, the character must have the selected background at a level greater than or equal to the required value.
+</MudText>
+
+<MudText Typo="Typo.h5" Class="mt-4">4. Rank Prerequisite</MudText>
+<MudText Typo="Typo.body1">
+    Check the "Is rank prerequisite" checkbox to require the character to already possess a specific rank.
+</MudText>
+<MudText Typo="Typo.body1">
+    The character must have the selected rank to be allowed to select the potential.
+    If the character does not possess this rank, the potential will remain unavailable,
+    regardless of whether the other prerequisites are met.
+</MudText>

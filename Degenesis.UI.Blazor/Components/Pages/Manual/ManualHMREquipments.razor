@@ -1,0 +1,55 @@
+﻿@page "/manual-equipments"
+@using Microsoft.AspNetCore.Authorization
+@layout Layout.ManualLayout
+@attribute [AllowAnonymous]
+
+<MudText Typo="Typo.h3">User Manual - Equipments</MudText>
+
+<MudText Typo="Typo.h5" Class="mt-4">1. Overview</MudText>
+<MudText Typo="Typo.body1">
+    Equipments represent the items that characters can own and use during their adventures.
+    Each Equipment can define its properties, effects, technical level, and the Cults
+    associated with it.
+</MudText>
+
+<MudText Typo="Typo.h5" Class="mt-4">2. Name and Description</MudText>
+<MudText Typo="Typo.body1">
+    The Name field defines the name of the Equipment and is required.
+    The Description field provides additional information about the item.
+</MudText>
+
+<MudText Typo="Typo.h5" Class="mt-4">3. Effect</MudText>
+<MudText Typo="Typo.body1">
+    The Effect field describes any special effect or gameplay impact associated with the Equipment.
+</MudText>
+
+<MudText Typo="Typo.h5" Class="mt-4">4. Equipment Properties</MudText>
+<MudText Typo="Typo.body1">
+    Several fields can be used to define the Equipment's properties:
+</MudText>
+<MudText Typo="Typo.body1">
+    <b>Encumbrance:</b> Defines how much the Equipment contributes to a character's encumbrance.
+</MudText>
+<MudText Typo="Typo.body1">
+    <b>Tech Level:</b> Indicates the technological level of the Equipment.
+</MudText>
+<MudText Typo="Typo.body1">
+    <b>Value:</b> Defines the item's value.
+</MudText>
+<MudText Typo="Typo.body1">
+    <b>Slots Taken:</b> Indicates how many slots the Equipment occupies in an armor or weapon.
+</MudText>
+<MudText Typo="Typo.body1">
+    <b>Resources:</b> Represent the resources level required to have access to the equipment when it belongs to a specific Cult.
+</MudText>
+
+<MudText Typo="Typo.h5" Class="mt-4">5. Equipment Type</MudText>
+<MudText Typo="Typo.body1">
+    The Equipment Type field associates the Equipment with an existing Equipment Type.
+</MudText>
+
+<MudText Typo="Typo.h5" Class="mt-4">6. Cults</MudText>
+<MudText Typo="Typo.body1">
+    The Cults field allows you to associate one or more Cults with the Equipment.
+    You can select multiple Cults from the list.
+</MudText>

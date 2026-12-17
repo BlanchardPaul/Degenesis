@@ -25,12 +25,14 @@ public class PotentialPrerequisiteService(ApplicationDbContext context, IMapper 
     {
         try
         {
-            var prerequisites = await _context.PotentialPrerequisites
+            var query = _context.PotentialPrerequisites
                 .Include(pp => pp.AttributeRequired)
                 .Include(pp => pp.SkillRequired)
                 .Include(pp => pp.BackgroundRequired)
-            .Include(pp => pp.RankRequired)
-            .ToListAsync();
+                .Include(pp => pp.RankRequired)
+                .AsQueryable();
+            if (_context.IsGmDashboard) query = query.Where(pp => pp.IdGm == _context.CurrentUserId);
+            var prerequisites = await query.ToListAsync();
 
             return new Result<List<PotentialPrerequisiteDto>> { Value = _mapper.Map<List<PotentialPrerequisiteDto>>(prerequisites) };
         }

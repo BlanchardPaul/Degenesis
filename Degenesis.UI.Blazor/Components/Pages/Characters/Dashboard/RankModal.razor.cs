@@ -12,14 +12,23 @@ public partial class RankModal
     [Parameter] public RankDto Rank { get; set; } = new();
     [Parameter] public List<CultDto> Cults { get; set; } = [];
     [Parameter] public List<RankPrerequisiteDto> RankPrerequisites { get; set; } = [];
-    [Parameter] public List<RankDto> Ranks { get; set; } = [];
+    public List<RankDto>? Ranks { get; set; } = null;
     public List<RankDto> SortedRanks { get; set; } = [];
     private HashSet<Guid> SelectedPrerequisiteIds { get; set; } = [];
     private IReadOnlyCollection<Guid> SelectedParentRankIds { get; set; } = [];
     private int SelectedPrerequisiteGroupIndex { get; set; }
 
-    protected override void OnParametersSet()
+    protected override async Task OnAuthenticatedInitializedAsync()
     {
+        var rankResult = await Client!.GetFromJsonAsync<Result<List<RankDto>>>(GetDashboardTableUrl("/ranks")) ?? new Result<List<RankDto>> { IsError = true, Error = "Unknown error" };
+        if (rankResult.IsError)
+        {
+            Snackbar.Add($"Error loading ranks: {rankResult.Error}", Severity.Error);
+            Ranks = [];
+        }
+        else
+            Ranks = rankResult.Value ?? [];
+
         Rank.PrerequisiteGroups ??= [];
         Rank.ParentRankIds ??= [];
         SelectedPrerequisiteIds = [.. Rank.PrerequisiteGroups.SelectMany(group => group.Conditions).Select(condition => condition.Id)];
@@ -32,7 +41,6 @@ public partial class RankModal
         }
 
         SortedRanks = [.. Ranks.Where(r => r.CultId == Rank.CultId)];
-
     }
 
     private Task<IEnumerable<RankPrerequisiteDto>> SearchRankPrerequisites(string? searchText, CancellationToken cancellationToken)

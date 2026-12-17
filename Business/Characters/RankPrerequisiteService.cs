@@ -25,11 +25,14 @@ public class RankPrerequisiteService(ApplicationDbContext context, IMapper mappe
     {
         try
         {
-            var rankPrerequisites = await _context.RankPrerequisites
+            var query = _context.RankPrerequisites
                 .Include(rp => rp.AttributeRequired)
                 .Include(rp => rp.BackgroundRequired)
                 .Include(rp => rp.SkillRequired)
-                .ToListAsync();
+                .AsQueryable();
+            if (_context.IsGmDashboard)
+                query = query.Where(rp => rp.IdGm == _context.CurrentUserId);
+            var rankPrerequisites = await query.ToListAsync();
             return new Result<List<RankPrerequisiteDto>> { Value = _mapper.Map<List<RankPrerequisiteDto>>(rankPrerequisites) };
         }
         catch (Exception)

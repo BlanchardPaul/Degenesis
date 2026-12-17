@@ -1,0 +1,101 @@
+﻿@page "/manual-ranks"
+@using Microsoft.AspNetCore.Authorization
+@layout Layout.ManualLayout
+@attribute [AllowAnonymous]
+
+<MudText Typo="Typo.h3">User Manual - Ranks</MudText>
+
+<MudText Typo="Typo.h5" Class="mt-4">1. Overview</MudText>
+<MudText Typo="Typo.body1">
+    Ranks represent the different levels of progression within a Cult.
+    Each rank can have prerequisites and parent ranks that determine which other ranks a character must have
+    access to before being able to reach it.
+</MudText>
+
+<MudText Typo="Typo.h5" Class="mt-4">2. Cult</MudText>
+<MudText Typo="Typo.body1">
+    The Cult field determines which Cult the rank belongs to.
+</MudText>
+<MudText Typo="Typo.body1">
+    Once a Cult is selected, the Parent Ranks field will only display ranks belonging to that Cult.
+    This ensures that a rank can only be reached through ranks from its own Cult.
+</MudText>
+
+<MudText Typo="Typo.h5" Class="mt-4">3. Prerequisite Conditions</MudText>
+<MudText Typo="Typo.body1">
+    A rank can have several prerequisite conditions.
+    These conditions are organized into groups using the ADD CONDITION GROUP (AND) button.
+</MudText>
+<MudText Typo="Typo.body1">
+    Each group represents a requirement that must be fulfilled.
+    A character must fulfill at least one condition within every group to meet all the rank prerequisites.
+</MudText>
+
+<MudText Typo="Typo.body1">
+    In other words:
+</MudText>
+<MudText Typo="Typo.body1">
+    - AND between groups: all groups must be fulfilled.
+</MudText>
+<MudText Typo="Typo.body1">
+    - OR within a group: fulfilling any one condition in that group is sufficient.
+</MudText>
+
+<MudText Typo="Typo.body1">
+    For example, imagine a rank with two condition groups:
+</MudText>
+<MudPaper Class="pa-3 mt-2">
+    <MudText Typo="Typo.subtitle1">Group 1 (OR)</MudText>
+    <MudText Typo="Typo.body2">Condition A: Attribute + Skill >= 8</MudText>
+    <MudText Typo="Typo.body2">Condition B: Background >= 3</MudText>
+
+    <MudDivider Class="my-2" />
+
+    <MudText Typo="Typo.subtitle1">AND</MudText>
+
+    <MudDivider Class="my-2" />
+
+    <MudText Typo="Typo.subtitle1">Group 2 (OR)</MudText>
+    <MudText Typo="Typo.body2">Condition C: Attribute + Skill >= 10</MudText>
+    <MudText Typo="Typo.body2">Condition D: Background >= 4</MudText>
+</MudPaper>
+<MudText Typo="Typo.body1" Class="mt-2">
+    In this example, the character must fulfill either Condition A or B,
+    AND either Condition C or D.
+    Meeting only one group is not enough.
+</MudText>
+
+<MudText Typo="Typo.body1">
+    Click ADD CONDITION GROUP (AND) to create another group.
+    To add a condition, first select the group you want to edit, then search for an existing
+    prerequisite using the Search prerequisites field.
+</MudText>
+<MudText Typo="Typo.body1">
+    Selected conditions are displayed as chips. Click the close icon on a chip to remove
+    a condition, or the delete icon on a group to remove the entire group.
+</MudText>
+
+<MudText Typo="Typo.h5" Class="mt-4">4. Parent Ranks</MudText>
+<MudText Typo="Typo.body1">
+    Parent Ranks determines which existing ranks allow a character to access the rank
+    you are currently creating or editing.
+</MudText>
+<MudText Typo="Typo.body1">
+    Select one or several parent ranks from the list.
+    Only ranks belonging to the selected Cult are available.
+</MudText>
+<MudText Typo="Typo.body1">
+    This allows you to define the progression paths within a Cult.
+    For example, a rank can be accessible from multiple different ranks,
+    allowing different progression paths to lead to the same rank.
+</MudText>
+<MudText Typo="Typo.body1">
+    Changing the selected Cult resets the Parent Ranks selection.
+</MudText>
+
+<MudText Typo="Typo.h5" Class="mt-4">5. Saving a Rank</MudText>
+<MudText Typo="Typo.body1">
+    Once you have configured the rank, its prerequisite groups and its parent ranks,
+    click SAVE to create or update it.
+    Empty prerequisite groups are automatically discarded when saving.
+</MudText>

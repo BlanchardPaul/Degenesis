@@ -17,7 +17,7 @@ public partial class RankList
 
     private async Task LoadRanks()
     {
-        var rankResult = await Client!.GetFromJsonAsync<Result<List<RankDto>>>(GetDashboardTableUrl("/ranks")) ?? new Result<List<RankDto>> { IsError = true, Error = "Unknown error" };
+        var rankResult = await Client!.GetFromJsonAsync<Result<List<RankDto>>>(GetDashboardTableUrl("/ranks?hideUniversalRule=true")) ?? new Result<List<RankDto>> { IsError = true, Error = "Unknown error" };
         if(rankResult.IsError)
         {
             Snackbar.Add($"Error loading ranks: {rankResult.Error}", Severity.Error);
@@ -51,8 +51,7 @@ public partial class RankList
         {
             { "Rank", new RankDto() },
             { "Cults", Cults },
-            { "RankPrerequisites", RankPrerequisites },
-            { "Ranks", Ranks }
+            { "RankPrerequisites", RankPrerequisites }
         };
 
         var options = new DialogOptions { CloseButton = true, MaxWidth = MaxWidth.Medium, FullWidth = true, BackdropClick = false };
@@ -75,8 +74,7 @@ public partial class RankList
             {
                 { "Rank", rank },
                 { "Cults", Cults },
-                { "RankPrerequisites", RankPrerequisites },
-                { "Ranks", Ranks }
+                { "RankPrerequisites", RankPrerequisites }
             };
 
             var options = new DialogOptions { CloseButton = true, MaxWidth = MaxWidth.Medium, FullWidth = true, BackdropClick = false };

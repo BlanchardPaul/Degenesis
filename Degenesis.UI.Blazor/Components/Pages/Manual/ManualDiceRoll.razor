@@ -1,0 +1,29 @@
+﻿@page "/manual-diceroll"
+@using Microsoft.AspNetCore.Authorization
+@layout Layout.ManualLayout
+@attribute [AllowAnonymous]
+
+<h3>User Manual - Roll Dices</h3>
+
+<MudText Typo="Typo.h5" Class="mt-4">1. Access the dice roller</MudText>
+<MudText Typo="Typo.body1">The dice roller is available in the game interface for both the GM and the players.</MudText>
+
+<MudText Typo="Typo.h5" Class="mt-4">2. Perform an action roll</MudText>
+<MudText Typo="Typo.body1">For an action roll, select the attribute and the skill you want to roll. The number of dice is computed from your character sheet.</MudText>
+<MudText Typo="Typo.body1">If needed, fill in the BONUS and MALUS fields to add or remove dice from the roll (situational modifiers, equipment, wounds...).</MudText>
+
+<MudText Typo="Typo.h5" Class="mt-4">3. Private roll</MudText>
+<MudText Typo="Typo.body1">The PRIVATE switch lets you keep the result for yourself : when enabled, the roll is not sent to the chat and other players (and the GM) don't see it.</MudText>
+<MudText Typo="Typo.body1">When PRIVATE is off, the roll and its result are displayed to everyone in the room.</MudText>
+
+<MudText Typo="Typo.h5" Class="mt-4">4. Save a roll</MudText>
+<MudText Typo="Typo.body1">Once an attribute and a skill are selected, you can save the roll : enter a name for it and click SAVE. The name you enter becomes the label of the saved roll.</MudText>
+<MudText Typo="Typo.body1">Saved rolls are available from the map interface : open the SAVED ROLLS drawer, then click the button named after the roll you saved to re-roll it with the same attribute, skill and modifiers.</MudText>
+<MudText Typo="Typo.body1">This is handy for repeated checks during a session (attacks, perception, stealth...) instead of re-selecting attribute and skill each time.</MudText>
+
+<MudText Typo="Typo.h5" Class="mt-4">5. Results</MudText>
+<MudText Typo="Typo.body1">Each die is displayed individually. Successes, failures and potential botches/triggers (1s and 6s) are highlighted automatically.</MudText>
+
+<MudText Typo="Typo.h5" Class="mt-4">3. Free roll</MudText>
+<MudText Typo="Typo.body1">You can also perform a free roll, without attribute or skill : choose the number of dice and the dice type, and optionally set a modifier (-X or +X) which is applied to the total of the result.</MudText>
+<MudText Typo="Typo.body1">Free rolls are useful for anything not covered by an action roll</MudText>

@@ -1,0 +1,62 @@
+﻿@page "/manual-protections"
+@using Microsoft.AspNetCore.Authorization
+@layout Layout.ManualLayout
+@attribute [AllowAnonymous]
+
+<MudText Typo="Typo.h3">User Manual - Protections</MudText>
+
+<MudText Typo="Typo.h5" Class="mt-4">1. Overview</MudText>
+<MudText Typo="Typo.body1">
+    Protections represent defensive equipment that characters can use.
+    They define armor, defensive and offensive properties, as well as other
+    characteristics associated with the item.
+</MudText>
+
+<MudText Typo="Typo.h5" Class="mt-4">2. Name and Description</MudText>
+<MudText Typo="Typo.body1">
+    The Name field defines the name of the Protection and is required.
+    The Description field provides additional information about the item.
+</MudText>
+
+<MudText Typo="Typo.h5" Class="mt-4">3. Combat Properties</MudText>
+<MudText Typo="Typo.body1">
+    The following fields define the Protection's combat-related properties:
+</MudText>
+<MudText Typo="Typo.body1">
+    <b>Armor:</b> Defines the armor value provided by the Protection.
+</MudText>
+<MudText Typo="Typo.body1">
+    <b>Slots:</b> Indicates the number of slots associated with the Protection.
+</MudText>
+<MudText Typo="Typo.body1">
+    <b>Defense:</b> Defines the defensive bonuses associated with the item. Usually for shields.
+</MudText>
+<MudText Typo="Typo.body1">
+    <b>Attack:</b> Defines the attack properties or bonuses/malus associated with the item. Usually for shields.
+</MudText>
+
+<MudText Typo="Typo.h5" Class="mt-4">4. Additional Properties</MudText>
+<MudText Typo="Typo.body1">
+    Other fields provide additional information about the Protection:
+</MudText>
+<MudText Typo="Typo.body1">
+    <b>Encumbrance:</b> Defines how much the Protection contributes to a character's encumbrance.
+</MudText>
+<MudText Typo="Typo.body1">
+    <b>Tech Level:</b> Indicates the technological level of the Protection.
+</MudText>
+<MudText Typo="Typo.body1">
+    <b>Value:</b> Defines the item's value.
+</MudText>
+<MudText Typo="Typo.body1">
+    <b>Resources:</b> Represent the resources level required to have access to the equipment when it belongs to a specific Cult.
+</MudText>
+<MudText Typo="Typo.body1">
+    <b>Qualities:</b> Lists the qualities associated with the Protection.
+</MudText>
+
+<MudText Typo="Typo.h5" Class="mt-4">5. Cults</MudText>
+<MudText Typo="Typo.body1">
+    The Cults field allows you to associate one or more Cults with the Protection.
+    You can select multiple Cults from the list.
+</MudText>

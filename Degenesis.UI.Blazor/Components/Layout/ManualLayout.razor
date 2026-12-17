@@ -1,0 +1,111 @@
+﻿@inherits LayoutComponentBase
+@inject NavigationManager NavigationManager
+
+<MudThemeProvider Theme="_theme" IsDarkMode="true" />
+<MudPopoverProvider />
+<MudDialogProvider />
+<MudSnackbarProvider />
+
+<MudLayout>
+    <MudAppBar Elevation="1">
+        <MudButton OnClick="NavigateToHome">
+            <img src="/imgs/DEGENESIS-LOGO.png" alt="Degenesis"
+                 style="height: 40px; width: auto; object-fit: contain; display: block;" />
+        </MudButton>
+        <MudSpacer />
+        <MudButton OnClick="NavigateToHome" Color="Color.Secondary">Back</MudButton>
+    </MudAppBar>
+
+    <MudDrawer @bind-Open="_drawerOpen" Elevation="2" ClipMode="DrawerClipMode.Always">
+        <MudNavMenu>
+            <MudText Typo="Typo.h6" Class="px-4 py-2">User Manual</MudText>
+            <MudNavLink Href="manual-account" Icon="@Icons.Material.Outlined.Person">Account</MudNavLink>
+            <MudNavLink Href="manual-rooms" Icon="@Icons.Material.Outlined.MeetingRoom">Rooms and character creation</MudNavLink>
+            <MudNavGroup Title="Game interface" Icon="@Icons.Material.Outlined.ScreenSearchDesktop">
+                <MudNavLink Href="manual-diceroll" Icon="@Icons.Material.Filled.Casino">Roll dices</MudNavLink>
+                <MudNavLink Href="manual-map-gm" Icon="@Icons.Material.Filled.Map">Map area for GM</MudNavLink>
+                <MudNavLink Href="manual-map-players" Icon="@Icons.Material.Filled.PersonPinCircle">Map area for players</MudNavLink>
+                <MudNavLink Href="manual-charactersheet" Icon="@Icons.Material.Filled.Description">Character sheet</MudNavLink>
+                <MudNavLink Href="manual-characterinventory" Icon="@Icons.Material.Filled.Inventory">Character inventory</MudNavLink>
+                <MudNavLink Href="manual-npcs" Icon="@Icons.Material.Filled.Segment">NPCs</MudNavLink>
+                <MudNavLink Href="manual-cultsrelationship" Icon="@Icons.Material.Filled.Groups">Cults relationship</MudNavLink>
+            </MudNavGroup>
+            <MudNavGroup Title="Home Made Rules" Icon="@Icons.Material.Outlined.Rule">
+                <MudNavLink Href="manual-HMR">Access and use</MudNavLink>
+                <MudNavLink Href="manual-artifacts">Artifacts</MudNavLink>
+                <MudNavLink Href="manual-burns">Burns</MudNavLink>
+                <MudNavGroup Title="Characters" Icon="@Icons.Material.Filled.Menu" Expanded="false">
+                    <MudNavLink Href="manual-attributes">Attributes</MudNavLink>
+                    <MudNavLink Href="manual-backgrounds">Backgrounds</MudNavLink>
+                    <MudNavLink Href="manual-concepts">Concepts</MudNavLink>
+                    <MudNavLink Href="manual-cults">Cults</MudNavLink>
+                    <MudNavLink Href="manual-cultures">Cultures</MudNavLink>
+                    <MudNavLink Href="manual-potentials">Potentials</MudNavLink>
+                    <MudNavLink Href="manual-potential-prerequisites">Potentials Prerequisites</MudNavLink>
+                    <MudNavLink Href="manual-ranks">Ranks</MudNavLink>
+                    <MudNavLink Href="manual-rank-prerequisites">Rank Prerequisites</MudNavLink>
+                    <MudNavLink Href="manual-skills">Skills</MudNavLink>
+                </MudNavGroup>
+                <MudNavGroup Title="Equipments" Icon="@Icons.Material.Filled.Menu" Expanded="false">
+                    <MudNavLink Href="manual-equipments">Equipment</MudNavLink>
+                    <MudNavLink Href="manual-equipment-types">Equipment Types</MudNavLink>
+                </MudNavGroup>
+                <MudNavGroup Title="Protections" Icon="@Icons.Material.Filled.Menu" Expanded="false">
+                    <MudNavLink Href="manual-protections">Protections</MudNavLink>
+                </MudNavGroup>
+                <MudNavGroup Title="Vehicles" Icon="@Icons.Material.Filled.Menu" Expanded="false">
+                    <MudNavLink Href="manual-vehicles">Vehicles</MudNavLink>
+                    <MudNavLink Href="manual-vehicle-types">Vehicle Types</MudNavLink>
+                </MudNavGroup>
+                <MudNavGroup Title="Weapons" Icon="@Icons.Material.Filled.Menu" Expanded="false">
+                    <MudNavLink Href="manual-weapons">Weapons</MudNavLink>
+                    <MudNavLink Href="manual-weapon-types">Weapon Types</MudNavLink>
+                </MudNavGroup>
+                <MudNavLink Href="manual-base-npcs">Base NPCs</MudNavLink>
+            </MudNavGroup>
+        </MudNavMenu>
+    </MudDrawer>
+
+    <MudMainContent Class="mt-16 pa-4">
+        @Body
+    </MudMainContent>
+</MudLayout>
+
+@code {
+    private bool _drawerOpen = true;
+
+    private void NavigateToHome() => NavigationManager.NavigateTo("/");
+
+    private MudTheme _theme = new()
+    {
+        PaletteDark = new PaletteDark()
+        {
+            Primary = "#fa0707",
+            Surface = "#000000",
+            Background = "#000000",
+            BackgroundGray = "#28282a",
+            AppbarText = "#92929f",
+            AppbarBackground = "rgba(26,26,39,0.8)",
+            DrawerBackground = "#1a1a27",
+            ActionDefault = "#74718e",
+            ActionDisabled = "#9999994d",
+            ActionDisabledBackground = "#605f6d4d",
+            TextPrimary = "#b2b0bf",
+            TextSecondary = "#92929f",
+            TextDisabled = "#ffffff33",
+            DrawerIcon = "#92929f",
+            DrawerText = "#92929f",
+            GrayLight = "#2a2833",
+            GrayLighter = "#1e1e2d",
+            Info = "#4a86ff",
+            Success = "#3dcb6c",
+            Warning = "#ffb545",
+            Error = "#ff3f5f",
+            LinesDefault = "#33323e",
+            TableLines = "#33323e",
+            Divider = "#292838",
+            OverlayLight = "#1e1e2d80",
+        },
+        LayoutProperties = new LayoutProperties()
+    };
+}

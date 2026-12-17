@@ -10,9 +10,9 @@ public static class BackgroundEndpoints
     {
         var group = app.MapGroup("/backgrounds").WithTags("Backgrounds").RequireAuthorization();
 
-        group.MapGet("/", async (IBackgroundService service) =>
+        group.MapGet("/", async (IBackgroundService service, bool hideUniversalRule = false) =>
         {
-            var result = await service.GetAllBackgroundsAsync();
+            var result = await service.GetAllBackgroundsAsync(hideUniversalRule);
             return result.IsError ? Results.BadRequest(result) : Results.Ok(result);
         });
 

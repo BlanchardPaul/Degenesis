@@ -10,9 +10,9 @@ public static class CultEndpoints
     {
         var group = app.MapGroup("/cults").WithTags("Cults").RequireAuthorization();
 
-        group.MapGet("/", async (ICultService service) =>
+        group.MapGet("/", async (ICultService service, bool hideUniversalRule = false) =>
         {
-            var result = await service.GetAllCultsAsync();
+            var result = await service.GetAllCultsAsync(hideUniversalRule);
             return result.IsError ? Results.BadRequest(result) : Results.Ok(result);
         });
 

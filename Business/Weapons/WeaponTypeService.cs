@@ -26,7 +26,10 @@ public class WeaponTypeService(ApplicationDbContext context, IMapper mapper) : I
     {
         try
         {
-            var weaponTypes = await _context.WeaponTypes.OrderBy(w => w.Name).ToListAsync();
+            var query = _context.WeaponTypes.OrderBy(w => w.Name).AsQueryable();
+            if (_context.IsGmDashboard)
+                query = query.Where(w => w.IdGm == _context.CurrentUserId);
+            var weaponTypes = await query.ToListAsync();
             return new Result<List<WeaponTypeDto>> { Value = _mapper.Map<List<WeaponTypeDto>>(weaponTypes) };
         }
         catch (Exception)

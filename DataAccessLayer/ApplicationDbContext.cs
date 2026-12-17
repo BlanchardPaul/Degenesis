@@ -20,11 +20,11 @@ namespace DataAccessLayer;
 
 public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options, IHttpContextAccessor httpContextAccessor) : IdentityDbContext<ApplicationUser, Role, Guid>(options)
 {
-    private Guid? CurrentUserId => Guid.TryParse(httpContextAccessor.HttpContext?.User.FindFirstValue(ClaimTypes.NameIdentifier), out var userId) ? userId : null;
+    public Guid? CurrentUserId => Guid.TryParse(httpContextAccessor.HttpContext?.User.FindFirstValue(ClaimTypes.NameIdentifier), out var userId) ? userId : null;
     private Guid? CurrentRoomId => Guid.TryParse(httpContextAccessor.HttpContext?.Request.Query["roomId"], out var roomId) ? roomId : null;
     private bool IsAdmin => httpContextAccessor.HttpContext?.User.IsInRole(Role.Admin) == true;
     private bool IsGameMaster => httpContextAccessor.HttpContext?.User.IsInRole(Role.GameMaster) == true;
-    private bool IsGmDashboard => string.Equals(
+    public bool IsGmDashboard => string.Equals(
         httpContextAccessor.HttpContext?.Request.Headers["X-Dashboard-Context"],
         "gm",
         StringComparison.OrdinalIgnoreCase);
@@ -114,22 +114,21 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
         ConfigureRuleOwnership<WeaponType>(builder);
 
         ConfigureRuleVisibility<Character>(builder, character => character.Concept.IdGm);
-        ConfigureRuleVisibility<CharacterAttribute>(builder, link => link.Attribute.IdGm, link => link.Character.Concept.IdGm);
-        ConfigureRuleVisibility<CharacterBackground>(builder, link => link.Background.IdGm, link => link.Character.Concept.IdGm);
-        ConfigureRuleVisibility<CharacterPotential>(builder, link => link.Potential.IdGm, link => link.Character.Concept.IdGm);
-        ConfigureRuleVisibility<CharacterSkill>(builder, link => link.Skill.IdGm, link => link.Character.Concept.IdGm);
-        ConfigureRuleVisibility<CharacterSavedDiceRoll>(builder, link => link.Attribute.IdGm, link => link.Skill.IdGm, link => link.Character.Concept.IdGm);
-        ConfigureRuleVisibility<ConceptSkill>(builder, link => link.Concept.IdGm, link => link.Skill.IdGm);
-        ConfigureRuleVisibility<CharacterArtifact>(builder, link => link.Artifact.IdGm, link => link.Character.Concept.IdGm);
-        ConfigureRuleVisibility<CharacterBurn>(builder, link => link.Burn.IdGm, link => link.Character.Concept.IdGm);
-        ConfigureRuleVisibility<CharacterEquipment>(builder, link => link.Equipment.IdGm, link => link.Character.Concept.IdGm);
-        ConfigureRuleVisibility<CharacterProtection>(builder, link => link.Protection.IdGm, link => link.Character.Concept.IdGm);
-        ConfigureRuleVisibility<CharacterVehicle>(builder, link => link.Vehicle.IdGm, link => link.Character.Concept.IdGm);
-        ConfigureRuleVisibility<CharacterWeapon>(builder, link => link.Weapon.IdGm, link => link.Character.Concept.IdGm);
-        ConfigureRuleVisibility<BaseNPCAttribute>(builder, link => link.Attribute.IdGm, link => link.BaseNPC.IdGm);
-        ConfigureRuleVisibility<BaseNPCSkill>(builder, link => link.Skill.IdGm, link => link.BaseNPC.IdGm);
-        ConfigureRuleVisibility<NPCAttribute>(builder, link => link.Attribute.IdGm);
-        ConfigureRuleVisibility<NPCSkill>(builder, link => link.Skill.IdGm);
+        ConfigureRuleVisibility<CharacterAttribute>(builder, link => link.Character.Concept.IdGm);
+        ConfigureRuleVisibility<CharacterBackground>(builder, link => link.Character.Concept.IdGm);
+        ConfigureRuleVisibility<CharacterPotential>(builder, link => link.Character.Concept.IdGm);
+        ConfigureRuleVisibility<CharacterSkill>(builder, link => link.Character.Concept.IdGm);
+        ConfigureRuleVisibility<CharacterSavedDiceRoll>(builder, link => link.Character.Concept.IdGm);
+        ConfigureRuleVisibility<ConceptSkill>(builder, link => link.Concept.IdGm);
+        ConfigureRuleVisibility<CharacterArtifact>(builder, link => link.Character.Concept.IdGm);
+        ConfigureRuleVisibility<CharacterBurn>(builder, link => link.Character.Concept.IdGm);
+        ConfigureRuleVisibility<CharacterEquipment>(builder, link => link.Character.Concept.IdGm);
+        ConfigureRuleVisibility<CharacterProtection>(builder, link => link.Character.Concept.IdGm);
+        ConfigureRuleVisibility<CharacterVehicle>(builder, link => link.Character.Concept.IdGm);
+        ConfigureRuleVisibility<CharacterWeapon>(builder, link => link.Character.Concept.IdGm);
+        ConfigureRuleVisibility<BaseNPCAttribute>(builder, link => link.BaseNPC.IdGm);
+        ConfigureRuleVisibility<BaseNPCSkill>(builder, link => link.BaseNPC.IdGm);
+
         ConfigureRuleVisibility<RoomCultRelationship>(builder, relationship => relationship.Cult.IdGm);
 
         // Set precision for decimal properties
@@ -171,10 +170,11 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
     {
         Expression<Func<Guid?, bool>> visibility = gmId =>
             IsOwnedRuleTableRequest
-                ? gmId == CurrentUserId && (IsGameMaster || IsAdmin && IsGmDashboard)
+                ? (gmId == CurrentUserId && (IsGameMaster || IsAdmin && IsGmDashboard))
+                  || gmId == null
                 : gmId == null
                     || (CurrentUserId != null
-                        && ((gmId == CurrentUserId && (IsAdmin ? IsGmDashboard : IsGameMaster))
+                        && ((gmId == CurrentUserId && (IsAdmin || IsGameMaster))
                             || CurrentRoomId != null
                                 && UserRooms.Any(member => member.IdRoom == CurrentRoomId
                                     && member.IdApplicationUser == CurrentUserId

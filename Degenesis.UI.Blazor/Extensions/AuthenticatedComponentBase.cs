@@ -91,9 +91,10 @@ public abstract class AuthenticatedComponentBase : ComponentBase
     protected string GetDashboardTableUrl(string endpoint)
     {
         var path = new Uri(NavigationManager.Uri).AbsolutePath;
+
         return path.Equals("/gm-dashboard", StringComparison.OrdinalIgnoreCase)
             || path.StartsWith("/gm-dashboard/", StringComparison.OrdinalIgnoreCase)
-                ? $"{endpoint}?ownedByCurrentGm=true"
+                ? $"{endpoint}{(endpoint.Contains('?') ? "&" : "?")}ownedByCurrentGm=true"
                 : endpoint;
     }
     private bool _isInitialized = false;

@@ -9,7 +9,7 @@ namespace Business.Characters;
 
 public interface IRankService
 {
-    Task<Result<List<RankDto>>> GetAllRanksAsync();
+    Task<Result<List<RankDto>>> GetAllRanksAsync(bool hideUniversalRule = false);
     Task<Result<RankDto>> GetRankByIdAsync(Guid id);
     Task<Result<object>> CreateRankAsync(RankCreateDto rankCreate);
     Task<Result<object>> UpdateRankAsync(RankDto rank);
@@ -21,25 +21,27 @@ public class RankService(ApplicationDbContext context, IMapper mapper) : IRankSe
     private readonly ApplicationDbContext _context = context;
     private readonly IMapper _mapper = mapper;
 
-    public async Task<Result<List<RankDto>>> GetAllRanksAsync()
+    public async Task<Result<List<RankDto>>> GetAllRanksAsync(bool hideUniversalRule = false)
     {
         try
         {
-            var ranks = await _context.Ranks
-            .OrderBy(r => r.Name)
-            .Include(r => r.PrerequisiteGroups)
-                .ThenInclude(group => group.Conditions)
-                    .ThenInclude(condition => condition.AttributeRequired)
-            .Include(r => r.PrerequisiteGroups)
-                .ThenInclude(group => group.Conditions)
-                    .ThenInclude(condition => condition.SkillRequired)
-            .Include(r => r.PrerequisiteGroups)
-                .ThenInclude(group => group.Conditions)
-                    .ThenInclude(condition => condition.BackgroundRequired)
-            .Include(r => r.Cult)
-            .Include(r => r.ParentRanks)
-            .OrderBy(r => r.Name)
-            .ToListAsync();
+            var query = _context.Ranks
+                .OrderBy(r => r.Name)
+                .Include(r => r.PrerequisiteGroups)
+                    .ThenInclude(group => group.Conditions)
+                        .ThenInclude(condition => condition.AttributeRequired)
+                .Include(r => r.PrerequisiteGroups)
+                    .ThenInclude(group => group.Conditions)
+                        .ThenInclude(condition => condition.SkillRequired)
+                .Include(r => r.PrerequisiteGroups)
+                    .ThenInclude(group => group.Conditions)
+                        .ThenInclude(condition => condition.BackgroundRequired)
+                .Include(r => r.Cult)
+                .Include(r => r.ParentRanks)
+                .AsQueryable();
+            if(_context.IsGmDashboard && hideUniversalRule)
+                query = query.Where(r => r.IdGm == _context.CurrentUserId);
+            var ranks = await query.ToListAsync();
 
             return new Result<List<RankDto>> { Value = [.. ranks.Select(rank => _mapper.Map<RankDto>(rank))] };
         }
@@ -189,6 +191,7 @@ public class RankService(ApplicationDbContext context, IMapper mapper) : IRankSe
                 .Include(r => r.ParentRanks)
                 .ToListAsync();
 
+            // Delete ranks children of the one being deleted
             var rootRank = ranks.FirstOrDefault(r => r.Id == id);
             if (rootRank is null)
                 return new Result<object> { IsError = true, Error = "Rank not found" };
@@ -211,6 +214,10 @@ public class RankService(ApplicationDbContext context, IMapper mapper) : IRankSe
 
             foreach (var rank in entitiesToDelete)
                 rank.ParentRanks.Clear();
+
+            //Delete potential prerequisite deoending of the rank being deleted
+            var potentialPrerequisitesToDelete = _context.PotentialPrerequisites.Where(pp => pp.RankRequiredId == id);
+            _context.PotentialPrerequisites.RemoveRange(potentialPrerequisitesToDelete);
 
             _context.Ranks.RemoveRange(entitiesToDelete);
             await _context.SaveChangesAsync();

@@ -1,7 +1,6 @@
 ﻿using AutoMapper;
 using DataAccessLayer;
 using Degenesis.Shared.DTOs;
-using Degenesis.Shared.DTOs.Characters.CRUD;
 using Degenesis.Shared.DTOs.Protections;
 using Domain.Protections;
 using Microsoft.EntityFrameworkCore;
@@ -25,10 +24,13 @@ public class ProtectionService(ApplicationDbContext context, IMapper mapper) : I
     {
         try
         {
-            var protections = await _context.Protections
+            var query = _context.Protections
                 .Include(p => p.Cults)
                 .OrderBy(p => p.Name)
-                .ToListAsync();
+                .AsQueryable();
+            if (_context.IsGmDashboard)
+                query = query.Where(p => p.IdGm == _context.CurrentUserId);
+            var protections = await query.ToListAsync();
             return new Result<List<ProtectionDto>> { Value = _mapper.Map<List<ProtectionDto>>(protections) };
         }
         catch(Exception)

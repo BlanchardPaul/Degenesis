@@ -34,13 +34,15 @@ public class CultureService(ApplicationDbContext context, IMapper mapper, IWebHo
     {
         try
         {
-            var cultures = await _context.Cultures
+            var query = _context.Cultures
                 .Include(c => c.BonusAttributes)
                 .Include(c => c.BonusSkills)
                 .Include(c => c.AvailableCults)
                     .ThenInclude(ac => ac.BonusSkills)
                 .OrderBy(c => c.Name)
-                .ToListAsync();
+                .AsQueryable();
+            if(_context.IsGmDashboard) query = query.Where(c => c.IdGm == _context.CurrentUserId);
+            var cultures = await query.ToListAsync();
             return new Result<List<CultureDto>> { Value = _mapper.Map<List<CultureDto>>(cultures) };
         }
         catch (Exception)

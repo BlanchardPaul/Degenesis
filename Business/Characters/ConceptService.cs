@@ -54,12 +54,14 @@ public class ConceptService(ApplicationDbContext context, IMapper mapper, IWebHo
     {
         try
         {
-            var concepts = await _context.Concepts
+            var query = _context.Concepts
                 .Include(c => c.BonusAttribute)
                 .Include(c => c.BonusSkills)
                 .OrderBy(c => c.Order)
                 .ThenBy(c => c.Name)
-                .ToListAsync();
+                .AsQueryable();
+            if (_context.IsGmDashboard) query = query.Where(c => c.IdGm == _context.CurrentUserId);
+            var concepts = await query.ToListAsync();
             return new Result<List<ConceptDto>> { Value = _mapper.Map<List<ConceptDto>>(concepts) };
         }
         catch (Exception)

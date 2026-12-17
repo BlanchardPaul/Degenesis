@@ -23,7 +23,9 @@ public class BurnService(ApplicationDbContext context, IMapper mapper) : IBurnSe
     {
         try
         {
-            var burns = await _context.Burns.OrderBy(b => b.Name).ToListAsync();
+            var query = _context.Burns.OrderBy(b => b.Name).AsQueryable();
+            if (_context.IsGmDashboard) query = query.Where(b => b.IdGm == _context.CurrentUserId);
+            var burns = await query.ToListAsync();
             return new Result<List<BurnDto>>{ Value = _mapper.Map<List<BurnDto>>(burns) };
         }
         catch (Exception)

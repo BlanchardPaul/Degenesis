@@ -1,77 +1,85 @@
 ﻿@using Degenesis.Shared.DTOs.Characters.CRUD
 
-<MudDialog>
-    <DialogContent>
-        <MudTextField Label="Name" @bind-Value="Rank.Name" Required="true" />
-        <MudTextField Label="Description" @bind-Value="Rank.Description"/>
-        <MudTextField Label="Equipment" @bind-Value="Rank.Equipment" />
+@if (Ranks is null)
+{
+    <div><MudProgressCircular Color="Color.Primary" Size="Size.Large" Indeterminate="true" /></div>
+}
+else
+{
+    <MudDialog>
+        <DialogContent>
+            <MudTextField Label="Name" @bind-Value="Rank.Name" Required="true" />
+            <MudTextField Label="Description" @bind-Value="Rank.Description" />
+            <MudTextField Label="Equipment" @bind-Value="Rank.Equipment" />
 
-        <MudSelect T="Guid" Label="Cult" Value="@Rank.CultId" ValueChanged="HandleCultChange">
-            @foreach (var cult in Cults)
-            {
-                <MudSelectItem T="Guid" Value="@cult.Id">@cult.Name</MudSelectItem>
-            }
-        </MudSelect>
-
-        <MudText Typo="Typo.subtitle2" Class="mt-4">All groups are required; within each group, any one condition is sufficient.</MudText>
-        <MudButton Variant="Variant.Outlined" Color="Color.Primary" OnClick="AddPrerequisiteGroup">Add condition group (AND)</MudButton>
-        @if (Rank.PrerequisiteGroups.Count != 0)
-        {
-            <MudStack Row="true" AlignItems="AlignItems.Center" Wrap="Wrap.Wrap" Spacing="1" Class="mt-2">
-                <MudText Typo="Typo.body2" Class="mr-2">Add condition to group (OR):</MudText>
-                @for (var index = 0; index < Rank.PrerequisiteGroups.Count; index++)
+            <MudSelect T="Guid" Label="Cult" Value="@Rank.CultId" ValueChanged="HandleCultChange">
+                @foreach (var cult in Cults)
                 {
-                    var groupIndex = index;
-                    <MudButton Variant="@(SelectedPrerequisiteGroupIndex == groupIndex ? Variant.Filled : Variant.Outlined)"
-                               Color="@(SelectedPrerequisiteGroupIndex == groupIndex ? Color.Primary : Color.Default)"
-                               Size="Size.Small"
-                               OnClick="() => SelectPrerequisiteGroup(groupIndex)">
-                        Group @(groupIndex + 1)
-                    </MudButton>
+                    <MudSelectItem T="Guid" Value="@cult.Id">@cult.Name</MudSelectItem>
                 }
-            </MudStack>
-            <MudAutocomplete @ref="_prerequisiteAutocomplete"
-                             T="RankPrerequisiteDto"
-                             Label="Search prerequisites"
-                             SearchFunc="SearchRankPrerequisites"
-                             ToStringFunc="GetPrerequisiteOptionLabel"
-                             ValueChanged="OnPrerequisiteSelected"
-                             Clearable="true"
-                             ResetValueOnEmptyText="true" />
-        }
-        @for (var index = 0; index < Rank.PrerequisiteGroups.Count; index++)
-        {
-            var groupIndex = index;
-            var group = Rank.PrerequisiteGroups[groupIndex];
-            <MudPaper Class="pa-3 mt-2">
-                <MudStack Row="true" AlignItems="AlignItems.Center">
-                    <MudText Typo="Typo.subtitle1">Group @(groupIndex + 1) (OR)</MudText>
-                    <MudSpacer />
-                    <MudIconButton Icon="@Icons.Material.Filled.Delete" Color="Color.Error" OnClick="() => RemovePrerequisiteGroup(groupIndex)" />
-                </MudStack>
-                <MudStack Row="true" Wrap="Wrap.Wrap">
-                    @foreach (var condition in group.Conditions)
+            </MudSelect>
+
+            <MudText Typo="Typo.subtitle2" Class="mt-4">All groups are required; within each group, any one condition is sufficient.</MudText>
+            <MudButton Variant="Variant.Outlined" Color="Color.Primary" OnClick="AddPrerequisiteGroup">Add condition group (AND)</MudButton>
+            @if (Rank.PrerequisiteGroups.Count != 0)
+            {
+                <MudStack Row="true" AlignItems="AlignItems.Center" Wrap="Wrap.Wrap" Spacing="1" Class="mt-2">
+                    <MudText Typo="Typo.body2" Class="mr-2">Add condition to group (OR):</MudText>
+                    @for (var index = 0; index < Rank.PrerequisiteGroups.Count; index++)
                     {
-                        <MudChip T="Guid" Value="@condition.Id" OnClose="@(chip => RemovePrerequisite(groupIndex, condition.Id))">
-                            @GetPrerequisiteOptionLabel(condition)
-                        </MudChip>
+                        var groupIndex = index;
+                        <MudButton Variant="@(SelectedPrerequisiteGroupIndex == groupIndex ? Variant.Filled : Variant.Outlined)"
+                                   Color="@(SelectedPrerequisiteGroupIndex == groupIndex ? Color.Primary : Color.Default)"
+                                   Size="Size.Small"
+                                   OnClick="() => SelectPrerequisiteGroup(groupIndex)">
+                            Group @(groupIndex + 1)
+                        </MudButton>
                     }
                 </MudStack>
-            </MudPaper>
-        }
-        <MudSelect T="Guid" Label="Parent Ranks" MultiSelection="true"
-                   SelectedValues="SelectedParentRankIds"
-                   SelectedValuesChanged="OnParentRanksChanged"
-                   ToStringFunc="GetParentRankName">
-            @foreach (var rank in SortedRanks.Where(r => r.Id != Rank.Id))
-            {
-                <MudSelectItem T="Guid" Value="@rank.Id">@rank.Name</MudSelectItem>
+                <MudAutocomplete @ref="_prerequisiteAutocomplete"
+                                 T="RankPrerequisiteDto"
+                                 Label="Search prerequisites"
+                                 SearchFunc="SearchRankPrerequisites"
+                                 ToStringFunc="GetPrerequisiteOptionLabel"
+                                 ValueChanged="OnPrerequisiteSelected"
+                                 Clearable="true"
+                                 ResetValueOnEmptyText="true" />
             }
-        </MudSelect>
-    </DialogContent>
+            @for (var index = 0; index < Rank.PrerequisiteGroups.Count; index++)
+            {
+                var groupIndex = index;
+                var group = Rank.PrerequisiteGroups[groupIndex];
+                <MudPaper Class="pa-3 mt-2">
+                    <MudStack Row="true" AlignItems="AlignItems.Center">
+                        <MudText Typo="Typo.subtitle1">Group @(groupIndex + 1) (OR)</MudText>
+                        <MudSpacer />
+                        <MudIconButton Icon="@Icons.Material.Filled.Delete" Color="Color.Error" OnClick="() => RemovePrerequisiteGroup(groupIndex)" />
+                    </MudStack>
+                    <MudStack Row="true" Wrap="Wrap.Wrap">
+                        @foreach (var condition in group.Conditions)
+                        {
+                            <MudChip T="Guid" Value="@condition.Id" OnClose="@(chip => RemovePrerequisite(groupIndex, condition.Id))">
+                                @GetPrerequisiteOptionLabel(condition)
+                            </MudChip>
+                        }
+                    </MudStack>
+                </MudPaper>
+            }
+            <MudSelect T="Guid" Label="Parent Ranks" MultiSelection="true"
+                       SelectedValues="SelectedParentRankIds"
+                       SelectedValuesChanged="OnParentRanksChanged"
+                       ToStringFunc="GetParentRankName">
+                @foreach (var rank in SortedRanks.Where(r => r.Id != Rank.Id))
+                {
+                    <MudSelectItem T="Guid" Value="@rank.Id">@rank.Name</MudSelectItem>
+                }
+            </MudSelect>
+        </DialogContent>
 
-    <DialogActions>
-        <MudButton OnClick="SaveRank" Color="Color.Primary">Save</MudButton>
-        <MudButton OnClick="Cancel" Color="Color.Secondary">Cancel</MudButton>
-    </DialogActions>
-</MudDialog>
+        <DialogActions>
+            <MudButton OnClick="SaveRank" Color="Color.Primary">Save</MudButton>
+            <MudButton OnClick="Cancel" Color="Color.Secondary">Cancel</MudButton>
+        </DialogActions>
+    </MudDialog>
+
+}

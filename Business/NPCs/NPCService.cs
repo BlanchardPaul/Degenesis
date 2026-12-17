@@ -260,33 +260,6 @@ public class NPCService(ApplicationDbContext context, IMapper mapper, IRoomBroad
         return isGm ? null : new Result<object> { IsError = true, Error = "Only the room GM can manage NPC avatars" };
     }
 
-    private static Result<object>? ValidateAvatarDimensions(MemoryStream ms)
-    {
-        try
-        {
-            ms.Position = 0;
-            using var data = SKData.Create(ms);
-            using var codec = SKCodec.Create(data);
-            if (codec is null)
-                return new Result<object> { IsError = true, Error = "Invalid image file" };
-
-            var width = codec.Info.Width;
-            var height = codec.Info.Height;
-            if (width != RequiredAvatarWidth || height != RequiredAvatarHeight)
-                return new Result<object>
-                {
-                    IsError = true,
-                    Error = $"Avatar must be exactly {RequiredAvatarWidth}x{RequiredAvatarHeight} px (received {width}x{height})"
-                };
-
-            return null;
-        }
-        catch
-        {
-            return new Result<object> { IsError = true, Error = "Invalid image file" };
-        }
-    }
-
     public async Task<Result<object>> DeleteAsync(Guid id)
     {
         try

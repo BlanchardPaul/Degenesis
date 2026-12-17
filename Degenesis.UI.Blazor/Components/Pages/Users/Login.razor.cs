@@ -2,7 +2,6 @@
 using Degenesis.Shared.DTOs.Users;
 using Degenesis.UI.Blazor.Extensions;
 using MudBlazor;
-using System.Net.Http;
 using System.Text.Json;
 
 namespace Degenesis.UI.Blazor.Components.Pages.Users;
@@ -53,5 +52,15 @@ public partial class Login
     private void NavigateToRegister()
     {
         NavigationManager.NavigateTo("/register");
+    }
+
+    private void NavigateToManual()
+    {
+        NavigationManager.NavigateTo("/manual-account");
+    }
+
+    private void NavigateToDegenesisOfficialWebsite()
+    {
+        NavigationManager.NavigateTo("https://degenesis.com");
     }
 }

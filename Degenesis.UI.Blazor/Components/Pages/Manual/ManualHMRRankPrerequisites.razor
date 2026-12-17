@@ -1,0 +1,66 @@
+﻿@page "/manual-rank-prerequisites"
+@using Microsoft.AspNetCore.Authorization
+@layout Layout.ManualLayout
+@attribute [AllowAnonymous]
+
+<MudText Typo="Typo.h3">User Manual - Rank Prerequisites</MudText>
+
+<MudText Typo="Typo.h5" Class="mt-4">1. Overview</MudText>
+<MudText Typo="Typo.body1">
+    Rank prerequisites define the conditions that a character must meet to access a rank.
+    A prerequisite can be based either on an Attribute and an optional Skill, or on a Background.
+</MudText>
+
+<MudText Typo="Typo.h5" Class="mt-4">2. Attribute and Skill Prerequisite (Default)</MudText>
+<MudText Typo="Typo.body1">
+    By default, the prerequisite is based on an Attribute and optionally a Skill.
+</MudText>
+<MudText Typo="Typo.body1">
+    Select the required Attribute. The available Skills will automatically be filtered
+    to show only those belonging to the selected Attribute.
+</MudText>
+<MudText Typo="Typo.body1">
+    You can optionally select a Skill. If no Skill is selected, only the Attribute
+    will be considered.
+</MudText>
+<MudText Typo="Typo.body1">
+    Finally, enter the Sum Required value. The character must have a combined
+    Attribute and Skill value greater than or equal to this amount.
+</MudText>
+<MudText Typo="Typo.body1">
+    For example, if the prerequisite requires an Attribute + Skill value of 8,
+    a character with an Attribute of 5 and a Skill of 3 will meet the requirement.
+    If no Skill is selected, the Attribute alone must reach the required value.
+</MudText>
+
+<MudText Typo="Typo.h5" Class="mt-4">3. Background Prerequisite</MudText>
+<MudText Typo="Typo.body1">
+    Check the "Is Background Prerequisite" checkbox to use a Background instead
+    of an Attribute and Skill.
+</MudText>
+<MudText Typo="Typo.body1">
+    Select the required Background and enter the Background Level Required.
+    The character must possess that Background at a level greater than or equal
+    to the specified value.
+</MudText>
+<MudText Typo="Typo.body1">
+    For example, if the required Background level is 3, a character must have
+    that Background at level 3 or higher to meet the prerequisite.
+</MudText>
+
+<MudText Typo="Typo.h5" Class="mt-4">4. Switching Between Prerequisite Types</MudText>
+<MudText Typo="Typo.body1">
+    Attribute and Skill prerequisites and Background prerequisites are mutually exclusive.
+    When you enable "Is Background Prerequisite", the Attribute, Skill and Sum Required
+    fields are no longer used.
+</MudText>
+<MudText Typo="Typo.body1">
+    When you disable it, the Background fields are no longer used.
+    This ensures that each prerequisite has only one active type of requirement.
+</MudText>
+
+<MudText Typo="Typo.h5" Class="mt-4">5. Saving a Prerequisite</MudText>
+<MudText Typo="Typo.body1">
+    Once you have configured the prerequisite, click SAVE to create or update it.
+    Only the fields relevant to the selected prerequisite type will be saved.
+</MudText>
